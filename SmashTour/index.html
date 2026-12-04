@@ -26,6 +26,8 @@
   v0.13.0(2026-12-04): My Style を作り直した(保護者の依頼)。カードを画面いっぱいに広げ、左に大きな後ろ姿とラケット。
     シャツ・パンツはデザイン(2 色の模様 6 つ: Center line / Stripes / Hoops / Top band / Half & half / Sash)と Color 1・Color 2、
     シューズ・ラケット(フレーム)・ガット・グリップは色だけ。色はどれも 32 色(PALETTE)から。v0.12.0 で選んだものは近い色で引き継ぐ。
+  v0.16.3(2026-12-04): サーブの2つのボタンを他のボタンと同じ透け具合にして、コートにかからない右上(広告板の上、スタンドの前)へ(保護者の依頼)。
+    ヒントは元の下の真ん中に戻した。
   v0.16.2(2026-12-04): NET と CLEAR を入れかえ(下 NET・右 CLEAR)、サーブは左 SHORT・右 LONG で下の端にとなり合わせ
     (自分のサーブの時はヒントをボタンの上へ)。ボタンの外枠の線をなくした(保護者の依頼)。
   v0.16.1(2026-12-04): 円弧はイメージと違ったので(保護者)、ショットのボタンを右下に十字に。キーボードの I・J・K・L と同じ形で
@@ -396,8 +398,8 @@ body.playing.serving.you-serve #serves { display:block; }
 }
 @media (max-height:440px) { #shots .shot { width:98px; height:84px; font-size:13px; } #shots .shot svg { height:32px; } }
 @media (max-height:440px) { #serves .serve { width:120px; height:88px; font-size:15px; } }
-/* v0.16.2: サーブのボタンは右下に横に並ぶので、自分のサーブの時はヒントをボタンの上へ */
-body.playing.serving.you-serve #hint { bottom:calc(126px + var(--sab)); }
+#serves .serve { opacity:.32; } /* v0.16.3: サーブのボタンも他のボタンと同じ透け具合(保護者の依頼) */
+#serves .serve:active, #serves .serve.hit { opacity:.6; }
 @media (max-height:360px) { #shots .shot { width:86px; height:22vh; font-size:12px; } #shots .shot svg { height:8vh; } }
 
 /* 横向き専用(SPEC.md §4): 縦持ちのスマホ・タブレットでは回転をお願いする */
@@ -413,7 +415,7 @@ body.playing.serving.you-serve #hint { bottom:calc(126px + var(--sab)); }
 </head>
 <body class="on-title">
 <div id="rotate-hint"><span>📱</span><p>Turn your device sideways to play!</p></div>
-<div id="buildInfo">v0.16.2 · Updated Dec 4, 2026</div>
+<div id="buildInfo">v0.16.3 · Updated Dec 4, 2026</div>
 
 <canvas id="cv"></canvas>
 
@@ -1463,7 +1465,12 @@ body.playing.serving.you-serve #hint { bottom:calc(126px + var(--sab)); }
       var dh = bw * 0.62, dv = bh + gap / 2;
       dv = Math.min(dv, (H - safe.t - safe.b - 70 - 3 * bh) / 2 + bh); // 低い画面では上のボタンがスコア表にかからない所まで
       var cx = m + dh + bw / 2, cy = m + dv + bh / 2;
-      if (g[1].indexOf('bottom') < 0) { dh = (bw + gap) / 2; cx = m + dh + bw / 2; cy = m + bh / 2; } // サーブ(左右の2つだけ)は下の端に、となり合わせで
+      if (g[1].indexOf('bottom') < 0) { // サーブ(左右の2つだけ)はとなり合わせで、コートにかからない右上(スタンドの前)に
+        dh = (bw + gap) / 2; cx = m + dh + bw / 2;
+        var boardTop = P(HL, 0.62, -HW - 2.0)[1]; // コートの向こうの LED の広告板の上の端の高さ(buildBg の boardH 0.62・backZ と同じ)
+        cy = H - boardTop + 6 + bh / 2; // 下からの位置。ボタンの下の端が広告板より上(コートにも広告板の文字にもかからない)
+        cy = Math.min(cy, H - safe.t - safe.b - 12 - bh / 2);
+      }
       for (var i = 0; i < bs.length; i++) {
         var pos = g[1][i], x = cx + (pos === 'left' ? dh : pos === 'right' ? -dh : 0), y = cy + (pos === 'top' ? dv : pos === 'bottom' ? -dv : 0);
         bs[i].style.right = 'calc(' + Math.round(x - bw / 2) + 'px + var(--sar))';
