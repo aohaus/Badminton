@@ -20,6 +20,9 @@
   - 画面の言葉は英語のまま(日本語にするかは後で決める)。
   v0.11.1(2026-12-04): SmashTour 専用のアイコン(../icons/smashtour-icon.svg・smashtour-icon-180.png)。
     青い地に、コルクから飛びこむシャトル(スマッシュ)と、金の点線の道すじ・星(ツアー)、下に SMASH。
+  v0.12.0(2026-12-04): ホームに「🎽 Style」(My Style)。自分がどれか分かりにくい、という声から。
+    シャツ・パンツ・シューズ(Classic / Court / Speed / Pro / Neon High)・ガットの色・グリップの色を 5 つずつから選ぶ。
+    左に後ろ姿とラケットの大きな絵。選ぶとすぐ試合の YOU に当たる。セーブは smashtour:settings の style。
   以下は Moku Badminton(Moku-ai)時代の記録。
   Moku Badminton(2026-11-26〜、MVP を作っている途中。ハブにはまだ出していない)
   ダブルスのバドミントン。遊んでいる子ども自身が「YOU」としてシリーズで初めてキャラとして出てきて、
@@ -188,6 +191,25 @@ body.ov #hub-link, body.ov #buildInfo, body:not(.on-title) #title-frame, body:no
 #resultBadges, #recordsBadges { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:4px; }
 .badge { background:var(--paper); border:2px solid #E0A21B; border-radius:999px; padding:2px 10px; font-size:11.5px; font-weight:700; }
 .badge b { color:#C2410C; }
+/* My Style(2026-12-04) */
+.sty { max-width:640px; }
+.styBody { display:flex; align-items:center; gap:14px; margin-top:6px; }
+#styCanvas, .styOpt canvas { position:static; touch-action:auto; } /* 全体の canvas { position:fixed } を打ち消す */
+.styOpt canvas { pointer-events:none; }
+#styCanvas { flex:none; width:210px; height:168px; background:linear-gradient(#FBE8C8,#F3D3A4); border:2px solid var(--ink); border-radius:14px; }
+#styRows { display:flex; flex-direction:column; gap:7px; text-align:left; min-width:0; }
+.styRow .styLab { font-size:12px; font-weight:800; opacity:.75; margin-bottom:2px; }
+.styRow .styLab b { opacity:.8; font-weight:700; }
+.styOpts { display:flex; gap:7px; padding:5px 0 0 5px; } /* 選んだ印の輪がラベルに重ならないように */
+.styOpt { width:34px; height:34px; border-radius:50%; border:3px solid var(--ink); padding:0; position:relative; background:#fff; }
+.styOpt.on { box-shadow:0 0 0 3px var(--paper), 0 0 0 6px var(--hi); }
+.styOpt.on::after { content:'✔'; position:absolute; right:-7px; top:-7px; width:17px; height:17px; border-radius:50%; background:var(--hi); color:#fff;
+  font-size:10px; line-height:17px; text-align:center; border:2px solid var(--ink); }
+.styOpt canvas { width:100%; height:100%; display:block; border-radius:50%; }
+@media (max-height:400px) {
+  .styBody { gap:10px; margin-top:2px; } #styCanvas { width:160px; height:128px; }
+  #styRows { gap:3px; } .styRow .styLab { font-size:10.5px; margin-bottom:0; } .styOpts { gap:6px; padding-top:4px; } .styOpt { width:27px; height:27px; border-width:2.5px; }
+}
 @media (max-width:560px) { .stats { grid-template-columns:repeat(2, minmax(0,1fr)); } }
 /* 背の低い横画面(Android の横持ちなど): カードを小さくして、ボタンまで画面に収める */
 @media (max-height:400px) {
@@ -343,7 +365,7 @@ body.playing.serving.you-serve #serves { display:flex; }
 </head>
 <body class="on-title">
 <div id="rotate-hint"><span>📱</span><p>Turn your device sideways to play!</p></div>
-<div id="buildInfo">v0.11.1 · Updated Dec 4, 2026</div>
+<div id="buildInfo">v0.12.0 · Updated Dec 4, 2026</div>
 
 <canvas id="cv"></canvas>
 
@@ -382,7 +404,7 @@ body.playing.serving.you-serve #serves { display:flex; }
   <div class="card tourSide">
     <div id="stopCard"></div>
     <div><div class="titleMenu"><button class="titleMenuItem" id="playBtn">▶ Play</button></div>
-    <div class="titleMenu row"><button class="titleMenuItem plain small" id="recordsBtn">📊 Records</button><button class="titleMenuItem plain small" id="bookBtn">📖 Book</button></div></div>
+    <div class="titleMenu row"><button class="titleMenuItem plain small" id="recordsBtn">📊 Records</button><button class="titleMenuItem plain small" id="bookBtn">📖 Book</button><button class="titleMenuItem plain small" id="styleBtn">🎽 Style</button></div></div>
   </div>
 </div></div>
 
@@ -408,6 +430,13 @@ body.playing.serving.you-serve #serves { display:flex; }
   <div class="rvBody"><canvas id="bkCanvas" width="520" height="270"></canvas>
     <div class="rvText"><div id="bkTitle"></div><div id="bkHow"></div><div id="bkRemember"></div><div id="bkStats"></div></div></div>
   <div class="titleMenu row"><button class="titleMenuItem plain" id="bookClose">Close</button></div>
+</div></div>
+
+<!-- My Style(2026-12-04): 自分の見た目を選ぶ。ウェアの上・下・シューズは 5 つずつ、ラケットのガットとグリップの色も 5 つずつ -->
+<div class="overlay dim" id="style"><div class="card sty">
+  <div class="logo">My <span>Style</span></div>
+  <div class="styBody"><canvas id="styCanvas" width="300" height="240"></canvas><div id="styRows"></div></div>
+  <div class="titleMenu"><button class="titleMenuItem" id="styleClose">✔ Done</button></div>
 </div></div>
 
 <div class="overlay dim" id="pause"><div class="card">
@@ -469,8 +498,21 @@ body.playing.serving.you-serve #serves { display:flex; }
   // Match 1 0.94 → 2 1.03 → 3 1.13 → 4 1.25(シャトルも選手も同じ倍率なので、届く・届かないの計算は変わらない)
   var SPEED_BASE = 0.72 * 1.3, SPEED_STEP = 1.1;
   function gameSpeed() { return SPEED_BASE * Math.pow(SPEED_STEP, settings.stage); }
-  var settings = { stage: 0 };
-  try { var st = JSON.parse(localStorage.getItem(SET_KEY) || 'null'); if (st) { if (STAGES[st.stage]) settings.stage = st.stage; } } catch (e) {}
+  // My Style(2026-12-04): 自分(YOU)の見た目。ウェアの上・下・シューズの種類・ガットの色・グリップの色を 5 つずつから選ぶ。
+  // いちばん上がはじめの見た目(前と同じ青いシャツ・紺のパンツ・白いシューズ)。パートナーの緑とは重ならない色にした
+  var STYLE_OPTS = {
+    shirt: { label: 'Shirt', opts: [['Sky', '#4FA3E0'], ['Red', '#E2573C'], ['Yellow', '#F4C430'], ['Purple', '#8E6CD8'], ['Pink', '#F27FB2']] },
+    shorts: { label: 'Shorts', opts: [['Navy', '#2F3E66'], ['Black', '#2B2B33'], ['White', '#F4F1EA'], ['Red', '#C8443A'], ['Sky', '#5FB2E8']] },
+    // シューズ: [名前, 本体, 線の色(無しは null), ハイカット]
+    shoes: { label: 'Shoes', opts: [['Classic', '#FFFFFF', null, false], ['Court', '#FFFFFF', '#2F7FD0', false], ['Speed', '#E2573C', '#FFFFFF', false],
+      ['Pro', '#2B2B33', '#FFD23F', false], ['Neon High', '#B6F03C', '#2B2B33', true]] },
+    strings: { label: 'Strings', opts: [['White', '#FFFFFF'], ['Yellow', '#FFE14D'], ['Pink', '#FF7FB0'], ['Blue', '#3FA9F5'], ['Lime', '#8FE04A']] },
+    grip: { label: 'Grip', opts: [['Brown', '#6B4423'], ['White', '#F4F1EA'], ['Red', '#E2573C'], ['Blue', '#2F7FD0'], ['Black', '#2B2B33']] }
+  };
+  var STYLE_KEYS = ['shirt', 'shorts', 'shoes', 'strings', 'grip'];
+  var settings = { stage: 0, style: { shirt: 0, shorts: 0, shoes: 0, strings: 0, grip: 0 } };
+  try { var st = JSON.parse(localStorage.getItem(SET_KEY) || 'null'); if (st) { if (STAGES[st.stage]) settings.stage = st.stage;
+    if (st.style) STYLE_KEYS.forEach(function (k) { var v = st.style[k]; if (v >= 0 && v < STYLE_OPTS[k].opts.length) settings.style[k] = v; }); } } catch (e) {}
   function saveSettings() { try { localStorage.setItem(SET_KEY, JSON.stringify(settings)); } catch (e) {} }
 
   // unlocked = 開いている相手の数(1〜4)、beaten = 相手ごとの勝った回数
@@ -601,6 +643,14 @@ body.playing.serving.you-serve #serves { display:flex; }
     { id: 'r2', team: 1, side: 1 }
   ];
   var YOU = chars[0], PARTNER = chars[1];
+  // My Style を YOU の絵に当てる(シャツ・パンツ・シューズ・ガット・グリップ)
+  function styleOf(k) { return STYLE_OPTS[k].opts[settings.style[k]]; }
+  function applyStyle() {
+    YOU.look.shirt = styleOf('shirt')[1]; YOU.look.shorts = styleOf('shorts')[1];
+    var sh = styleOf('shoes'); YOU.look.shoe = { base: sh[1], line: sh[2], high: sh[3] };
+    YOU.gear = { strings: styleOf('strings')[1], grip: styleOf('grip')[1] };
+  }
+  applyStyle();
   // 自分の名前: Badminton Apps にはログインが無いので、いつも YOU(2026-12-04。Moku 版はアカウントの表示名を使っていた)
   function meName() { return 'YOU'; }
   function esc(t) { return String(t).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
@@ -1537,13 +1587,14 @@ body.playing.serving.you-serve #serves { display:flex; }
   var lwCm = 3;
   function E(x, y, rx, ry, fill, rot, noStroke) { c.beginPath(); c.ellipse(x, y, rx, ry, rot || 0, 0, TAU); c.fillStyle = fill; c.fill(); if (!noStroke) c.stroke(); }
   function RR(x, y, w, h, r, fill) { c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h); c.fillStyle = fill; c.fill(); c.stroke(); }
-  function racket(sx, sy, th, armCol, len, col) {
+  // gear(My Style、YOU だけ): { strings: ガットの色, grip: グリップの色 }。無い時は前と同じ
+  function racket(sx, sy, th, armCol, len, col, gear) {
     c.save(); c.translate(sx, sy); c.rotate(th);
     RR(0, -4, len, 8, 4, armCol);
-    c.fillStyle = '#6B4423'; c.fillRect(len - 2, -2, 18, 4);
+    c.fillStyle = gear ? gear.grip : '#6B4423'; if (gear) { RR(len - 4, -3.5, 12, 7, 2.5, gear.grip); c.fillRect(len + 6, -2, 10, 4); } else c.fillRect(len - 2, -2, 18, 4);
     E(len + 30, 0, 15, 11, 'rgba(255,255,255,.35)');
     c.save(); c.beginPath(); c.ellipse(len + 30, 0, 14, 10, 0, 0, TAU); c.clip();
-    c.strokeStyle = 'rgba(74,46,26,.35)'; c.lineWidth = 1;
+    c.strokeStyle = gear ? gear.strings : 'rgba(74,46,26,.35)'; c.lineWidth = gear ? 1.6 : 1;
     for (var i = -12; i <= 12; i += 4) { c.beginPath(); c.moveTo(len + 30 + i, -12); c.lineTo(len + 30 + i, 12); c.moveTo(len + 16, i); c.lineTo(len + 44, i); c.stroke(); }
     c.restore();
     c.strokeStyle = col; c.lineWidth = 3.5; c.beginPath(); c.ellipse(len + 30, 0, 15, 11, 0, 0, TAU); c.stroke();
@@ -1559,8 +1610,8 @@ body.playing.serving.you-serve #serves { display:flex; }
   function drawKid(ch, lp) {
     var L = ch.look, sk = L.skin;
     RR(-12 + lp, -46, 10, 40, 4, sk); RR(2 - lp, -46, 10, 40, 4, sk);
-    E(-7 + lp, -4, 9, 5, '#FFFFFF'); E(7 - lp, -4, 9, 5, '#FFFFFF');
-    RR(-15, -60, 30, 18, 5, '#2F3E66');
+    shoe(-7 + lp, L.shoe); shoe(7 - lp, L.shoe);
+    RR(-15, -60, 30, 18, 5, L.shorts || '#2F3E66');
     E(-15, -74, 6, 14, sk);
     RR(-17, -94, 34, 38, 10, L.shirt);
     c.fillStyle = 'rgba(255,248,231,.9)'; c.fillRect(-3, -92, 6, 34); // 背中のライン
@@ -1570,7 +1621,14 @@ body.playing.serving.you-serve #serves { display:flex; }
     E(0, -116, 25, 25, L.hairCol);
     if (L.hair === 'bob') E(0, -106, 26, 14, L.hairCol);
     c.strokeStyle = 'rgba(255,255,255,.25)'; c.beginPath(); c.arc(-4, -122, 14, Math.PI * 1.15, Math.PI * 1.6); c.stroke(); c.strokeStyle = INK;
-    racket(10, -88, armAngle(ch), sk, 24, ch.racket);
+    racket(10, -88, armAngle(ch), sk, 24, ch.racket, ch.gear);
+  }
+  // シューズ(My Style): sh = { base: 本体, line: 線の色, high: ハイカット }。無い時は前と同じ白いシューズ
+  function shoe(x, sh) {
+    if (!sh) { E(x, -4, 9, 5, '#FFFFFF'); return; }
+    if (sh.high) RR(x - 6, -15, 12, 12, 4, sh.base); // ハイカットは足首まで
+    E(x, -4, 9, 5, sh.base);
+    if (sh.line) { c.save(); c.beginPath(); c.ellipse(x, -4, 9, 5, 0, 0, TAU); c.clip(); c.fillStyle = sh.line; c.fillRect(x - 10, -6, 20, 2.6); if (sh.high) c.fillRect(x - 7, -13, 14, 2.6); c.restore(); }
   }
   function drawKon(ch, lp) {
     E(-30, -44, 13, 30, '#B9A3F5', -0.7); E(-46, -66, 9, 10, '#F3EEFF', -0.7);
@@ -2160,6 +2218,46 @@ body.playing.serving.you-serve #serves { display:flex; }
     var b = progress.book || {}; bookShow(BOOK_ORDER.filter(function (x) { return b[x]; })[0] || 'attack'); show('book', true);
   });
   document.getElementById('bookClose').addEventListener('click', function () { show('book', false); });
+  // ── My Style(2026-12-04): 左に後ろ姿とラケットの大きな絵、右に 5 つずつの丸いボタン ──
+  function drawStylePreview() {
+    var cv2 = document.getElementById('styCanvas'), g = cv2.getContext('2d'), oc = c;
+    g.clearRect(0, 0, cv2.width, cv2.height); c = g;
+    g.strokeStyle = INK; g.lineJoin = 'round'; g.lineCap = 'round';
+    g.fillStyle = 'rgba(74,46,26,.15)'; g.beginPath(); g.ellipse(105, 222, 46, 9, 0, 0, TAU); g.fill();
+    g.save(); g.translate(105, 222); g.scale(1.45, 1.45); g.lineWidth = lwCm = 3 / 1.45; // 後ろ姿(試合と同じ絵)
+    drawKid({ look: YOU.look, gear: YOU.gear, racket: YOU.racket, side: -1, swing: 0, legT: 0, moving: 0 }, 0); g.restore();
+    g.save(); g.translate(232, 214); g.scale(2.1, 2.1); g.lineWidth = lwCm = 3 / 2.1; // ラケットを大きく(ガットとグリップが見える)
+    racket(0, 0, -Math.PI / 2, YOU.gear.grip, 22, YOU.racket, YOU.gear); g.restore(); // 腕の代わりに、持つ所をグリップの色で
+    c = oc; lwCm = 3;
+  }
+  function drawStyleSwatch(cv2, k, o) {
+    var g = cv2.getContext('2d'), w = cv2.width, h = cv2.height, oc = c; g.clearRect(0, 0, w, h);
+    if (k === 'shoes') { // シューズは小さな絵で
+      g.fillStyle = '#F7E7CC'; g.fillRect(0, 0, w, h); c = g; g.strokeStyle = INK; g.lineWidth = lwCm = 1.4;
+      g.save(); g.translate(w / 2, h * 0.74); g.scale(1.9, 1.9); g.lineWidth = lwCm = 1.4 / 1.9; shoe(0, { base: o[1], line: o[2], high: o[3] }); g.restore();
+      c = oc; lwCm = 3; return;
+    }
+    g.fillStyle = o[1]; g.fillRect(0, 0, w, h);
+    if (k === 'strings') { g.strokeStyle = 'rgba(74,46,26,.35)'; g.lineWidth = 1; for (var i = 4; i < w; i += 6) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, h); g.moveTo(0, i); g.lineTo(w, i); g.stroke(); } }
+    if (k === 'grip') { g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 3; for (var j = -h; j < w; j += 8) { g.beginPath(); g.moveTo(j, h); g.lineTo(j + h, 0); g.stroke(); } }
+  }
+  function renderStyle() {
+    var rows = document.getElementById('styRows');
+    rows.innerHTML = STYLE_KEYS.map(function (k) {
+      var S = STYLE_OPTS[k], cur = settings.style[k];
+      return '<div class="styRow"><div class="styLab">' + S.label + ' · <b>' + S.opts[cur][0] + '</b></div><div class="styOpts">' +
+        S.opts.map(function (o, i) { return '<button class="styOpt' + (i === cur ? ' on' : '') + '" data-k="' + k + '" data-i="' + i + '" aria-label="' + S.label + ': ' + o[0] + '"><canvas width="40" height="40"></canvas></button>'; }).join('') + '</div></div>';
+    }).join('');
+    Array.prototype.forEach.call(rows.querySelectorAll('.styOpt'), function (b) { var k = b.getAttribute('data-k'); drawStyleSwatch(b.firstChild, k, STYLE_OPTS[k].opts[+b.getAttribute('data-i')]); });
+    drawStylePreview();
+  }
+  document.getElementById('styRows').addEventListener('click', function (e) {
+    var b = e.target.closest('.styOpt'); if (!b) return;
+    settings.style[b.getAttribute('data-k')] = +b.getAttribute('data-i'); applyStyle(); saveSettings(); renderStyle();
+    tone(660, 990, 0.12, 0.05, 'triangle'); // ぴょん
+  });
+  document.getElementById('styleBtn').addEventListener('click', function () { renderStyle(); show('style', true); });
+  document.getElementById('styleClose').addEventListener('click', function () { show('style', false); });
   document.getElementById('againBtn').addEventListener('click', function () {
     if (pendingFly) { toTitle(); return; } // 次の街が開いた時は、まず地図で飛ぶのを見せる
     settings.stage = nextStage; saveSettings(); startMatch();
