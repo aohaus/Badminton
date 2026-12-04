@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Badminton Apps</title>
-<meta name="description" content="バドミントンの練習・組み合わせ・スコア・振り返りのためのアプリ集（PairPlay / RallyScore / ErrorZero / Shatomin / TacticsLab）">
+<meta name="description" content="バドミントンの練習・組み合わせ・スコア・振り返りのためのアプリ集（PairPlay / RallyScore / ErrorZero / Shatomin / TacticsLab / SmashTour）">
 <meta name="theme-color" content="#dcefe2">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icons/badminton-icon.svg">
@@ -152,11 +152,22 @@ a:focus-visible{outline:3px solid rgba(47,143,91,.45); outline-offset:3px}
       </div>
       <div class="desc">ラリーを見て「どこに打つ？」を選ぶ戦術シミュレーションと、相手のフォームを読むスカウティング<span>Tactics simulator &amp; scouting game for juniors</span></div>
     </a>
+
+    <a class="tile wide" href="SmashTour/">
+      <span class="step">6</span>
+      <div class="tag">GAME<span>ゲーム</span></div>
+      <div class="tileHead">
+        <div class="icon"><img src="icons/badminton-icon-180.png" alt=""></div>
+        <div><div class="name">SmashTour</div><div class="ver">v0.11.0</div></div>
+      </div>
+      <div class="desc">パートナーとダブルスを組んで東南アジアの大会を勝ち進むゲーム。試合のあとに戦術を振り返り（スマホは横向き）<span>Doubles badminton game with tactics review</span></div>
+    </a>
   </nav>
 
   <section class="news" aria-labelledby="newsTitle">
     <h2 id="newsTitle">WHAT’S NEW · 最近の更新</h2>
     <ul>
+      <li><time datetime="2026-12-04">12/4</time><span><b>SmashTour v0.11.0</b> — 新しいアプリ：ダブルスのバドミントンゲーム（4つの大会・戦術の振り返り・Tactics Book）</span></li>
       <li><time datetime="2026-11-18">11/18</time><span><b>ErrorZero v1.5.0</b> — 今日の試合番号、番号から試合ごとの分析（スコアシート・推移）を表示</span></li>
       <li><time datetime="2026-11-18">11/18</time><span><b>ErrorZero v1.4.1</b> — 入力（緑）と表示（グレー）を色で分けて見やすく</span></li>
       <li><time datetime="2026-11-12">11/12</time><span><b>ErrorZero v1.4.0</b> — 深い緑の新デザイン（Night）。新しく使う人はこのデザインで開きます</span></li>
@@ -197,7 +208,7 @@ a:focus-visible{outline:3px solid rgba(47,143,91,.45); outline-offset:3px}
 // Manual update: re-download every app page past the browser cache, then reload this page.
 // Saved records live in the browser's storage, not in these files, so they are not touched.
 (function () {
-  var PAGES = ['./', 'PairPlay/', 'RallyScore/', 'ErrorZero/', 'Shatomin/', 'TacticsLab/', 'manifest.webmanifest'];
+  var PAGES = ['./', 'PairPlay/', 'RallyScore/', 'ErrorZero/', 'Shatomin/', 'TacticsLab/', 'SmashTour/', 'manifest.webmanifest'];
   var btn = document.getElementById('updateBtn'), note = document.getElementById('updateNote');
   var KEY = 'portal.lastUpdate';
   try {
