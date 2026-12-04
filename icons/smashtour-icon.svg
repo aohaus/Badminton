@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4fa3e0"/><stop offset="1" stop-color="#1e4a75"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="#ffffff"/>
+  <rect x="150" y="140" width="724" height="720" rx="170" fill="url(#bg)"/>
+  <!-- the tour: a dotted route through the cities, gold at the stops -->
+  <g transform="translate(0 -62)">
+  <path d="M245 640 Q380 560 470 610 T760 560" fill="none" stroke="#ffd23f" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 30"/>
+  <circle cx="245" cy="640" r="20" fill="#ffd23f"/>
+  <circle cx="470" cy="610" r="20" fill="#ffd23f"/>
+  <!-- gold star at the last stop -->
+  <path d="M762 512 l15 31 34 5 -25 24 6 34 -30 -16 -30 16 6 -34 -25 -24 34 -5 Z" fill="#ffd23f" stroke="#4a2e1a" stroke-width="8" stroke-linejoin="round"/>
+  </g>
+  <!-- speed lines behind the smash -->
+  <g stroke="#ffffff" stroke-linecap="round" opacity=".75" transform="translate(10 -24)">
+    <path d="M262 236 L382 356" stroke-width="16"/>
+    <path d="M330 206 L420 296" stroke-width="12"/>
+    <path d="M232 318 L322 408" stroke-width="12"/>
+  </g>
+  <!-- the shuttle diving down, cork first -->
+  <g transform="translate(560 392) rotate(-45) scale(1.15) translate(-256 -230)">
+    <path d="M176 112 L336 112 L292 300 L220 300 Z" fill="#ffffff" stroke="#4a2e1a" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M216 112 L232 300 M256 112 L256 300 M296 112 L280 300" stroke="#b9d8ee" stroke-width="10" stroke-linecap="round"/>
+    <path d="M180 112 L332 112" stroke="#b9d8ee" stroke-width="12" stroke-linecap="round"/>
+    <rect x="212" y="292" width="88" height="22" rx="8" fill="#e2573c" stroke="#4a2e1a" stroke-width="7"/>
+    <path d="M212 314 h88 v12 a44 44 0 0 1 -88 0 Z" fill="#ffffff" stroke="#4a2e1a" stroke-width="7" stroke-linejoin="round"/>
+  </g>
+  <text x="512" y="770" text-anchor="middle" font-family="Inter" font-weight="900" font-size="150" letter-spacing="2" fill="#ffffff">SMASH</text>
+</svg>
