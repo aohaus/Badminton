@@ -26,6 +26,8 @@
   v0.13.0(2026-12-04): My Style を作り直した(保護者の依頼)。カードを画面いっぱいに広げ、左に大きな後ろ姿とラケット。
     シャツ・パンツはデザイン(2 色の模様 6 つ: Center line / Stripes / Hoops / Top band / Half & half / Sash)と Color 1・Color 2、
     シューズ・ラケット(フレーム)・ガット・グリップは色だけ。色はどれも 32 色(PALETTE)から。v0.12.0 で選んだものは近い色で引き継ぐ。
+  v0.16.1(2026-12-04): 円弧はイメージと違ったので(保護者)、ショットのボタンを右下に十字に。キーボードの I・J・K・L と同じ形で
+    上 SMASH・左 DROP・下 CLEAR・右 NET。サーブは左 SHORT・下 LONG。
   v0.16.0(2026-12-04): 右のショットのボタンを縦一列から、右下の角を中心にした円弧に(右の親指で押しやすく。保護者の依頼)。
     ボタンは一回り大きく。NET の短押しはいつも PUSH(高さ 0.85m 以上の球。前は 1.1m 以上)で、白帯すれすれを越えて
     相手コートの手前半分に鋭い角度で刺さる(速い球ほど奥へ行くので、手前に落ちる一番速い球)。
@@ -350,7 +352,7 @@ body.playing #hud { display:block; }
 body.playing #pauseBtn { display:block; }
 
 /* ── ショットのボタン(右の列) ── */
-/* v0.16.0: ボタンは縦一列ではなく、右下を中心にした円弧の上(右の親指が届きやすい)。場所は layoutPad() が決める。前より一回り大きく */
+/* v0.16.0: ボタンは前より一回り大きく。v0.16.1 から右下に十字(I・J・K・L と同じ形)。場所は layoutPad() が決める */
 #shots, #serves { display:none; }
 body.playing #shots { display:block; }
 body.playing.serving #shots { display:none; }
@@ -406,7 +408,7 @@ body.playing.serving.you-serve #serves { display:block; }
 </head>
 <body class="on-title">
 <div id="rotate-hint"><span>📱</span><p>Turn your device sideways to play!</p></div>
-<div id="buildInfo">v0.16.0 · Updated Dec 4, 2026</div>
+<div id="buildInfo">v0.16.1 · Updated Dec 4, 2026</div>
 
 <canvas id="cv"></canvas>
 
@@ -1444,20 +1446,21 @@ body.playing.serving.you-serve #serves { display:block; }
     OX = (left + right) / 2; GY = H - safe.b - 20 - HW * TILT * S;
     buildBg(); layoutPad();
   }
-  // v0.16.0: ショットのボタンを右下の角を中心にした円弧に並べる(上から SMASH・CLEAR・DROP・NET、サーブは2つ)。
-  // 円の半径は、となりのボタンと重ならない長さ。画面が低い時は上のボタンが画面から出ない長さまで
+  // v0.16.1(保護者の依頼で円弧はやめた): ショットのボタンを右下に十字に並べる。キーボードの I・J・K・L と同じ形で、
+  // 上 SMASH(I)・左 DROP(J)・下 CLEAR(K)・右 NET(L)。サーブは左 SHORT(J)・下 LONG(K)。並びは HTML のボタンの順(SMASH・CLEAR・DROP・NET)。
+  // 上と下のボタンは左右のボタンと重ならないよう、ボタン1つ分(+すき間)上下にずらす
   function layoutPad() {
-    [['shots', [10, 33, 56, 79]], ['serves', [22, 66]]].forEach(function (g) {
-      var bs = document.querySelectorAll('#' + g[0] + ' .shot'), ang = g[1];
+    [['shots', ['top', 'bottom', 'left', 'right']], ['serves', ['left', 'bottom']]].forEach(function (g) {
+      var bs = document.querySelectorAll('#' + g[0] + ' .shot');
       if (!bs.length) return;
-      var cs = getComputedStyle(bs[0]), bw = parseFloat(cs.width), bh = parseFloat(cs.height), m = 8;
-      var step = (ang[1] - ang[0]) * D2R, need = (Math.max(bw, bh) + 8) / (2 * Math.sin(step / 2));
-      var maxR = (H - safe.t - safe.b - bh / 2 - 10 - m) / Math.cos(ang[0] * D2R);
-      var R = Math.min(need, maxR);
+      var cs = getComputedStyle(bs[0]), bw = parseFloat(cs.width), bh = parseFloat(cs.height), m = 8, gap = 8;
+      var dh = bw * 0.62, dv = bh + gap / 2;
+      dv = Math.min(dv, (H - safe.t - safe.b - 70 - 3 * bh) / 2 + bh); // 低い画面では上のボタンがスコア表にかからない所まで
+      var cx = m + dh + bw / 2, cy = m + dv + bh / 2;
       for (var i = 0; i < bs.length; i++) {
-        var a = ang[i] * D2R, cx = Math.max(bw / 2 + 4, m + R * Math.sin(a)), cy = Math.max(bh / 2 + 4, m + R * Math.cos(a));
-        bs[i].style.right = 'calc(' + Math.round(cx - bw / 2) + 'px + var(--sar))';
-        bs[i].style.bottom = 'calc(' + Math.round(cy - bh / 2) + 'px + var(--sab))';
+        var pos = g[1][i], x = cx + (pos === 'left' ? dh : pos === 'right' ? -dh : 0), y = cy + (pos === 'top' ? dv : pos === 'bottom' ? -dv : 0);
+        bs[i].style.right = 'calc(' + Math.round(x - bw / 2) + 'px + var(--sar))';
+        bs[i].style.bottom = 'calc(' + Math.round(y - bh / 2) + 'px + var(--sab))';
       }
     });
   }
