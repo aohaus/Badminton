@@ -11,6 +11,7 @@ https://aohaus.github.io/Badminton/
 | ErrorZero | [/Badminton/ErrorZero/](https://aohaus.github.io/Badminton/ErrorZero/) | aohaus/ErrorZero | v1.5.0（前の安定版は `ErrorZero/v1.2.1.html`・`ErrorZero/v1.0.4.html`） |
 | Shatomin | [/Badminton/Shatomin/](https://aohaus.github.io/Badminton/Shatomin/) | aohaus/Shatomin | v1.0.5 |
 | TacticsLab | [/Badminton/TacticsLab/](https://aohaus.github.io/Badminton/TacticsLab/) | （新規） | v1.1.0（戦術14シナリオ＋スカウティング9問） |
+| SmashTour | [/Badminton/SmashTour/](https://aohaus.github.io/Badminton/SmashTour/) | aohaus/Moku-ai の moku-badminton.html v0.10.11（コミット `1ee3634`） | v0.11.0（ダブルスのバドミントンゲーム。画面は英語） |
 
 ## 開発版
 
@@ -35,6 +36,7 @@ https://aohaus.github.io/Badminton/
 | ErrorZero | タイトル左のアイコン、または「⋯」→「⌂ Badminton Apps」 |
 | Shatomin | 上部の「‹ Badminton Apps」 |
 | TacticsLab | 左上の「‹ Badminton Apps」 |
+| SmashTour | ホーム画面（World Tour の地図）右上の「🏠 Home」 |
 
 ## 構成
 
@@ -46,8 +48,21 @@ RallyScore/         RallyScore
 PairPlay/           PairPlay（「Open in RallyScore」で ../RallyScore/ に対戦カードを渡す）
 Shatomin/           Shatomin（docs/ にルール・FAQ・免責のメモ）
 TacticsLab/         TacticsLab（単一HTML。Tailwind はファイル内にコンパイル済みで埋め込み）
+SmashTour/          SmashTour（ダブルスのバドミントンゲーム。Canvas 2D、効果音は Web Audio で合成）
 migration/          旧 URL に置く転送ページ（このサイト自体では使わない）
 ```
+
+## SmashTour について
+
+元は aohaus/Moku-ai の『Moku Badminton』（Moku Series のゲーム）。2026-12-04 にコピーし、ここからは Moku-ai 側とは別々に開発しています（こちらの変更は Moku-ai へは戻しません）。
+
+Badminton Apps に合わせて変えたこと（v0.11.0）:
+
+- 名前を SmashTour に（フォルダ `MokuBadminton/` → `SmashTour/`）
+- Moku-ai の共通スクリプト（エラー報告・ログイン画面への転送・ログインとクラウドセーブ）を外した。プレイヤー名はいつも YOU
+- パートナーをフクロウの Moku から人間の子どもに
+- 「🏠 Home」の行き先をポータル（`../`）に、アイコンを `icons/` の共通アイコンに
+- 保存データのキーを Moku 版と分けた（下の「保存データ」）
 
 ## 移行時の変更点
 
@@ -61,6 +76,8 @@ migration/          旧 URL に置く転送ページ（このサイト自体で�
 
 キー名は変更していません（`errorzero_*`, `rallyScore.settings.v1`, `dechatgpt.badminton.memory.v1` など）。
 localStorage はドメイン単位のため、dechatgpt.com で保存したデータは github.io には引き継がれません。
+
+SmashTour は `smashtour:progress` と `smashtour:settings` に保存します。同じ aohaus.github.io にある Moku 版（`moku:moku-badminton:*`）とは分けていて、Moku 版の進み具合は引き継ぎません。
 
 ## 旧 URL の転送
 
