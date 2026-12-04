@@ -23,6 +23,9 @@
   v0.12.0(2026-12-04): ホームに「🎽 Style」(My Style)。自分がどれか分かりにくい、という声から。
     シャツ・パンツ・シューズ(Classic / Court / Speed / Pro / Neon High)・ガットの色・グリップの色を 5 つずつから選ぶ。
     左に後ろ姿とラケットの大きな絵。選ぶとすぐ試合の YOU に当たる。セーブは smashtour:settings の style。
+  v0.13.0(2026-12-04): My Style を作り直した(保護者の依頼)。カードを画面いっぱいに広げ、左に大きな後ろ姿とラケット。
+    シャツ・パンツはデザイン(2 色の模様 6 つ: Center line / Stripes / Hoops / Top band / Half & half / Sash)と Color 1・Color 2、
+    シューズ・ラケット(フレーム)・ガット・グリップは色だけ。色はどれも 32 色(PALETTE)から。v0.12.0 で選んだものは近い色で引き継ぐ。
   以下は Moku Badminton(Moku-ai)時代の記録。
   Moku Badminton(2026-11-26〜、MVP を作っている途中。ハブにはまだ出していない)
   ダブルスのバドミントン。遊んでいる子ども自身が「YOU」としてシリーズで初めてキャラとして出てきて、
@@ -191,24 +194,43 @@ body.ov #hub-link, body.ov #buildInfo, body:not(.on-title) #title-frame, body:no
 #resultBadges, #recordsBadges { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:4px; }
 .badge { background:var(--paper); border:2px solid #E0A21B; border-radius:999px; padding:2px 10px; font-size:11.5px; font-weight:700; }
 .badge b { color:#C2410C; }
-/* My Style(2026-12-04) */
-.sty { max-width:640px; }
-.styBody { display:flex; align-items:center; gap:14px; margin-top:6px; }
-#styCanvas, .styOpt canvas { position:static; touch-action:auto; } /* 全体の canvas { position:fixed } を打ち消す */
-.styOpt canvas { pointer-events:none; }
-#styCanvas { flex:none; width:210px; height:168px; background:linear-gradient(#FBE8C8,#F3D3A4); border:2px solid var(--ink); border-radius:14px; }
-#styRows { display:flex; flex-direction:column; gap:7px; text-align:left; min-width:0; }
-.styRow .styLab { font-size:12px; font-weight:800; opacity:.75; margin-bottom:2px; }
-.styRow .styLab b { opacity:.8; font-weight:700; }
-.styOpts { display:flex; gap:7px; padding:5px 0 0 5px; } /* 選んだ印の輪がラベルに重ならないように */
-.styOpt { width:34px; height:34px; border-radius:50%; border:3px solid var(--ink); padding:0; position:relative; background:#fff; }
-.styOpt.on { box-shadow:0 0 0 3px var(--paper), 0 0 0 6px var(--hi); }
-.styOpt.on::after { content:'✔'; position:absolute; right:-7px; top:-7px; width:17px; height:17px; border-radius:50%; background:var(--hi); color:#fff;
-  font-size:10px; line-height:17px; text-align:center; border:2px solid var(--ink); }
-.styOpt canvas { width:100%; height:100%; display:block; border-radius:50%; }
+/* My Style(2026-12-04、v0.13.0 で広く): 左に大きな絵、右にタブ・デザイン・32 色のパレット */
+#style { padding:calc(var(--sat) + 14px) calc(var(--sar) + 18px) calc(var(--sab) + 14px) calc(var(--sal) + 18px); }
+.card.sty { width:min(1000px, 100%); height:100%; max-height:620px; display:flex; flex-direction:column; text-align:left; padding:12px 18px 14px; }
+.styHead { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.styHead .logo { font-size:26px; }
+.styHead .titleMenuItem { min-width:0; font-size:17px; padding:5px 18px; }
+.styBody { flex:1; min-height:0; display:flex; gap:16px; margin-top:8px; }
+#styCanvas, .styDesign canvas { position:static; inset:auto; touch-action:auto; } /* 全体の canvas { position:fixed } を打ち消す */
+#styCanvas { flex:1 1 44%; min-width:0; width:100%; height:100%; object-fit:contain; background:linear-gradient(#FBE8C8,#F3D3A4);
+  border:2px solid var(--ink); border-radius:16px; }
+.styPanel { flex:1 1 56%; min-width:0; display:flex; flex-direction:column; gap:8px; overflow-y:auto; padding:2px 4px 4px 2px; }
+#styTabs { display:flex; flex-wrap:wrap; gap:5px; }
+.styTab { border:2px solid var(--ink); background:#fff; color:var(--ink); border-radius:999px; padding:3px 11px; font-weight:800; font-size:13px; display:flex; align-items:center; gap:5px; }
+.styTab i { width:13px; height:13px; border-radius:50%; border:1.5px solid var(--ink); display:inline-block; }
+.styTab.on { background:var(--hi); color:#fff; }
+.styLab { font-size:12px; font-weight:800; opacity:.75; }
+.styLab b { font-weight:700; opacity:.85; }
+.styDesign { display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:6px; margin-top:3px; }
+.styPat { border:2px solid var(--ink); background:#F7E7CC; border-radius:10px; padding:2px; aspect-ratio:1; max-width:58px; width:100%; }
+.styPat canvas { width:100%; height:100%; display:block; pointer-events:none; }
+.styPat.on, .styCol.on { box-shadow:0 0 0 2px var(--paper), 0 0 0 5px var(--hi); }
+#styWhich { display:flex; gap:6px; }
+.styWh { border:2px solid var(--ink); background:#fff; color:var(--ink); border-radius:10px; padding:3px 10px; font-weight:800; font-size:13px; display:flex; align-items:center; gap:6px; }
+.styWh i { width:18px; height:18px; border-radius:50%; border:2px solid var(--ink); display:inline-block; }
+.styWh.on { background:#E4F2FC; border-color:var(--hi); box-shadow:0 0 0 2px var(--hi); }
+#styPal { display:grid; grid-template-columns:repeat(8, minmax(0,1fr)); gap:8px; max-width:480px; }
+.styCol { aspect-ratio:1; width:100%; border-radius:50%; border:2.5px solid var(--ink); padding:0; position:relative; }
+.styCol.on::after { content:'✔'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800;
+  color:#fff; text-shadow:0 0 2px #000, 0 0 2px #000; }
 @media (max-height:400px) {
-  .styBody { gap:10px; margin-top:2px; } #styCanvas { width:160px; height:128px; }
-  #styRows { gap:3px; } .styRow .styLab { font-size:10.5px; margin-bottom:0; } .styOpts { gap:6px; padding-top:4px; } .styOpt { width:27px; height:27px; border-width:2.5px; }
+  #style { padding-top:calc(var(--sat) + 6px); padding-bottom:calc(var(--sab) + 6px); }
+  .card.sty { padding:6px 14px 8px; } .styHead .logo { font-size:20px; } .styHead .titleMenuItem { font-size:14px; padding:3px 14px; }
+  .styBody { margin-top:4px; gap:12px; } .styPanel { gap:5px; }
+  #styTabs { gap:4px; flex-wrap:nowrap; } .styTab { font-size:11px; padding:2px 6px; gap:3px; } .styTab i { width:10px; height:10px; } .styLab { font-size:10.5px; }
+  .styDesign { gap:5px; } .styPat { max-width:40px; border-radius:8px; }
+  .styWh { font-size:11.5px; padding:2px 8px; } .styWh i { width:14px; height:14px; }
+  #styPal { gap:4px; max-width:290px; } .styCol { border-width:2px; } .styCol.on::after { font-size:11px; }
 }
 @media (max-width:560px) { .stats { grid-template-columns:repeat(2, minmax(0,1fr)); } }
 /* 背の低い横画面(Android の横持ちなど): カードを小さくして、ボタンまで画面に収める */
@@ -365,7 +387,7 @@ body.playing.serving.you-serve #serves { display:flex; }
 </head>
 <body class="on-title">
 <div id="rotate-hint"><span>📱</span><p>Turn your device sideways to play!</p></div>
-<div id="buildInfo">v0.12.0 · Updated Dec 4, 2026</div>
+<div id="buildInfo">v0.13.0 · Updated Dec 4, 2026</div>
 
 <canvas id="cv"></canvas>
 
@@ -432,11 +454,13 @@ body.playing.serving.you-serve #serves { display:flex; }
   <div class="titleMenu row"><button class="titleMenuItem plain" id="bookClose">Close</button></div>
 </div></div>
 
-<!-- My Style(2026-12-04): 自分の見た目を選ぶ。ウェアの上・下・シューズは 5 つずつ、ラケットのガットとグリップの色も 5 つずつ -->
+<!-- My Style(2026-12-04、v0.13.0): 自分の見た目を選ぶ。シャツとパンツはデザイン(2 色の模様)と 2 つの色、
+     シューズ・ラケット・ガット・グリップは色だけ。色はどれも 32 色から -->
 <div class="overlay dim" id="style"><div class="card sty">
-  <div class="logo">My <span>Style</span></div>
-  <div class="styBody"><canvas id="styCanvas" width="300" height="240"></canvas><div id="styRows"></div></div>
-  <div class="titleMenu"><button class="titleMenuItem" id="styleClose">✔ Done</button></div>
+  <div class="styHead"><div class="logo">My <span>Style</span></div><button class="titleMenuItem" id="styleClose">✔ Done</button></div>
+  <div class="styBody"><canvas id="styCanvas" width="440" height="380"></canvas>
+    <div class="styPanel"><div id="styTabs"></div><div id="styInfo" class="styLab"></div><div id="styDesignWrap"><div class="styLab">Design</div><div id="styDesign" class="styDesign"></div></div>
+      <div id="styWhich"></div><div id="styPal"></div></div></div>
 </div></div>
 
 <div class="overlay dim" id="pause"><div class="card">
@@ -498,21 +522,48 @@ body.playing.serving.you-serve #serves { display:flex; }
   // Match 1 0.94 → 2 1.03 → 3 1.13 → 4 1.25(シャトルも選手も同じ倍率なので、届く・届かないの計算は変わらない)
   var SPEED_BASE = 0.72 * 1.3, SPEED_STEP = 1.1;
   function gameSpeed() { return SPEED_BASE * Math.pow(SPEED_STEP, settings.stage); }
-  // My Style(2026-12-04): 自分(YOU)の見た目。ウェアの上・下・シューズの種類・ガットの色・グリップの色を 5 つずつから選ぶ。
-  // いちばん上がはじめの見た目(前と同じ青いシャツ・紺のパンツ・白いシューズ)。パートナーの緑とは重ならない色にした
-  var STYLE_OPTS = {
-    shirt: { label: 'Shirt', opts: [['Sky', '#4FA3E0'], ['Red', '#E2573C'], ['Yellow', '#F4C430'], ['Purple', '#8E6CD8'], ['Pink', '#F27FB2']] },
-    shorts: { label: 'Shorts', opts: [['Navy', '#2F3E66'], ['Black', '#2B2B33'], ['White', '#F4F1EA'], ['Red', '#C8443A'], ['Sky', '#5FB2E8']] },
-    // シューズ: [名前, 本体, 線の色(無しは null), ハイカット]
-    shoes: { label: 'Shoes', opts: [['Classic', '#FFFFFF', null, false], ['Court', '#FFFFFF', '#2F7FD0', false], ['Speed', '#E2573C', '#FFFFFF', false],
-      ['Pro', '#2B2B33', '#FFD23F', false], ['Neon High', '#B6F03C', '#2B2B33', true]] },
-    strings: { label: 'Strings', opts: [['White', '#FFFFFF'], ['Yellow', '#FFE14D'], ['Pink', '#FF7FB0'], ['Blue', '#3FA9F5'], ['Lime', '#8FE04A']] },
-    grip: { label: 'Grip', opts: [['Brown', '#6B4423'], ['White', '#F4F1EA'], ['Red', '#E2573C'], ['Blue', '#2F7FD0'], ['Black', '#2B2B33']] }
-  };
-  var STYLE_KEYS = ['shirt', 'shorts', 'shoes', 'strings', 'grip'];
-  var settings = { stage: 0, style: { shirt: 0, shorts: 0, shoes: 0, strings: 0, grip: 0 } };
-  try { var st = JSON.parse(localStorage.getItem(SET_KEY) || 'null'); if (st) { if (STAGES[st.stage]) settings.stage = st.stage;
-    if (st.style) STYLE_KEYS.forEach(function (k) { var v = st.style[k]; if (v >= 0 && v < STYLE_OPTS[k].opts.length) settings.style[k] = v; }); } } catch (e) {}
+  // My Style(2026-12-04、v0.13.0 で作り直し、保護者の依頼): 自分(YOU)の見た目。
+  // シャツ・パンツ: デザイン(2 色を使う模様。WEAR_PATS)+ Color 1(地の色)+ Color 2(模様の色)。
+  // シューズ・ラケット(フレーム)・ガット・グリップ: 色だけ。色はどれも PALETTE の 32 色から
+  var PALETTE = [
+    ['White', '#FFFFFF'], ['Cream', '#F4F1EA'], ['Silver', '#C9CED6'], ['Gray', '#8A919C'], ['Charcoal', '#4A4F5A'], ['Black', '#2B2B33'], ['Brown', '#6B4423'], ['Tan', '#C8A27A'],
+    ['Wine', '#8E1B2C'], ['Red', '#E2573C'], ['Salmon', '#FF8A80'], ['Orange', '#F28C28'], ['Peach', '#FFB867'], ['Yellow', '#F4C430'], ['Lemon', '#FFF07A'], ['Neon', '#B6F03C'],
+    ['Lime', '#8FE04A'], ['Green', '#3FAE7A'], ['Forest', '#1E7A4C'], ['Mint', '#9ADBC0'], ['Teal', '#2BB5B0'], ['Baby Blue', '#9AD8F5'], ['Sky', '#4FA3E0'], ['Blue', '#2F7FD0'],
+    ['Royal', '#3048C0'], ['Navy', '#2F3E66'], ['Grape', '#5B2A86'], ['Purple', '#8E6CD8'], ['Lavender', '#C9B3F5'], ['Magenta', '#FF3FA4'], ['Pink', '#F27FB2'], ['Light Pink', '#FFC8DD']
+  ];
+  var WEAR_PATS = [['line', 'Center line'], ['stripes', 'Stripes'], ['hoops', 'Hoops'], ['top', 'Top band'], ['split', 'Half & half'], ['sash', 'Sash']];
+  var STYLE_TABS = [['shirt', 'Shirt'], ['shorts', 'Shorts'], ['shoes', 'Shoes'], ['frame', 'Racket'], ['strings', 'Strings'], ['grip', 'Grip']];
+  function isWear(k) { return k === 'shirt' || k === 'shorts'; }
+  // はじめの見た目: 前と同じ青いシャツに白い背中のライン・紺のパンツ・白いシューズ・赤いラケット
+  function defaultStyle() {
+    return { shirt: { pat: 'line', c1: '#4FA3E0', c2: '#FFFFFF' }, shorts: { pat: 'top', c1: '#2F3E66', c2: '#4FA3E0' },
+      shoes: '#FFFFFF', frame: '#E2573C', strings: '#FFFFFF', grip: '#6B4423' };
+  }
+  function colName(hex) { for (var i = 0; i < PALETTE.length; i++) if (PALETTE[i][1] === hex) return PALETTE[i][0]; return hex; }
+  function nearestCol(hex) { // パレットにない色は、いちばん近い色にする(v0.12.0 で選んだ色を引き継ぐため)
+    var m = /^#([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return null;
+    var n = parseInt(m[1], 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, best = null, bd = 1e9;
+    PALETTE.forEach(function (p) { var q = parseInt(p[1].slice(1), 16), d = Math.pow(r - (q >> 16), 2) + Math.pow(g - ((q >> 8) & 255), 2) + Math.pow(b - (q & 255), 2); if (d < bd) { bd = d; best = p[1]; } });
+    return best;
+  }
+  // v0.12.0 の選び方(5 つずつの番号)。読み込んだ時に新しい形に直す
+  var STYLE_V012 = { shirt: ['#4FA3E0', '#E2573C', '#F4C430', '#8E6CD8', '#F27FB2'], shorts: ['#2F3E66', '#2B2B33', '#F4F1EA', '#C8443A', '#5FB2E8'],
+    shoes: ['#FFFFFF', '#FFFFFF', '#E2573C', '#2B2B33', '#B6F03C'], strings: ['#FFFFFF', '#FFE14D', '#FF7FB0', '#3FA9F5', '#8FE04A'], grip: ['#6B4423', '#F4F1EA', '#E2573C', '#2F7FD0', '#2B2B33'] };
+  function loadStyle(o) {
+    var d = defaultStyle(); if (!o || typeof o !== 'object') return d;
+    function col(v, def) { return nearestCol(v) || def; }
+    STYLE_TABS.forEach(function (t) {
+      var k = t[0], v = o[k];
+      if (typeof v === 'number' && STYLE_V012[k] && STYLE_V012[k][v]) { // v0.12.0 の番号
+        var h = nearestCol(STYLE_V012[k][v]); if (isWear(k)) d[k].c1 = h; else d[k] = h;
+      } else if (isWear(k) && v && typeof v === 'object') {
+        d[k] = { pat: WEAR_PATS.some(function (p) { return p[0] === v.pat; }) ? v.pat : d[k].pat, c1: col(v.c1, d[k].c1), c2: col(v.c2, d[k].c2) };
+      } else if (!isWear(k) && typeof v === 'string') d[k] = col(v, d[k]);
+    });
+    return d;
+  }
+  var settings = { stage: 0, style: defaultStyle() };
+  try { var st = JSON.parse(localStorage.getItem(SET_KEY) || 'null'); if (st) { if (STAGES[st.stage]) settings.stage = st.stage; settings.style = loadStyle(st.style); } } catch (e) {}
   function saveSettings() { try { localStorage.setItem(SET_KEY, JSON.stringify(settings)); } catch (e) {} }
 
   // unlocked = 開いている相手の数(1〜4)、beaten = 相手ごとの勝った回数
@@ -643,12 +694,11 @@ body.playing.serving.you-serve #serves { display:flex; }
     { id: 'r2', team: 1, side: 1 }
   ];
   var YOU = chars[0], PARTNER = chars[1];
-  // My Style を YOU の絵に当てる(シャツ・パンツ・シューズ・ガット・グリップ)
-  function styleOf(k) { return STYLE_OPTS[k].opts[settings.style[k]]; }
+  // My Style を YOU の絵に当てる(シャツ・パンツの模様と色・シューズ・ラケット・ガット・グリップ)
   function applyStyle() {
-    YOU.look.shirt = styleOf('shirt')[1]; YOU.look.shorts = styleOf('shorts')[1];
-    var sh = styleOf('shoes'); YOU.look.shoe = { base: sh[1], line: sh[2], high: sh[3] };
-    YOU.gear = { strings: styleOf('strings')[1], grip: styleOf('grip')[1] };
+    var S = settings.style;
+    YOU.look.shirtW = S.shirt; YOU.look.shortsW = S.shorts; YOU.look.shirt = S.shirt.c1; YOU.look.shoe = { base: S.shoes };
+    YOU.racket = S.frame; YOU.gear = { strings: S.strings, grip: S.grip };
   }
   applyStyle();
   // 自分の名前: Badminton Apps にはログインが無いので、いつも YOU(2026-12-04。Moku 版はアカウントの表示名を使っていた)
@@ -1611,10 +1661,10 @@ body.playing.serving.you-serve #serves { display:flex; }
     var L = ch.look, sk = L.skin;
     RR(-12 + lp, -46, 10, 40, 4, sk); RR(2 - lp, -46, 10, 40, 4, sk);
     shoe(-7 + lp, L.shoe); shoe(7 - lp, L.shoe);
-    RR(-15, -60, 30, 18, 5, L.shorts || '#2F3E66');
+    if (L.shortsW) wear(-15, -60, 30, 18, 5, L.shortsW); else RR(-15, -60, 30, 18, 5, L.shorts || '#2F3E66');
     E(-15, -74, 6, 14, sk);
-    RR(-17, -94, 34, 38, 10, L.shirt);
-    c.fillStyle = 'rgba(255,248,231,.9)'; c.fillRect(-3, -92, 6, 34); // 背中のライン
+    if (L.shirtW) wear(-17, -94, 34, 38, 10, L.shirtW); // My Style(YOU)
+    else { RR(-17, -94, 34, 38, 10, L.shirt); c.fillStyle = 'rgba(255,248,231,.9)'; c.fillRect(-3, -92, 6, 34); } // 背中のライン
     RR(-6, -100, 12, 8, 3, sk); // 首
     if (L.hair === 'pony') E(-6, -100, 8, 14, L.hairCol, 0.15);
     E(18, -112, 4, 6, sk); // 右の耳だけ少し見える
@@ -1623,7 +1673,22 @@ body.playing.serving.you-serve #serves { display:flex; }
     c.strokeStyle = 'rgba(255,255,255,.25)'; c.beginPath(); c.arc(-4, -122, 14, Math.PI * 1.15, Math.PI * 1.6); c.stroke(); c.strokeStyle = INK;
     racket(10, -88, armAngle(ch), sk, 24, ch.racket, ch.gear);
   }
-  // シューズ(My Style): sh = { base: 本体, line: 線の色, high: ハイカット }。無い時は前と同じ白いシューズ
+  // ウェア(My Style): W = { pat: 模様, c1: 地の色, c2: 模様の色 }。角の丸い四角の中に模様を描く
+  function wearPath(x, y, w, h, r) { c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h); }
+  function wear(x, y, w, h, r, W) {
+    wearPath(x, y, w, h, r); c.fillStyle = W.c1; c.fill();
+    c.save(); wearPath(x, y, w, h, r); c.clip(); c.fillStyle = W.c2;
+    var i;
+    if (W.pat === 'line') c.fillRect(x + w / 2 - w * 0.09, y, w * 0.18, h);
+    else if (W.pat === 'stripes') for (i = 1; i < 7; i += 2) c.fillRect(x + i * w / 7, y, w / 7, h);
+    else if (W.pat === 'hoops') for (i = 1; i < 5; i += 2) c.fillRect(x, y + i * h / 5, w, h / 5);
+    else if (W.pat === 'top') c.fillRect(x, y, w, h * 0.3);
+    else if (W.pat === 'split') c.fillRect(x, y, w / 2, h);
+    else if (W.pat === 'sash') { c.translate(x + w / 2, y + h / 2); c.rotate(Math.atan2(h, w)); c.fillRect(-(w + h), -w * 0.14, 2 * (w + h), w * 0.28); }
+    c.restore();
+    wearPath(x, y, w, h, r); c.stroke();
+  }
+  // シューズ(My Style): sh = { base: 本体, line: 線の色, high: ハイカット }。無い時は前と同じ白いシューズ(v0.13.0 からは色だけ選ぶ)
   function shoe(x, sh) {
     if (!sh) { E(x, -4, 9, 5, '#FFFFFF'); return; }
     if (sh.high) RR(x - 6, -15, 12, 12, 4, sh.base); // ハイカットは足首まで
@@ -2218,43 +2283,57 @@ body.playing.serving.you-serve #serves { display:flex; }
     var b = progress.book || {}; bookShow(BOOK_ORDER.filter(function (x) { return b[x]; })[0] || 'attack'); show('book', true);
   });
   document.getElementById('bookClose').addEventListener('click', function () { show('book', false); });
-  // ── My Style(2026-12-04): 左に後ろ姿とラケットの大きな絵、右に 5 つずつの丸いボタン ──
+  // ── My Style(2026-12-04、v0.13.0): 左に後ろ姿とラケットの大きな絵、右にタブ・デザイン・Color 1 / 2・32 色のパレット ──
+  var styTab = 'shirt', styWhich = 'c1';
   function drawStylePreview() {
     var cv2 = document.getElementById('styCanvas'), g = cv2.getContext('2d'), oc = c;
     g.clearRect(0, 0, cv2.width, cv2.height); c = g;
     g.strokeStyle = INK; g.lineJoin = 'round'; g.lineCap = 'round';
-    g.fillStyle = 'rgba(74,46,26,.15)'; g.beginPath(); g.ellipse(105, 222, 46, 9, 0, 0, TAU); g.fill();
-    g.save(); g.translate(105, 222); g.scale(1.45, 1.45); g.lineWidth = lwCm = 3 / 1.45; // 後ろ姿(試合と同じ絵)
+    g.fillStyle = 'rgba(74,46,26,.15)'; g.beginPath(); g.ellipse(160, 362, 70, 12, 0, 0, TAU); g.fill();
+    g.save(); g.translate(160, 362); g.scale(2.3, 2.3); g.lineWidth = lwCm = 3 / 2.3; // 後ろ姿(試合と同じ絵)
     drawKid({ look: YOU.look, gear: YOU.gear, racket: YOU.racket, side: -1, swing: 0, legT: 0, moving: 0 }, 0); g.restore();
-    g.save(); g.translate(232, 214); g.scale(2.1, 2.1); g.lineWidth = lwCm = 3 / 2.1; // ラケットを大きく(ガットとグリップが見える)
+    g.save(); g.translate(366, 352); g.scale(3.1, 3.1); g.lineWidth = lwCm = 3 / 3.1; // ラケットを大きく(フレーム・ガット・グリップ)
     racket(0, 0, -Math.PI / 2, YOU.gear.grip, 22, YOU.racket, YOU.gear); g.restore(); // 腕の代わりに、持つ所をグリップの色で
     c = oc; lwCm = 3;
   }
-  function drawStyleSwatch(cv2, k, o) {
-    var g = cv2.getContext('2d'), w = cv2.width, h = cv2.height, oc = c; g.clearRect(0, 0, w, h);
-    if (k === 'shoes') { // シューズは小さな絵で
-      g.fillStyle = '#F7E7CC'; g.fillRect(0, 0, w, h); c = g; g.strokeStyle = INK; g.lineWidth = lwCm = 1.4;
-      g.save(); g.translate(w / 2, h * 0.74); g.scale(1.9, 1.9); g.lineWidth = lwCm = 1.4 / 1.9; shoe(0, { base: o[1], line: o[2], high: o[3] }); g.restore();
-      c = oc; lwCm = 3; return;
-    }
-    g.fillStyle = o[1]; g.fillRect(0, 0, w, h);
-    if (k === 'strings') { g.strokeStyle = 'rgba(74,46,26,.35)'; g.lineWidth = 1; for (var i = 4; i < w; i += 6) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, h); g.moveTo(0, i); g.lineTo(w, i); g.stroke(); } }
-    if (k === 'grip') { g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 3; for (var j = -h; j < w; j += 8) { g.beginPath(); g.moveTo(j, h); g.lineTo(j + h, 0); g.stroke(); } }
+  function drawPatSwatch(cv2, k, W) { // デザインの小さな絵(今の 2 色で)
+    var g = cv2.getContext('2d'), oc = c; g.clearRect(0, 0, cv2.width, cv2.height); c = g;
+    g.strokeStyle = INK; g.lineJoin = 'round';
+    var sc = k === 'shirt' ? 1.35 : 1.6, w = k === 'shirt' ? 34 : 30, h = k === 'shirt' ? 38 : 18, r = k === 'shirt' ? 10 : 5;
+    g.save(); g.translate(cv2.width / 2, cv2.height / 2); g.scale(sc, sc); g.lineWidth = lwCm = 2.4 / sc; wear(-w / 2, -h / 2, w, h, r, W); g.restore();
+    c = oc; lwCm = 3;
   }
   function renderStyle() {
-    var rows = document.getElementById('styRows');
-    rows.innerHTML = STYLE_KEYS.map(function (k) {
-      var S = STYLE_OPTS[k], cur = settings.style[k];
-      return '<div class="styRow"><div class="styLab">' + S.label + ' · <b>' + S.opts[cur][0] + '</b></div><div class="styOpts">' +
-        S.opts.map(function (o, i) { return '<button class="styOpt' + (i === cur ? ' on' : '') + '" data-k="' + k + '" data-i="' + i + '" aria-label="' + S.label + ': ' + o[0] + '"><canvas width="40" height="40"></canvas></button>'; }).join('') + '</div></div>';
+    var S = settings.style, wearTab = isWear(styTab), cur = wearTab ? S[styTab][styWhich] : S[styTab];
+    document.getElementById('styTabs').innerHTML = STYLE_TABS.map(function (t) {
+      var v = S[t[0]], dot = isWear(t[0]) ? v.c1 : v;
+      return '<button class="styTab' + (t[0] === styTab ? ' on' : '') + '" data-tab="' + t[0] + '"><i style="background:' + dot + '"></i>' + t[1] + '</button>';
     }).join('');
-    Array.prototype.forEach.call(rows.querySelectorAll('.styOpt'), function (b) { var k = b.getAttribute('data-k'); drawStyleSwatch(b.firstChild, k, STYLE_OPTS[k].opts[+b.getAttribute('data-i')]); });
+    var lab = STYLE_TABS.filter(function (t) { return t[0] === styTab; })[0][1];
+    document.getElementById('styInfo').innerHTML = esc(lab) + ' · <b>' + (wearTab ? esc(WEAR_PATS.filter(function (p) { return p[0] === S[styTab].pat; })[0][1]) + ' · ' +
+      esc(colName(S[styTab].c1)) + ' / ' + esc(colName(S[styTab].c2)) : esc(colName(S[styTab]))) + '</b>';
+    document.getElementById('styDesignWrap').style.display = wearTab ? '' : 'none';
+    document.getElementById('styWhich').style.display = wearTab ? '' : 'none';
+    if (wearTab) {
+      var dz = document.getElementById('styDesign');
+      dz.innerHTML = WEAR_PATS.map(function (p) { return '<button class="styPat' + (p[0] === S[styTab].pat ? ' on' : '') + '" data-pat="' + p[0] + '" aria-label="' + p[1] + '"><canvas width="60" height="60"></canvas></button>'; }).join('');
+      Array.prototype.forEach.call(dz.querySelectorAll('.styPat'), function (b) { drawPatSwatch(b.firstChild, styTab, { pat: b.getAttribute('data-pat'), c1: S[styTab].c1, c2: S[styTab].c2 }); });
+      document.getElementById('styWhich').innerHTML = [['c1', 'Color 1'], ['c2', 'Color 2']].map(function (w) {
+        return '<button class="styWh' + (w[0] === styWhich ? ' on' : '') + '" data-wh="' + w[0] + '"><i style="background:' + S[styTab][w[0]] + '"></i>' + w[1] + '</button>';
+      }).join('');
+    }
+    document.getElementById('styPal').innerHTML = PALETTE.map(function (p) {
+      return '<button class="styCol' + (p[1] === cur ? ' on' : '') + '" data-col="' + p[1] + '" style="background:' + p[1] + '" aria-label="' + p[0] + '" title="' + p[0] + '"></button>';
+    }).join('');
     drawStylePreview();
   }
-  document.getElementById('styRows').addEventListener('click', function (e) {
-    var b = e.target.closest('.styOpt'); if (!b) return;
-    settings.style[b.getAttribute('data-k')] = +b.getAttribute('data-i'); applyStyle(); saveSettings(); renderStyle();
-    tone(660, 990, 0.12, 0.05, 'triangle'); // ぴょん
+  function styChanged() { applyStyle(); saveSettings(); renderStyle(); tone(660, 990, 0.12, 0.05, 'triangle'); } // ぴょん
+  document.querySelector('#style .styPanel').addEventListener('click', function (e) {
+    var S = settings.style, b;
+    if ((b = e.target.closest('.styTab'))) { styTab = b.getAttribute('data-tab'); styWhich = 'c1'; renderStyle(); return; }
+    if ((b = e.target.closest('.styWh'))) { styWhich = b.getAttribute('data-wh'); renderStyle(); return; }
+    if ((b = e.target.closest('.styPat'))) { S[styTab].pat = b.getAttribute('data-pat'); styChanged(); return; }
+    if ((b = e.target.closest('.styCol'))) { if (isWear(styTab)) S[styTab][styWhich] = b.getAttribute('data-col'); else S[styTab] = b.getAttribute('data-col'); styChanged(); }
   });
   document.getElementById('styleBtn').addEventListener('click', function () { renderStyle(); show('style', true); });
   document.getElementById('styleClose').addEventListener('click', function () { show('style', false); });
