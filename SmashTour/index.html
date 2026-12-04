@@ -26,6 +26,8 @@
   v0.13.0(2026-12-04): My Style を作り直した(保護者の依頼)。カードを画面いっぱいに広げ、左に大きな後ろ姿とラケット。
     シャツ・パンツはデザイン(2 色の模様 6 つ: Center line / Stripes / Hoops / Top band / Half & half / Sash)と Color 1・Color 2、
     シューズ・ラケット(フレーム)・ガット・グリップは色だけ。色はどれも 32 色(PALETTE)から。v0.12.0 で選んだものは近い色で引き継ぐ。
+  v0.15.0(2026-12-04): スコア表を大会中継のような左上の表に(保護者の依頼)。白い2段にチーム名(YOU / PARTNER と相手)、
+    右に金色の点数の箱、サーブ側の段にシャトルのマーク、左端の色はチームの色(自分はシャツ、相手はラケットの色)。
   v0.14.0(2026-12-04): 試合会場を本物の大会に寄せた(保護者の依頼。かわいさは控えめに)。森の体育館・窓の外の街 →
     暗いアリーナ。スタンドに何列も座る小さな人(顔なし。バンザイ・ウェーブ・拍手・「Ohh…」はそのまま、紙ふぶきはやめた)、
     コートの向こうに LED の広告板(SMASHTOUR・大会名・街。本物の会社名は使わない)、2 階席の前に流れる帯、
@@ -322,16 +324,24 @@ body.ov #hub-link, body.ov #buildInfo, body:not(.on-title) #title-frame, body:no
 /* ── HUD ── */
 #hud { position:fixed; top:calc(8px + var(--sat)); left:0; right:0; z-index:300; pointer-events:none; display:none; }
 body.playing #hud { display:block; }
-#board { margin:0 auto; width:max-content; display:flex; align-items:center; gap:10px; background:var(--paper);
-  border:3px solid var(--ink); border-radius:999px; padding:3px 14px; font-weight:800; font-size:13px;
-  box-shadow:0 3px 0 rgba(74,46,26,.35); }
-#board .num { font-size:22px; min-width:28px; text-align:center; display:inline-block; }
-#board .num.bump { animation:numBump .7s cubic-bezier(.2,1.6,.4,1); }
-@keyframes numBump { 0% { transform:scale(1); color:var(--ink); } 25% { transform:scale(1.7) translateY(-3px); color:#E0A21B; } 100% { transform:scale(1); color:var(--ink); } }
-#board .team { opacity:.8; letter-spacing:.02em; }
-#board .srv { width:14px; text-align:center; font-size:12px; }
-#rally { text-align:center; margin-top:4px; font-size:12px; font-weight:800; color:#fff; text-shadow:0 1px 2px rgba(74,46,26,.8);
-  height:16px; }
+/* v0.15.0: 実際の大会中継のような左上のスコア表(白い2段 + 金色の点数の箱 + サーブ側にシャトル) */
+#board { position:absolute; left:calc(60px + var(--sal)); top:2px; display:grid; grid-template-columns:auto auto 18px 30px; row-gap:2px;
+  font-family:Inter, system-ui, sans-serif; font-weight:800; font-size:12px; color:#1B2330;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.45)); }
+#board .row { display:contents; }
+#board .flag { width:6px; height:22px; border-radius:2px 0 0 2px; background:#888; }
+#board .team { background:#fff; height:22px; line-height:22px; padding:0 8px 0 7px; letter-spacing:.04em; white-space:nowrap; text-transform:uppercase; }
+#board .srv { background:#fff; height:22px; display:flex; align-items:center; justify-content:center; }
+#board .srv svg { width:15px; height:15px; visibility:hidden; }
+#board .srv.on svg { visibility:visible; }
+#board .num { background:#C9A24A; color:#fff; height:22px; line-height:22px; text-align:center; font-size:15px; font-variant-numeric:tabular-nums;
+  border-radius:0 2px 2px 0; text-shadow:0 1px 1px rgba(0,0,0,.25); }
+#board .num.lead { background:#B8892E; }
+#board .num.bump { animation:numBump .7s ease-out; }
+@keyframes numBump { 0% { background:#FFF3C4; color:#B8892E; } 100% { } }
+#rally { position:absolute; left:calc(60px + var(--sal)); top:52px; font-size:11px; font-weight:800; color:#fff;
+  background:rgba(20,26,36,.75); padding:0 8px; border-radius:2px; height:16px; line-height:16px; }
+#rally:empty { display:none; }
 #pauseBtn { position:fixed; top:calc(10px + var(--sat)); left:calc(12px + var(--sal)); z-index:310; display:none;
   width:40px; height:40px; border-radius:12px; border:3px solid var(--ink); background:var(--paper); font-size:15px; font-weight:800; color:var(--ink); }
 body.playing #pauseBtn { display:block; }
@@ -373,7 +383,8 @@ body.playing.serving.you-serve #serves { display:flex; }
 @media (min-height:600px) {
   .shot { width:106px; height:96px; font-size:14px; } .shot svg { width:60px; height:38px; }
   .serve { width:140px; height:104px; font-size:16px; } #shots, #serves { gap:20px; }
-  #board { font-size:15px; } #board .num { font-size:26px; }
+  #board { font-size:14px; grid-template-columns:auto auto 22px 36px; } #board .flag, #board .team, #board .srv, #board .num { height:27px; line-height:27px; }
+  #board .num { font-size:18px; } #rally { top:62px; }
 }
 @media (max-height:440px) { #shots { gap:12px; } #shots .shot { width:84px; height:70px; font-size:12px; } #shots .shot svg { height:28px; } }
 @media (max-height:360px) { #shots .shot { width:76px; height:19vh; font-size:11px; } #shots .shot svg { height:7vh; } #shots { gap:4vh; } }
@@ -391,13 +402,13 @@ body.playing.serving.you-serve #serves { display:flex; }
 </head>
 <body class="on-title">
 <div id="rotate-hint"><span>📱</span><p>Turn your device sideways to play!</p></div>
-<div id="buildInfo">v0.14.0 · Updated Dec 4, 2026</div>
+<div id="buildInfo">v0.15.0 · Updated Dec 4, 2026</div>
 
 <canvas id="cv"></canvas>
 
 <div id="hud"><div id="board">
-  <span class="srv" id="srv0"></span><span class="team" id="team0">YOU &amp; PARTNER</span><span class="num" id="sc0">0</span>
-  <span>–</span><span class="num" id="sc1">0</span><span class="team" id="team1">KON &amp; PONTA</span><span class="srv" id="srv1"></span>
+  <span class="flag" id="flag0"></span><span class="team" id="team0">YOU / PARTNER</span><span class="srv" id="srv0"><svg viewBox="0 0 24 24"><g transform="rotate(40 12 12)"><path d="M5 2 L19 2 L15 14 L9 14 Z" fill="none" stroke="#1B2330" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 2 V14" stroke="#1B2330" stroke-width="1.6"/><path d="M8.5 15 h7 v1.5 a3.5 3.5 0 0 1 -7 0 Z" fill="#1B2330"/></g></svg></span><span class="num" id="sc0">0</span>
+  <span class="flag" id="flag1"></span><span class="team" id="team1">KON / PONTA</span><span class="srv" id="srv1"><svg viewBox="0 0 24 24"><g transform="rotate(40 12 12)"><path d="M5 2 L19 2 L15 14 L9 14 Z" fill="none" stroke="#1B2330" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 2 V14" stroke="#1B2330" stroke-width="1.6"/><path d="M8.5 15 h7 v1.5 a3.5 3.5 0 0 1 -7 0 Z" fill="#1B2330"/></g></svg></span><span class="num" id="sc1">0</span>
 </div><div id="rally"></div></div>
 <button id="pauseBtn" aria-label="Pause">❚❚</button>
 
@@ -732,8 +743,11 @@ body.playing.serving.you-serve #serves { display:flex; }
         smashMul: B.smashMul * r.sm, leave: 1 - (1 - 0.5) * m, punish: PUNISH_BASE + PUNISH_STEP * lv };
     });
     YOU.ai = demo ? PARTNER_AI : null;
-    document.getElementById('team1').textContent = pairName(settings.stage);
-    document.getElementById('team0').textContent = teamName();
+    document.getElementById('team1').textContent = pairName(settings.stage).replace(' & ', ' / ');
+    document.getElementById('team0').textContent = teamName().replace(' & ', ' / ');
+    // スコア表の左の色(国旗の位置): 自分のチームはシャツの色、相手はラケットの色
+    document.getElementById('flag0').style.background = (YOU.look.shirtW && YOU.look.shirtW.c1) || '#4FA3E0';
+    document.getElementById('flag1').style.background = RIVALS[d.pair[0]].racket;
     if (bg && builtCity !== d.city) buildBg();
   }
   function speedOf(ch) { return ch.ai ? ch.ai.speed : ch.speed; }
@@ -1912,7 +1926,8 @@ body.playing.serving.you-serve #serves { display:flex; }
   }
   function updateBoard() {
     document.getElementById('sc0').textContent = score[0]; document.getElementById('sc1').textContent = score[1];
-    document.getElementById('srv0').textContent = servingTeam === 0 ? '🏸' : ''; document.getElementById('srv1').textContent = servingTeam === 1 ? '🏸' : '';
+    document.getElementById('srv0').classList.toggle('on', servingTeam === 0); document.getElementById('srv1').classList.toggle('on', servingTeam === 1);
+    document.getElementById('sc0').classList.toggle('lead', score[0] > score[1]); document.getElementById('sc1').classList.toggle('lead', score[1] > score[0]);
   }
   var hintTimer = 0;
   function showHint(t, sec) { var h = document.getElementById('hint'); h.textContent = t; h.classList.add('show'); hintTimer = sec || 0; }
