@@ -26,6 +26,8 @@
   v0.13.0(2026-12-04): My Style を作り直した(保護者の依頼)。カードを画面いっぱいに広げ、左に大きな後ろ姿とラケット。
     シャツ・パンツはデザイン(2 色の模様 6 つ: Center line / Stripes / Hoops / Top band / Half & half / Sash)と Color 1・Color 2、
     シューズ・ラケット(フレーム)・ガット・グリップは色だけ。色はどれも 32 色(PALETTE)から。v0.12.0 で選んだものは近い色で引き継ぐ。
+  v0.16.2(2026-12-04): NET と CLEAR を入れかえ(下 NET・右 CLEAR)、サーブは左 SHORT・右 LONG で下の端にとなり合わせ
+    (自分のサーブの時はヒントをボタンの上へ)。ボタンの外枠の線をなくした(保護者の依頼)。
   v0.16.1(2026-12-04): 円弧はイメージと違ったので(保護者)、ショットのボタンを右下に十字に。キーボードの I・J・K・L と同じ形で
     上 SMASH・左 DROP・下 CLEAR・右 NET。サーブは左 SHORT・下 LONG。
   v0.16.0(2026-12-04): 右のショットのボタンを縦一列から、右下の角を中心にした円弧に(右の親指で押しやすく。保護者の依頼)。
@@ -358,20 +360,20 @@ body.playing #shots { display:block; }
 body.playing.serving #shots { display:none; }
 body.playing.serving.you-serve #serves { display:block; }
 #shots .shot, #serves .shot { position:fixed; z-index:320; }
-.shot { position:relative; width:104px; height:94px; border-radius:16px; border:3px solid var(--ink); background:rgba(255,246,230,.92);
+.shot { position:relative; width:104px; height:94px; border-radius:16px; border:none; background:rgba(255,246,230,.92); /* v0.16.2: 外枠の線はなし(保護者の依頼) */
   color:var(--ink); font-size:11px; font-weight:800; letter-spacing:.03em; display:flex; flex-direction:column; align-items:center;
-  justify-content:center; gap:1px; box-shadow:0 3px 0 rgba(74,46,26,.45); transition:transform .08s, background .12s, opacity .12s;
+  justify-content:center; gap:1px; box-shadow:0 2px 6px rgba(0,0,0,.3); transition:transform .08s, background .12s, opacity .12s;
   touch-action:manipulation; }
 .shot svg { width:58px; height:38px; }
 .shot .key { position:absolute; top:2px; right:5px; font-size:9px; opacity:.45; display:none; }
 @media (hover:hover) and (pointer:fine) { .shot .key { display:block; } }
 .shot.dim { opacity:.32; }
 .shot.soon { border-color:#E0A21B; animation:soon .5s ease-in-out infinite alternate; }
-@keyframes soon { from { box-shadow:0 3px 0 rgba(74,46,26,.45), 0 0 0 0 rgba(255,205,70,.0); } to { box-shadow:0 3px 0 rgba(74,46,26,.45), 0 0 0 5px rgba(255,205,70,.55); } }
+@keyframes soon { from { box-shadow:0 2px 6px rgba(0,0,0,.3), 0 0 0 0 rgba(255,205,70,.0); } to { box-shadow:0 2px 6px rgba(0,0,0,.3), 0 0 0 5px rgba(255,205,70,.55); } }
 .shot.ready { background:linear-gradient(#FFE58A,#FFC23D); transform:scale(1.07); animation:none;
-  box-shadow:0 3px 0 rgba(74,46,26,.45), 0 0 14px 4px rgba(255,215,90,.9); }
+  box-shadow:0 2px 6px rgba(0,0,0,.3), 0 0 14px 4px rgba(255,215,90,.9); }
 .shot.charging { background:linear-gradient(#FFB070,#FF7A3D); color:#fff; transform:scale(1.1); }
-.shot.charging.full { box-shadow:0 3px 0 rgba(74,46,26,.45), 0 0 16px 6px rgba(255,140,60,.9); }
+.shot.charging.full { box-shadow:0 2px 6px rgba(0,0,0,.3), 0 0 16px 6px rgba(255,140,60,.9); }
 .shot .hold { font-size:8.5px; font-weight:800; opacity:.6; letter-spacing:0; }
 .shot:active, .shot.hit { transform:scale(.94) translateY(2px); }
 .serve { width:136px; height:100px; font-size:16px; }
@@ -393,6 +395,9 @@ body.playing.serving.you-serve #serves { display:block; }
   #board .num { font-size:18px; } #rally { top:62px; }
 }
 @media (max-height:440px) { #shots .shot { width:98px; height:84px; font-size:13px; } #shots .shot svg { height:32px; } }
+@media (max-height:440px) { #serves .serve { width:120px; height:88px; font-size:15px; } }
+/* v0.16.2: サーブのボタンは右下に横に並ぶので、自分のサーブの時はヒントをボタンの上へ */
+body.playing.serving.you-serve #hint { bottom:calc(126px + var(--sab)); }
 @media (max-height:360px) { #shots .shot { width:86px; height:22vh; font-size:12px; } #shots .shot svg { height:8vh; } }
 
 /* 横向き専用(SPEC.md §4): 縦持ちのスマホ・タブレットでは回転をお願いする */
@@ -408,7 +413,7 @@ body.playing.serving.you-serve #serves { display:block; }
 </head>
 <body class="on-title">
 <div id="rotate-hint"><span>📱</span><p>Turn your device sideways to play!</p></div>
-<div id="buildInfo">v0.16.1 · Updated Dec 4, 2026</div>
+<div id="buildInfo">v0.16.2 · Updated Dec 4, 2026</div>
 
 <canvas id="cv"></canvas>
 
@@ -1447,16 +1452,18 @@ body.playing.serving.you-serve #serves { display:block; }
     buildBg(); layoutPad();
   }
   // v0.16.1(保護者の依頼で円弧はやめた): ショットのボタンを右下に十字に並べる。キーボードの I・J・K・L と同じ形で、
-  // 上 SMASH(I)・左 DROP(J)・下 CLEAR(K)・右 NET(L)。サーブは左 SHORT(J)・下 LONG(K)。並びは HTML のボタンの順(SMASH・CLEAR・DROP・NET)。
+  // 上 SMASH(I)・左 DROP(J)・下 CLEAR(K)・右 NET(L)。サーブは左 SHORT(J)・下 LONG(K)。
+  // v0.16.2(保護者の依頼): NET と CLEAR を入れかえて、下 NET・右 CLEAR。サーブも CLEAR に合わせて LONG を右に並びは HTML のボタンの順(SMASH・CLEAR・DROP・NET)。
   // 上と下のボタンは左右のボタンと重ならないよう、ボタン1つ分(+すき間)上下にずらす
   function layoutPad() {
-    [['shots', ['top', 'bottom', 'left', 'right']], ['serves', ['left', 'bottom']]].forEach(function (g) {
+    [['shots', ['top', 'right', 'left', 'bottom']], ['serves', ['left', 'right']]].forEach(function (g) {
       var bs = document.querySelectorAll('#' + g[0] + ' .shot');
       if (!bs.length) return;
       var cs = getComputedStyle(bs[0]), bw = parseFloat(cs.width), bh = parseFloat(cs.height), m = 8, gap = 8;
       var dh = bw * 0.62, dv = bh + gap / 2;
       dv = Math.min(dv, (H - safe.t - safe.b - 70 - 3 * bh) / 2 + bh); // 低い画面では上のボタンがスコア表にかからない所まで
       var cx = m + dh + bw / 2, cy = m + dv + bh / 2;
+      if (g[1].indexOf('bottom') < 0) { dh = (bw + gap) / 2; cx = m + dh + bw / 2; cy = m + bh / 2; } // サーブ(左右の2つだけ)は下の端に、となり合わせで
       for (var i = 0; i < bs.length; i++) {
         var pos = g[1][i], x = cx + (pos === 'left' ? dh : pos === 'right' ? -dh : 0), y = cy + (pos === 'top' ? dv : pos === 'bottom' ? -dv : 0);
         bs[i].style.right = 'calc(' + Math.round(x - bw / 2) + 'px + var(--sar))';
