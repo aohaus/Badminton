@@ -26,6 +26,12 @@
   v0.13.0(2026-12-04): My Style を作り直した(保護者の依頼)。カードを画面いっぱいに広げ、左に大きな後ろ姿とラケット。
     シャツ・パンツはデザイン(2 色の模様 6 つ: Center line / Stripes / Hoops / Top band / Half & half / Sash)と Color 1・Color 2、
     シューズ・ラケット(フレーム)・ガット・グリップは色だけ。色はどれも 32 色(PALETTE)から。v0.12.0 で選んだものは近い色で引き継ぐ。
+  v0.17.1(2026-12-05): ほかのカード(Records・Review・Book・Style・一時停止・結果)と、試合中の一時停止ボタン・ヒントも
+    ホーム画面と同じ紺と金のデザインに(保護者の依頼)。Review と Book の見出しの絵文字はやめた。
+  v0.17.0(2026-12-05): ホーム画面(World Tour の地図と右のカード)を試合の画面のトーンに(保護者の依頼「絵のトーンがばらつく」)。
+    紺の半透明のパネル・白い文字・金色のアクセント(スコア表と同じ)。茶色の太い枠・絵本の地図(波・木)・絵文字はやめ、
+    暗い平らな地図(勝った所は金の輪と星、行ける所は青、まだの所は鍵)と線のアイコンに。v0.17.1 でほかのカードも。
+  v0.16.4(2026-12-05): サーブの2つのボタンを右の端に縦に(上 LONG・下 SHORT)。下のボタンの下の端は広告板より上で、コートにかからない(保護者の依頼)。
   v0.16.3(2026-12-04): サーブの2つのボタンを他のボタンと同じ透け具合にして、コートにかからない右上(広告板の上、スタンドの前)へ(保護者の依頼)。
     ヒントは元の下の真ん中に戻した。
   v0.16.2(2026-12-04): NET と CLEAR を入れかえ(下 NET・右 CLEAR)、サーブは左 SHORT・右 LONG で下の端にとなり合わせ
@@ -330,6 +336,76 @@ body.ov #hub-link, body.ov #buildInfo, body:not(.on-title) #title-frame, body:no
 #records .stat span, #records .stat small { white-space:normal; line-height:1.2; }
 #resultSub { font-size:13px; font-weight:700; opacity:.75; }
 
+/* ── ホーム画面を試合の画面(暗いアリーナ・大会中継の表示)に合わせる(v0.17.0、2026-12-05、保護者の依頼「絵のトーンがばらつく」)。
+   紺の半透明のパネル・白い文字・金色のアクセント。茶色の太い枠と絵本の地図(波・木)はやめて、暗い平らな地図に ── */
+#title.overlay { background:linear-gradient(rgba(8,12,22,.55), rgba(8,12,22,.78)); }
+.overlay .card { background:rgba(14,20,34,.92); border:1px solid rgba(255,255,255,.1); border-radius:12px; color:#EEF2F8;
+  box-shadow:0 12px 32px rgba(0,0,0,.45); font-family:Inter, system-ui, -apple-system, sans-serif; }
+.overlay .logo { color:#fff; text-transform:uppercase; letter-spacing:.06em; font-weight:900; }
+.overlay .logo span { color:#E8B84A; -webkit-text-stroke:0; }
+#title .sub { color:#9AA6B8; opacity:1; text-transform:uppercase; letter-spacing:.12em; font-size:11.5px; }
+#title .sub b { color:#E8B84A; }
+#title #hub-link { color:#fff; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.2); border-radius:8px; box-shadow:none;
+  display:inline-flex; align-items:center; gap:6px; letter-spacing:.06em; text-transform:uppercase; font-size:12px; padding:5px 12px; }
+#title .ico { width:16px; height:16px; flex:none; }
+#title .stopFlag { font-size:28px; }
+#title .stopCup { color:#fff; text-transform:uppercase; letter-spacing:.04em; font-weight:900; }
+#title .stopCity { color:#9AA6B8; opacity:1; text-transform:uppercase; letter-spacing:.1em; font-size:11px; margin-top:2px; }
+#title .stopVs { background:radial-gradient(closest-side at 50% 70%, rgba(255,255,255,.16), rgba(255,255,255,0)); }
+#title .stopVs b { color:#9AA6B8; opacity:1; }
+#title .stopNames { color:#fff; letter-spacing:.06em; text-transform:uppercase; }
+#title .stopState { border:none; border-radius:4px; color:#fff; letter-spacing:.1em; text-transform:uppercase; font-size:11px; padding:3px 10px; background:#4A5670; }
+#title .stopState.won { background:#C9A24A; } #title .stopState.next { background:#2F7DE1; } #title .stopState.lock { opacity:1; background:#3A4458; color:#C3CBD8; }
+#title .stopFast { display:inline-block; vertical-align:middle; margin-left:6px; font-size:10px; letter-spacing:.12em; color:#12203A; background:#E8B84A; border-radius:3px; padding:1px 5px; }
+#title .stopUnknown { display:flex; gap:22px; justify-content:center; padding:14px 0 8px; }
+#title .stopUnknown i { width:56px; height:72px; border-radius:28px 28px 10px 10px; background:rgba(255,255,255,.1); }
+.overlay .titleMenuItem { background:#2F7DE1; border:none; border-radius:10px; box-shadow:0 4px 14px rgba(47,125,225,.35); color:#fff; text-shadow:none;
+  letter-spacing:.08em; text-transform:uppercase; font-weight:900; }
+.overlay .titleMenuItem:active { transform:translateY(2px); box-shadow:none; }
+.overlay .titleMenuItem:disabled { background:#3A4458; box-shadow:none; color:#8A93A5; }
+.overlay .titleMenuItem.plain { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16); box-shadow:none; color:#E6EBF3;
+  display:inline-flex; align-items:center; justify-content:center; gap:7px; letter-spacing:.06em; font-size:13px; }
+#title .titleMenu.row .titleMenuItem.plain { flex:1 1 0; min-width:0 !important; padding-left:6px; padding-right:6px; white-space:nowrap; }
+@media (max-height:440px), (max-width:700px) { /* 小さい画面: 下の3つのボタンと街の行が1行に入るように */
+  #title .titleMenu.row .titleMenuItem.plain { font-size:11px; letter-spacing:.02em; gap:4px; }
+  #title .titleMenu.row .ico { width:13px; height:13px; }
+  #title .stopCity { font-size:9.5px; letter-spacing:.05em; white-space:nowrap; }
+  #title .stopCup { font-size:15px; }
+}
+
+/* ── ほかのカード(Records・Review・Book・Style・一時停止・結果)も同じ暗いデザインに(v0.17.1、2026-12-05、保護者の依頼)。
+   カードの中では --ink を細い線の色、--paper を紺にして、白い地の部品は半透明の白に ── */
+.overlay { --ink:rgba(255,255,255,.18); --paper:#16203A; --lo:#8EC2F0; }
+.overlay.dim { background:rgba(6,10,18,.62); }
+.overlay.dim .card { background:rgba(14,20,34,.96); }
+/* 試合中の一時停止ボタンと下のヒントも同じ紺に */
+body #pauseBtn { background:rgba(14,20,34,.85); border:1px solid rgba(255,255,255,.18); color:#fff; }
+body #hint { background:rgba(14,20,34,.88); border:1px solid rgba(255,255,255,.18); color:#fff; }
+.overlay .opt button, .overlay .styTab, .overlay .styWh, .overlay .ltab, .overlay #bkTabs button, .overlay .rival {
+  color:#E6EBF3; background:rgba(255,255,255,.06); border-width:1px; }
+.overlay .opt button.on, .overlay .styTab.on, .overlay .ltab.on, .overlay #bkTabs button.on, .overlay .rival.on { background:#2F7DE1; color:#fff; border-color:#2F7DE1; }
+.overlay .styWh.on { background:rgba(79,163,224,.2); border-color:var(--hi); }
+.overlay .stat { background:rgba(255,255,255,.05); border-width:1px; }
+.overlay .stat.new { background:rgba(232,184,74,.14); border-color:#E8B84A; }
+.overlay .stat i, .overlay .ltile em { border:none; }
+#records .stat + .stat { border-left:1px dashed rgba(255,255,255,.16); }
+.overlay .badge { background:rgba(232,184,74,.12); border:1px solid rgba(232,184,74,.6); color:#F3E3B5; }
+.overlay .badge b, .overlay #rvPlayed b { color:#F59E6B; }
+.overlay .ltile { background:rgba(255,255,255,.05); border-width:1px; }
+.overlay .ltile.weak { background:rgba(226,87,60,.12); border-color:#E2573C; }
+.overlay .ltile .ls, .overlay .ldetail i, .overlay #rvBetter b, .overlay #bkRemember { color:#7FD39A; }
+.overlay .ltile .bar { background:rgba(255,255,255,.12); border:none; }
+.overlay .ldetail { background:rgba(79,163,224,.12); }
+.overlay #rvLesson { background:rgba(255,255,255,.08); border-width:1px; }
+.overlay #rvLesson.good { background:rgba(78,154,74,.22); border-color:#4E9A4A; color:#8FE08A; }
+.overlay #styCanvas { background:radial-gradient(ellipse at 50% 60%, #26365A, #111A2C 75%); border-width:1px; }
+.overlay .styPat { background:rgba(255,255,255,.08); border-width:1px; }
+.overlay #resultTitle { color:#fff; text-transform:uppercase; letter-spacing:.06em; font-weight:900; }
+.overlay #resultScore { color:#E8B84A; font-variant-numeric:tabular-nums; }
+.overlay #resultSub { color:#9AA6B8; opacity:1; }
+.overlay .rvHead b { color:#fff; letter-spacing:.04em; } .overlay .rvHead span { color:#9AA6B8; opacity:1; }
+.overlay .review-btn { background:#6D4FD0 !important; box-shadow:0 4px 14px rgba(109,79,208,.35); }
+
 /* ── HUD ── */
 #hud { position:fixed; top:calc(8px + var(--sat)); left:0; right:0; z-index:300; pointer-events:none; display:none; }
 body.playing #hud { display:block; }
@@ -415,7 +491,7 @@ body.playing.serving.you-serve #serves { display:block; }
 </head>
 <body class="on-title">
 <div id="rotate-hint"><span>📱</span><p>Turn your device sideways to play!</p></div>
-<div id="buildInfo">v0.16.3 · Updated Dec 4, 2026</div>
+<div id="buildInfo">v0.17.1 · Updated Dec 5, 2026</div>
 
 <canvas id="cv"></canvas>
 
@@ -447,14 +523,14 @@ body.playing.serving.you-serve #serves { display:block; }
 <div class="overlay show" id="title"><div class="tour">
   <!-- ホーム画面 = World Tour(2026-11-27、Moku 版の Moku World Tour から): 東南アジアの絵本の地図に大会をめぐる道すじ。勝った所にトロフィー、次の所に YOU & PARTNER -->
   <div class="card tourMap">
-    <div class="tourHead"><div><div class="logo">Smash<span>Tour</span></div><div class="sub">🌏 World Tour · <b id="tourCount">0 / 4</b> 🏆</div></div>
-      <a id="hub-link" href="../">🏠 Home</a></div>
+    <div class="tourHead"><div><div class="logo">Smash<span>Tour</span></div><div class="sub">World Tour · <b id="tourCount">0 / 4</b></div></div>
+      <a id="hub-link" href="../"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7M6 10v10h12V10"/></svg>Home</a></div>
     <svg id="tourSvg" viewBox="0 0 980 630" preserveAspectRatio="xMidYMid meet" aria-label="Tour map"></svg>
   </div>
   <div class="card tourSide">
     <div id="stopCard"></div>
     <div><div class="titleMenu"><button class="titleMenuItem" id="playBtn">▶ Play</button></div>
-    <div class="titleMenu row"><button class="titleMenuItem plain small" id="recordsBtn">📊 Records</button><button class="titleMenuItem plain small" id="bookBtn">📖 Book</button><button class="titleMenuItem plain small" id="styleBtn">🎽 Style</button></div></div>
+    <div class="titleMenu row"><button class="titleMenuItem plain small" id="recordsBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg>Records</button><button class="titleMenuItem plain small" id="bookBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 5c3-1.2 6-1.2 9 1 3-2.2 6-2.2 9-1v14c-3-1.2-6-1.2-9 1-3-2.2-6-2.2-9-1Z M12 6v14"/></svg>Book</button><button class="titleMenuItem plain small" id="styleBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 3 3 6.5l2.5 4L8 9.5V21h8V9.5l2.5 1 2.5-4L16 3c-.8 1.8-2.2 2.8-4 2.8S8.8 4.8 8 3Z"/></svg>Style</button></div></div>
   </div>
 </div></div>
 
@@ -475,7 +551,7 @@ body.playing.serving.you-serve #serves { display:block; }
 </div></div>
 
 <div class="overlay dim" id="book"><div class="card rv bk">
-  <div class="rvHead"><b>📖 Tactics Book</b><span id="bkCount"></span></div>
+  <div class="rvHead"><b>Tactics Book</b><span id="bkCount"></span></div>
   <div id="bkTabs"></div>
   <div class="rvBody"><canvas id="bkCanvas" width="520" height="270"></canvas>
     <div class="rvText"><div id="bkTitle"></div><div id="bkHow"></div><div id="bkRemember"></div><div id="bkStats"></div></div></div>
@@ -504,7 +580,7 @@ body.playing.serving.you-serve #serves { display:block; }
   <div id="resultBadges"></div>
   <div id="resultStats" class="stats"></div>
   <div class="titleMenu row"><button class="titleMenuItem" id="againBtn">▶ Play Again</button>
-  <button class="titleMenuItem review-btn" id="reviewBtn">🧠 Review</button>
+  <button class="titleMenuItem review-btn" id="reviewBtn">Review</button>
   <button class="titleMenuItem plain" id="menuBtn">Menu</button></div>
 </div></div>
 
@@ -1398,7 +1474,7 @@ body.playing.serving.you-serve #serves { display:block; }
     nextStage = w === 0 && st + 1 < STAGES.length ? st + 1 : st;
     document.getElementById('againBtn').textContent = nextStage !== st ? '✈️ Fly to the next city' : w === 0 ? '▶ Play Again' : '▶ Try Again';
     var rb = document.getElementById('reviewBtn'); rb.style.display = review.cards.length ? '' : 'none';
-    rb.innerHTML = '🧠 Review <small>Tactics ' + review.tactics + '%</small>';
+    rb.innerHTML = 'Review <small>Tactics ' + review.tactics + '%</small>'; // v0.17.1: 絵文字はやめた
     setTimeout(function () { show('result', true); }, 700);
   }
 
@@ -1455,21 +1531,21 @@ body.playing.serving.you-serve #serves { display:block; }
   }
   // v0.16.1(保護者の依頼で円弧はやめた): ショットのボタンを右下に十字に並べる。キーボードの I・J・K・L と同じ形で、
   // 上 SMASH(I)・左 DROP(J)・下 CLEAR(K)・右 NET(L)。サーブは左 SHORT(J)・下 LONG(K)。
-  // v0.16.2(保護者の依頼): NET と CLEAR を入れかえて、下 NET・右 CLEAR。サーブも CLEAR に合わせて LONG を右に並びは HTML のボタンの順(SMASH・CLEAR・DROP・NET)。
+  // v0.16.2(保護者の依頼): NET と CLEAR を入れかえて、下 NET・右 CLEAR。v0.16.4 からサーブは右の端に縦に(上 LONG・下 SHORT)並びは HTML のボタンの順(SMASH・CLEAR・DROP・NET)。
   // 上と下のボタンは左右のボタンと重ならないよう、ボタン1つ分(+すき間)上下にずらす
   function layoutPad() {
-    [['shots', ['top', 'right', 'left', 'bottom']], ['serves', ['left', 'right']]].forEach(function (g) {
+    [['shots', ['top', 'right', 'left', 'bottom']], ['serves', ['bottom', 'top']]].forEach(function (g) {
       var bs = document.querySelectorAll('#' + g[0] + ' .shot');
       if (!bs.length) return;
       var cs = getComputedStyle(bs[0]), bw = parseFloat(cs.width), bh = parseFloat(cs.height), m = 8, gap = 8;
       var dh = bw * 0.62, dv = bh + gap / 2;
       dv = Math.min(dv, (H - safe.t - safe.b - 70 - 3 * bh) / 2 + bh); // 低い画面では上のボタンがスコア表にかからない所まで
       var cx = m + dh + bw / 2, cy = m + dv + bh / 2;
-      if (g[1].indexOf('bottom') < 0) { // サーブ(左右の2つだけ)はとなり合わせで、コートにかからない右上(スタンドの前)に
-        dh = (bw + gap) / 2; cx = m + dh + bw / 2;
+      if (g[0] === 'serves') { // サーブは右の端に縦に2つ(v0.16.4、保護者の依頼。上 LONG・下 SHORT)、コートにかからない右上(スタンドの前)に
+        dh = 0; dv = (bh + gap) / 2; cx = m + bw / 2;
         var boardTop = P(HL, 0.62, -HW - 2.0)[1]; // コートの向こうの LED の広告板の上の端の高さ(buildBg の boardH 0.62・backZ と同じ)
-        cy = H - boardTop + 6 + bh / 2; // 下からの位置。ボタンの下の端が広告板より上(コートにも広告板の文字にもかからない)
-        cy = Math.min(cy, H - safe.t - safe.b - 12 - bh / 2);
+        cy = H - boardTop + 6 + dv + bh / 2; // 下からの位置(2つの真ん中)。下のボタンの下の端が広告板より上(コートにも広告板の文字にもかからない)
+        cy = Math.min(cy, H - safe.t - safe.b - 12 - dv - bh / 2);
       }
       for (var i = 0; i < bs.length; i++) {
         var pos = g[1][i], x = cx + (pos === 'left' ? dh : pos === 'right' ? -dh : 0), y = cy + (pos === 'top' ? dv : pos === 'bottom' ? -dv : 0);
@@ -2067,15 +2143,14 @@ body.playing.serving.you-serve #serves { display:block; }
   ];
   var ROUTE_CTRL = [[105.4, 3.4], [104.6, 8.6], [108.6, 3.0]]; // 大会と大会のあいだの道すじが海の上を通るように
   var tourBase = '';
-  function tourBaseSvg() {
-    var o = '<defs><pattern id="tw" width="70" height="30" patternUnits="userSpaceOnUse"><path d="M6 18 q8 -7 16 0 t16 0" stroke="#9FD3EC" stroke-width="2.5" fill="none" stroke-linecap="round"/></pattern></defs>';
-    o += '<rect x="0" y="0" width="980" height="630" rx="18" fill="#BFE6F5"/><rect x="0" y="0" width="980" height="630" rx="18" fill="url(#tw)"/>';
-    LANDS.forEach(function (L) { o += '<path d="M' + L.map(function (q) { return MP(q[0], q[1]).map(function (v) { return v.toFixed(0); }).join(' '); }).join(' L') + ' Z" fill="#CFE5A6" stroke="#4A2E1A" stroke-width="4" stroke-linejoin="round"/>'; });
-    // 小さな木と国の名前(うすく)
-    [[99.6, 15], [102.5, 5.3], [101.5, -1.5], [113, 0.5], [110, -7.2], [104.8, 12.6]].forEach(function (q) { var m = MP(q[0], q[1]); o += '<g transform="translate(' + m[0] + ' ' + m[1] + ')"><rect x="-2.5" y="-2" width="5" height="12" fill="#8A5A33"/><circle cx="0" cy="-9" r="11" fill="#7FB56A" stroke="#4A2E1A" stroke-width="2.5"/></g>'; });
-    [['THAILAND', 101.3, 15.0], ['MALAYSIA', 102.9, 6.3], ['INDONESIA', 101.2, -2.8], ['BORNEO', 113.6, 1.4]].forEach(function (t) { var m = MP(t[1], t[2]); o += '<text x="' + m[0] + '" y="' + m[1] + '" font-size="19" font-weight="800" fill="#4A2E1A" opacity=".28" text-anchor="middle" letter-spacing="3">' + t[0] + '</text>'; });
+  function tourBaseSvg() { // v0.17.0: 暗い平らな地図(試合の画面に合わせて。波と木はやめた)
+    var o = '<defs><pattern id="tg" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M70 0 H0 V70" stroke="rgba(255,255,255,.05)" stroke-width="1.5" fill="none"/></pattern></defs>';
+    o += '<rect x="0" y="0" width="980" height="630" rx="10" fill="#12203A"/><rect x="0" y="0" width="980" height="630" rx="10" fill="url(#tg)"/>';
+    LANDS.forEach(function (L) { o += '<path d="M' + L.map(function (q) { return MP(q[0], q[1]).map(function (v) { return v.toFixed(0); }).join(' '); }).join(' L') + ' Z" fill="#26364F" stroke="#41587C" stroke-width="2" stroke-linejoin="round"/>'; });
+    // 国の名前(うすく)
+    [['THAILAND', 101.3, 15.0], ['MALAYSIA', 102.9, 6.3], ['INDONESIA', 101.2, -2.8], ['BORNEO', 113.6, 1.4]].forEach(function (t) { var m = MP(t[1], t[2]); o += '<text x="' + m[0] + '" y="' + m[1] + '" font-size="17" font-weight="800" fill="#8FA0BD" opacity=".45" text-anchor="middle" letter-spacing="5">' + t[0] + '</text>'; });
     // 方位(N)
-    o += '<g transform="translate(925 60)"><circle r="30" fill="#FFF6E6" stroke="#4A2E1A" stroke-width="3"/><path d="M0 -22 L7 0 L0 -4 L-7 0 Z" fill="#E85A4F" stroke="#4A2E1A" stroke-width="2"/><text y="20" font-size="15" font-weight="800" text-anchor="middle" fill="#4A2E1A">N</text></g>';
+    o += '<g transform="translate(930 56)"><circle r="24" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/><path d="M0 -17 L6 2 L0 -2 L-6 2 Z" fill="#E8B84A"/><text y="17" font-size="12" font-weight="800" text-anchor="middle" fill="#C3CBD8">N</text></g>';
     return o;
   }
   function renderTour() {
@@ -2086,27 +2161,28 @@ body.playing.serving.you-serve #serves { display:block; }
     var o = tourBase, pts = STAGES.map(function (d) { var pl = PLACES_T[d.city], m = MP(pl.at[0], pl.at[1]); return [m[0] + pl.off[0], m[1] + pl.off[1]]; });
     for (var i = 0; i < pts.length - 1; i++) { // 道すじ: 勝った所までは実線、その先は点線
       var c0 = MP(ROUTE_CTRL[i][0], ROUTE_CTRL[i][1]), done = won(i) && i + 1 < progress.unlocked;
-      o += '<path id="tseg' + i + '" d="M' + pts[i].join(' ') + ' Q' + c0.join(' ') + ' ' + pts[i + 1].join(' ') + '" fill="none" stroke="' + (done ? '#E0A21B' : '#4A2E1A') + '" stroke-width="' + (done ? 7 : 4) + '" stroke-dasharray="' + (done ? '0' : '4 12') + '" stroke-linecap="round" opacity="' + (done ? 1 : .6) + '"/>';
+      o += '<path id="tseg' + i + '" d="M' + pts[i].join(' ') + ' Q' + c0.join(' ') + ' ' + pts[i + 1].join(' ') + '" fill="none" stroke="' + (done ? '#E8B84A' : '#FFFFFF') + '" stroke-width="' + (done ? 5 : 3) + '" stroke-dasharray="' + (done ? '0' : '3 11') + '" stroke-linecap="round" opacity="' + (done ? 1 : .4) + '"/>';
     }
     STAGES.forEach(function (d, i) {
       var pl = PLACES_T[d.city], m = pts[i], open = i < progress.unlocked, w = won(i), sel = i === settings.stage;
-      var fill = w ? '#FFD86B' : open ? '#FFFFFF' : '#D9D3C7';
+      var ring = w ? '#E8B84A' : open ? '#4FA3E0' : '#4A5670'; // v0.17.0: 印は暗い丸に色の輪(金 = 優勝・青 = 行ける・灰 = まだ)
       o += '<g class="stop" data-stage="' + i + '" transform="translate(' + m[0] + ' ' + m[1] + ')">';
       if (open && !w) o += '<circle class="pulse" r="40" fill="none" stroke="#4FA3E0" stroke-width="5"/>';
-      if (sel) o += '<circle r="44" fill="rgba(79,163,224,.22)" stroke="#3E8FCC" stroke-width="4"/>';
-      o += '<circle r="31" fill="' + fill + '" stroke="#4A2E1A" stroke-width="4"/>';
-      o += '<text y="11" font-size="31" text-anchor="middle"' + (open ? '' : ' opacity=".45"') + '>' + (open ? pl.flag : '🔒') + '</text>';
-      if (w) o += '<text x="27" y="-20" font-size="25" text-anchor="middle">🏆</text>';
+      if (sel) o += '<circle r="43" fill="rgba(79,163,224,.18)" stroke="#4FA3E0" stroke-width="2.5"/>';
+      o += '<circle r="30" fill="#0F1828" stroke="' + ring + '" stroke-width="4"/>';
+      if (open) o += '<text y="10" font-size="28" text-anchor="middle">' + pl.flag + '</text>';
+      else o += '<g fill="none" stroke="#8A93A5" stroke-width="3.5" stroke-linejoin="round"><rect x="-10" y="-4" width="20" height="16" rx="3" fill="#8A93A5"/><path d="M-6 -4 v-5 a6 6 0 0 1 12 0 v5"/></g>';
+      if (w) o += '<g transform="translate(24 -22)"><circle r="11" fill="#E8B84A"/><path d="M0 -6 L1.8 -1.9 L6.2 -1.9 L2.7 0.9 L4 5.2 L0 2.6 L-4 5.2 L-2.7 0.9 L-6.2 -1.9 L-1.8 -1.9 Z" fill="#12203A"/></g>';
       var lb = pl.lab;
-      o += '<text x="' + lb[1] + '" y="' + lb[2] + '" font-size="22" font-weight="800" text-anchor="' + lb[0] + '" fill="#4A2E1A" stroke="#FFF6E6" stroke-width="6" paint-order="stroke">' + pl.city + '</text>';
-      o += '<text x="' + lb[1] + '" y="' + (lb[2] + 21) + '" font-size="15" font-weight="800" text-anchor="' + lb[0] + '" fill="#1E4A75" stroke="#FFF6E6" stroke-width="5" paint-order="stroke">' + (i + 1) + '. ' + d.cup.replace('SmashTour ', '') + (d.fast ? ' ⚡' : '') + '</text>';
+      o += '<text x="' + lb[1] + '" y="' + lb[2] + '" font-size="21" font-weight="800" text-anchor="' + lb[0] + '" fill="#FFFFFF" stroke="#12203A" stroke-width="6" paint-order="stroke" letter-spacing="1">' + pl.city.toUpperCase() + '</text>';
+      o += '<text x="' + lb[1] + '" y="' + (lb[2] + 20) + '" font-size="14" font-weight="700" text-anchor="' + lb[0] + '" fill="' + (w ? '#E8B84A' : '#9FB3D1') + '" stroke="#12203A" stroke-width="5" paint-order="stroke">' + (i + 1) + '. ' + d.cup.replace('SmashTour ', '') + (d.fast ? ' · FAST' : '') + '</text>';
       o += '</g>';
     });
     // YOU & PARTNER の印(いまいる所)
     var hm = pts[here]; tourPts = pts;
     var tw = Math.max(116, 46 + Array.from(teamName()).reduce(function (a, ch) { return a + (ch.charCodeAt(0) > 255 ? 15 : 10); }, 0)); // 名前の長さに合わせる
-    o += '<g id="tourToken" pointer-events="none" transform="translate(' + hm[0] + ' ' + (hm[1] - 40) + ')"><g class="token"><rect x="' + (-tw / 2) + '" y="-34" width="' + tw + '" height="30" rx="15" fill="#4FA3E0" stroke="#4A2E1A" stroke-width="3"/>' +
-      '<text y="-13" font-size="15" font-weight="800" text-anchor="middle" fill="#fff">🏸 ' + esc(teamName()) + '</text><path d="M-7 -5 L0 6 L7 -5 Z" fill="#4FA3E0" stroke="#4A2E1A" stroke-width="3" stroke-linejoin="round"/></g></g>';
+    o += '<g id="tourToken" pointer-events="none" transform="translate(' + hm[0] + ' ' + (hm[1] - 40) + ')"><g class="token"><rect x="' + (-tw / 2) + '" y="-34" width="' + tw + '" height="28" rx="5" fill="#2F7DE1"/>' +
+      '<text y="-14" font-size="14" font-weight="800" text-anchor="middle" fill="#fff" letter-spacing="1">' + esc(teamName()) + '</text><path d="M-7 -7 L0 4 L7 -7 Z" fill="#2F7DE1"/></g></g>';
     document.getElementById('tourSvg').innerHTML = o;
     document.getElementById('tourCount').textContent = nWon + ' / ' + STAGES.length;
     renderStopCard();
@@ -2120,11 +2196,11 @@ body.playing.serving.you-serve #serves { display:block; }
     var i = settings.stage, d = STAGES[i], pl = PLACES_T[d.city], open = i < progress.unlocked, w = progress.beaten[d.pair.join('-')];
     var prev = i ? STAGES[i - 1].cup.replace('SmashTour ', '') : '';
     document.getElementById('stopCard').innerHTML =
-      '<div class="stopFlag">' + pl.flag + '</div><div class="stopCup">' + d.cup.replace('SmashTour ', '') + (d.fast ? ' ⚡' : '') + '</div>' +
+      '<div class="stopFlag">' + pl.flag + '</div><div class="stopCup">' + d.cup.replace('SmashTour ', '') + (d.fast ? '<span class="stopFast">FAST</span>' : '') + '</div>' +
       '<div class="stopCity">' + pl.city + ' · ' + (d.boss ? 'Final' : 'Match ' + (i + 1)) + ' · 15 points</div>' +
-      '<div class="stopVs">' + (open ? '<canvas width="150" height="190" data-kind="' + d.pair[0] + '"></canvas><b>&amp;</b><canvas width="150" height="190" data-kind="' + d.pair[1] + '"></canvas>' : '<div style="font-size:42px;padding:10px 0">❔ ❔</div>') + '</div>' +
+      '<div class="stopVs">' + (open ? '<canvas width="150" height="190" data-kind="' + d.pair[0] + '"></canvas><b>&amp;</b><canvas width="150" height="190" data-kind="' + d.pair[1] + '"></canvas>' : '<div class="stopUnknown"><i></i><i></i></div>') + '</div>' +
       '<div class="stopNames">' + (open ? 'VS ' + pairName(i) : 'Rivals: ? & ?') + '</div>' +
-      '<div class="stopState ' + (w ? 'won' : open ? 'next' : 'lock') + '">' + (w ? '🏆 Champions' + (w > 1 ? ' ×' + w : '') : open ? (d.boss ? '👑 Final stop!' : '✨ Next stop!') : '🔒 Win the ' + prev + ' first') + '</div>';
+      '<div class="stopState ' + (w ? 'won' : open ? 'next' : 'lock') + '">' + (w ? 'Champions' + (w > 1 ? ' ×' + w : '') : open ? (d.boss ? 'Final stop' : 'Next stop') : 'Win the ' + prev + ' first') + '</div>';
     Array.prototype.forEach.call(document.querySelectorAll('#stopCard canvas[data-kind]'), function (cv2) { drawPortrait(cv2, cv2.getAttribute('data-kind')); });
     document.getElementById('playBtn').disabled = !open;
     document.getElementById('playBtn').textContent = w ? '▶ Play again' : '▶ Play';
