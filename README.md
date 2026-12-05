@@ -11,7 +11,7 @@ https://aohaus.github.io/Badminton/
 | ErrorZero | [/Badminton/ErrorZero/](https://aohaus.github.io/Badminton/ErrorZero/) | aohaus/ErrorZero | v1.5.0（前の安定版は `ErrorZero/v1.2.1.html`・`ErrorZero/v1.0.4.html`） |
 | Shatomin | [/Badminton/Shatomin/](https://aohaus.github.io/Badminton/Shatomin/) | aohaus/Shatomin | v1.0.5 |
 | TacticsLab | [/Badminton/TacticsLab/](https://aohaus.github.io/Badminton/TacticsLab/) | （新規） | v1.1.0（戦術14シナリオ＋スカウティング9問） |
-| SmashTour | [/Badminton/SmashTour/](https://aohaus.github.io/Badminton/SmashTour/) | aohaus/Moku-ai の moku-badminton.html v0.10.11（コミット `1ee3634`） | v0.16.3（ダブルスのバドミントンゲーム。画面は英語） |
+| SmashTour | [/Badminton/SmashTour/](https://aohaus.github.io/Badminton/SmashTour/) | aohaus/Moku-ai の moku-badminton.html v0.10.11（コミット `1ee3634`） | v0.16.4（ダブルスのバドミントンゲーム。画面は英語） |
 
 ## 開発版
 
