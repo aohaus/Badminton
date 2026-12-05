@@ -26,9 +26,11 @@
   v0.13.0(2026-12-04): My Style を作り直した(保護者の依頼)。カードを画面いっぱいに広げ、左に大きな後ろ姿とラケット。
     シャツ・パンツはデザイン(2 色の模様 6 つ: Center line / Stripes / Hoops / Top band / Half & half / Sash)と Color 1・Color 2、
     シューズ・ラケット(フレーム)・ガット・グリップは色だけ。色はどれも 32 色(PALETTE)から。v0.12.0 で選んだものは近い色で引き継ぐ。
+  v0.17.1(2026-12-05): ほかのカード(Records・Review・Book・Style・一時停止・結果)と、試合中の一時停止ボタン・ヒントも
+    ホーム画面と同じ紺と金のデザインに(保護者の依頼)。Review と Book の見出しの絵文字はやめた。
   v0.17.0(2026-12-05): ホーム画面(World Tour の地図と右のカード)を試合の画面のトーンに(保護者の依頼「絵のトーンがばらつく」)。
     紺の半透明のパネル・白い文字・金色のアクセント(スコア表と同じ)。茶色の太い枠・絵本の地図(波・木)・絵文字はやめ、
-    暗い平らな地図(勝った所は金の輪と星、行ける所は青、まだの所は鍵)と線のアイコンに。Records・Book・Style のカードはまだ前のまま。
+    暗い平らな地図(勝った所は金の輪と星、行ける所は青、まだの所は鍵)と線のアイコンに。v0.17.1 でほかのカードも。
   v0.16.4(2026-12-05): サーブの2つのボタンを右の端に縦に(上 LONG・下 SHORT)。下のボタンの下の端は広告板より上で、コートにかからない(保護者の依頼)。
   v0.16.3(2026-12-04): サーブの2つのボタンを他のボタンと同じ透け具合にして、コートにかからない右上(広告板の上、スタンドの前)へ(保護者の依頼)。
     ヒントは元の下の真ん中に戻した。
@@ -337,10 +339,10 @@ body.ov #hub-link, body.ov #buildInfo, body:not(.on-title) #title-frame, body:no
 /* ── ホーム画面を試合の画面(暗いアリーナ・大会中継の表示)に合わせる(v0.17.0、2026-12-05、保護者の依頼「絵のトーンがばらつく」)。
    紺の半透明のパネル・白い文字・金色のアクセント。茶色の太い枠と絵本の地図(波・木)はやめて、暗い平らな地図に ── */
 #title.overlay { background:linear-gradient(rgba(8,12,22,.55), rgba(8,12,22,.78)); }
-#title .card { background:rgba(14,20,34,.9); border:1px solid rgba(255,255,255,.1); border-radius:12px; color:#EEF2F8;
+.overlay .card { background:rgba(14,20,34,.92); border:1px solid rgba(255,255,255,.1); border-radius:12px; color:#EEF2F8;
   box-shadow:0 12px 32px rgba(0,0,0,.45); font-family:Inter, system-ui, -apple-system, sans-serif; }
-#title .logo { color:#fff; text-transform:uppercase; letter-spacing:.06em; font-weight:900; }
-#title .logo span { color:#E8B84A; -webkit-text-stroke:0; }
+.overlay .logo { color:#fff; text-transform:uppercase; letter-spacing:.06em; font-weight:900; }
+.overlay .logo span { color:#E8B84A; -webkit-text-stroke:0; }
 #title .sub { color:#9AA6B8; opacity:1; text-transform:uppercase; letter-spacing:.12em; font-size:11.5px; }
 #title .sub b { color:#E8B84A; }
 #title #hub-link { color:#fff; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.2); border-radius:8px; box-shadow:none;
@@ -357,11 +359,11 @@ body.ov #hub-link, body.ov #buildInfo, body:not(.on-title) #title-frame, body:no
 #title .stopFast { display:inline-block; vertical-align:middle; margin-left:6px; font-size:10px; letter-spacing:.12em; color:#12203A; background:#E8B84A; border-radius:3px; padding:1px 5px; }
 #title .stopUnknown { display:flex; gap:22px; justify-content:center; padding:14px 0 8px; }
 #title .stopUnknown i { width:56px; height:72px; border-radius:28px 28px 10px 10px; background:rgba(255,255,255,.1); }
-#title .titleMenuItem { background:#2F7DE1; border:none; border-radius:10px; box-shadow:0 4px 14px rgba(47,125,225,.35); color:#fff; text-shadow:none;
+.overlay .titleMenuItem { background:#2F7DE1; border:none; border-radius:10px; box-shadow:0 4px 14px rgba(47,125,225,.35); color:#fff; text-shadow:none;
   letter-spacing:.08em; text-transform:uppercase; font-weight:900; }
-#title .titleMenuItem:active { transform:translateY(2px); box-shadow:none; }
-#title .titleMenuItem:disabled { background:#3A4458; box-shadow:none; color:#8A93A5; }
-#title .titleMenuItem.plain { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16); box-shadow:none; color:#E6EBF3;
+.overlay .titleMenuItem:active { transform:translateY(2px); box-shadow:none; }
+.overlay .titleMenuItem:disabled { background:#3A4458; box-shadow:none; color:#8A93A5; }
+.overlay .titleMenuItem.plain { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16); box-shadow:none; color:#E6EBF3;
   display:inline-flex; align-items:center; justify-content:center; gap:7px; letter-spacing:.06em; font-size:13px; }
 #title .titleMenu.row .titleMenuItem.plain { flex:1 1 0; min-width:0 !important; padding-left:6px; padding-right:6px; white-space:nowrap; }
 @media (max-height:440px), (max-width:700px) { /* 小さい画面: 下の3つのボタンと街の行が1行に入るように */
@@ -370,6 +372,39 @@ body.ov #hub-link, body.ov #buildInfo, body:not(.on-title) #title-frame, body:no
   #title .stopCity { font-size:9.5px; letter-spacing:.05em; white-space:nowrap; }
   #title .stopCup { font-size:15px; }
 }
+
+/* ── ほかのカード(Records・Review・Book・Style・一時停止・結果)も同じ暗いデザインに(v0.17.1、2026-12-05、保護者の依頼)。
+   カードの中では --ink を細い線の色、--paper を紺にして、白い地の部品は半透明の白に ── */
+.overlay { --ink:rgba(255,255,255,.18); --paper:#16203A; --lo:#8EC2F0; }
+.overlay.dim { background:rgba(6,10,18,.62); }
+.overlay.dim .card { background:rgba(14,20,34,.96); }
+/* 試合中の一時停止ボタンと下のヒントも同じ紺に */
+body #pauseBtn { background:rgba(14,20,34,.85); border:1px solid rgba(255,255,255,.18); color:#fff; }
+body #hint { background:rgba(14,20,34,.88); border:1px solid rgba(255,255,255,.18); color:#fff; }
+.overlay .opt button, .overlay .styTab, .overlay .styWh, .overlay .ltab, .overlay #bkTabs button, .overlay .rival {
+  color:#E6EBF3; background:rgba(255,255,255,.06); border-width:1px; }
+.overlay .opt button.on, .overlay .styTab.on, .overlay .ltab.on, .overlay #bkTabs button.on, .overlay .rival.on { background:#2F7DE1; color:#fff; border-color:#2F7DE1; }
+.overlay .styWh.on { background:rgba(79,163,224,.2); border-color:var(--hi); }
+.overlay .stat { background:rgba(255,255,255,.05); border-width:1px; }
+.overlay .stat.new { background:rgba(232,184,74,.14); border-color:#E8B84A; }
+.overlay .stat i, .overlay .ltile em { border:none; }
+#records .stat + .stat { border-left:1px dashed rgba(255,255,255,.16); }
+.overlay .badge { background:rgba(232,184,74,.12); border:1px solid rgba(232,184,74,.6); color:#F3E3B5; }
+.overlay .badge b, .overlay #rvPlayed b { color:#F59E6B; }
+.overlay .ltile { background:rgba(255,255,255,.05); border-width:1px; }
+.overlay .ltile.weak { background:rgba(226,87,60,.12); border-color:#E2573C; }
+.overlay .ltile .ls, .overlay .ldetail i, .overlay #rvBetter b, .overlay #bkRemember { color:#7FD39A; }
+.overlay .ltile .bar { background:rgba(255,255,255,.12); border:none; }
+.overlay .ldetail { background:rgba(79,163,224,.12); }
+.overlay #rvLesson { background:rgba(255,255,255,.08); border-width:1px; }
+.overlay #rvLesson.good { background:rgba(78,154,74,.22); border-color:#4E9A4A; color:#8FE08A; }
+.overlay #styCanvas { background:radial-gradient(ellipse at 50% 60%, #26365A, #111A2C 75%); border-width:1px; }
+.overlay .styPat { background:rgba(255,255,255,.08); border-width:1px; }
+.overlay #resultTitle { color:#fff; text-transform:uppercase; letter-spacing:.06em; font-weight:900; }
+.overlay #resultScore { color:#E8B84A; font-variant-numeric:tabular-nums; }
+.overlay #resultSub { color:#9AA6B8; opacity:1; }
+.overlay .rvHead b { color:#fff; letter-spacing:.04em; } .overlay .rvHead span { color:#9AA6B8; opacity:1; }
+.overlay .review-btn { background:#6D4FD0 !important; box-shadow:0 4px 14px rgba(109,79,208,.35); }
 
 /* ── HUD ── */
 #hud { position:fixed; top:calc(8px + var(--sat)); left:0; right:0; z-index:300; pointer-events:none; display:none; }
@@ -456,7 +491,7 @@ body.playing.serving.you-serve #serves { display:block; }
 </head>
 <body class="on-title">
 <div id="rotate-hint"><span>📱</span><p>Turn your device sideways to play!</p></div>
-<div id="buildInfo">v0.17.0 · Updated Dec 5, 2026</div>
+<div id="buildInfo">v0.17.1 · Updated Dec 5, 2026</div>
 
 <canvas id="cv"></canvas>
 
@@ -516,7 +551,7 @@ body.playing.serving.you-serve #serves { display:block; }
 </div></div>
 
 <div class="overlay dim" id="book"><div class="card rv bk">
-  <div class="rvHead"><b>📖 Tactics Book</b><span id="bkCount"></span></div>
+  <div class="rvHead"><b>Tactics Book</b><span id="bkCount"></span></div>
   <div id="bkTabs"></div>
   <div class="rvBody"><canvas id="bkCanvas" width="520" height="270"></canvas>
     <div class="rvText"><div id="bkTitle"></div><div id="bkHow"></div><div id="bkRemember"></div><div id="bkStats"></div></div></div>
@@ -545,7 +580,7 @@ body.playing.serving.you-serve #serves { display:block; }
   <div id="resultBadges"></div>
   <div id="resultStats" class="stats"></div>
   <div class="titleMenu row"><button class="titleMenuItem" id="againBtn">▶ Play Again</button>
-  <button class="titleMenuItem review-btn" id="reviewBtn">🧠 Review</button>
+  <button class="titleMenuItem review-btn" id="reviewBtn">Review</button>
   <button class="titleMenuItem plain" id="menuBtn">Menu</button></div>
 </div></div>
 
@@ -1439,7 +1474,7 @@ body.playing.serving.you-serve #serves { display:block; }
     nextStage = w === 0 && st + 1 < STAGES.length ? st + 1 : st;
     document.getElementById('againBtn').textContent = nextStage !== st ? '✈️ Fly to the next city' : w === 0 ? '▶ Play Again' : '▶ Try Again';
     var rb = document.getElementById('reviewBtn'); rb.style.display = review.cards.length ? '' : 'none';
-    rb.innerHTML = '🧠 Review <small>Tactics ' + review.tactics + '%</small>';
+    rb.innerHTML = 'Review <small>Tactics ' + review.tactics + '%</small>'; // v0.17.1: 絵文字はやめた
     setTimeout(function () { show('result', true); }, 700);
   }
 
