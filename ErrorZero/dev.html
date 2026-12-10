@@ -1501,6 +1501,14 @@
     .match-no:active { transform: scale(.95); }
     .match-modal { width: min(760px, 100%); max-height: 92vh; }
     #matchModal { z-index: 25; }
+    #pdfModal { z-index: 30; }
+    .pdf-modal { width: min(420px, 100%); display: grid; gap: 10px; }
+    .pdf-modal h2 { margin: 0; }
+    .pdf-modal p { margin: 0 0 4px; font-size: 13px; line-height: 1.45; }
+    .pdf-modal button { width: 100%; padding: 14px; border-radius: 14px; font-weight: 850; }
+    .pdf-page { position: fixed; left: -10000px; top: 0; width: 718px; padding: 0; background: #fff; color: #111827; }
+    .pdf-page .match-no { border: none; background: none; color: inherit; padding: 0; min-width: 0; height: auto; font-size: inherit; }
+    .pdf-page .del, .pdf-page .no-print { display: none !important; }
     .match-modal .modal-header { align-items: flex-start; }
     .mm-title { flex: 1 1 auto; min-width: 0; }
     .match-modal .report-actions { flex: none; }
@@ -1518,7 +1526,7 @@
     <header>
       <div class="brand">
         <h1><a class="hub-link" href="../" title="Badminton Apps / アプリ一覧へ" aria-label="Badminton Apps"><img src="../icons/badminton-icon.svg" alt=""></a>ErrorZero Badminton</h1>
-        <p><span class="tagline">Track every point. Eliminate every mistake.</span> <a class="dev-badge" href="index.html" title="Open the stable version / 安定版を開く">DEV v1.5.1</a></p>
+        <p><span class="tagline">Track every point. Eliminate every mistake.</span> <a class="dev-badge" href="index.html" title="Open the stable version / 安定版を開く">DEV v1.5.2</a></p>
       </div>
       <div class="header-right">
         <div class="match-meta" aria-label="Match date, time and location">
@@ -1822,6 +1830,16 @@
         <button type="button" class="btn-ghost" id="startNext">Start <small>開始</small></button>
         <button type="button" class="btn-blue" id="renameOnly">Apply <small>変更する</small></button>
       </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="pdfModal">
+    <div class="modal pdf-modal">
+      <h2>PDF ready <small>PDFができました</small></h2>
+      <p class="muted">Share → Print (プリント) to print, or save it to Files. 共有から「プリント」で印刷、または「ファイル」に保存できます。</p>
+      <button class="btn-dark" id="pdfShare">Share / Print <small>共有・印刷</small></button>
+      <button class="btn-ghost" id="pdfOpen">Open PDF <small>PDFを開く</small></button>
+      <button class="btn-ghost" id="pdfClose">Close <small>閉じる</small></button>
     </div>
   </div>
 
@@ -2312,7 +2330,7 @@
      * versions (new fields are only added), and before a new version first runs, the saved data is
      * copied to AUTO_BACKUP_KEY so it can be merged back from the ⋯ menu.
      */
-    const APP_VERSION = '1.5.1';
+    const APP_VERSION = '1.5.2';
     const VERSION_KEY = 'errorzero_appver';
     const AUTO_BACKUP_KEY = 'errorzero_autobackup_v1';
     function protectDataOnUpdate() {
@@ -3085,10 +3103,63 @@ function fit(){rep.style.zoom=pz*Math.min(1,(document.documentElement.clientWidt
       w.document.close();
     }
 
+    /* Home-screen apps on iOS cannot print a page, so the report becomes an A4 PDF to share → Print. */
+    const PDF_LIBS = ['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+                      'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
+    let reportPdf = null;
+    function loadScript(src) {
+      return new Promise((ok, fail) => {
+        if (document.querySelector(`script[src="${src}"]`)) return ok();
+        const el = document.createElement('script');
+        el.src = src; el.onload = ok; el.onerror = () => { el.remove(); fail(new Error(src)); };
+        document.head.appendChild(el);
+      });
+    }
+    async function makeReportPdf() {
+      const btn = $('printReport');
+      if (btn.disabled) return;
+      btn.disabled = true;
+      showToast('Making PDF… PDFを作成中');
+      const page = document.createElement('div');
+      page.className = 'report as-print pdf-page';
+      page.innerHTML = $('reportBody').innerHTML;
+      document.body.appendChild(page);
+      try {
+        for (const src of PDF_LIBS) await loadScript(src);
+        const canvas = await window.html2canvas(page, { scale: 2, backgroundColor: '#ffffff', logging: false });
+        const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+        let w = 190, h = canvas.height / canvas.width * w;
+        if (h > 277) { w = w * 277 / h; h = 277; }               // keep it on one page
+        pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', (210 - w) / 2, 10, w, h);
+        const day = $('reportDate').value || 'report';
+        reportPdf = new File([pdf.output('blob')], `ErrorZero-${day}.pdf`, { type: 'application/pdf' });
+        $('pdfShare').hidden = !(navigator.canShare && navigator.canShare({ files: [reportPdf] }));
+        $('pdfModal').classList.add('show');
+      } catch (err) {
+        console.warn(err);
+        alert('Could not make the PDF (no internet?). A printable page opens instead.\nPDFを作れませんでした（オフライン？）。印刷用ページを開きます。');
+        fitReportForPrint(); openPrintCopy(); endPrint();
+      } finally {
+        page.remove();
+        btn.disabled = false;
+      }
+    }
+    async function sharePdf() {
+      if (!reportPdf) return;
+      try { await navigator.share({ files: [reportPdf], title: reportPdf.name }); closeModal('pdfModal'); }
+      catch (err) { if (err.name !== 'AbortError') openPdf(); }
+    }
+    function openPdf() {
+      if (!reportPdf) return;
+      const url = URL.createObjectURL(reportPdf);
+      if (!window.open(url, '_blank')) location.href = url;
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    }
+
     function printReport() {
       document.body.classList.add('print-report');
       fitReportForPrint();
-      if (isStandalone()) { openPrintCopy(); endPrint(); return; }
+      if (isStandalone()) { endPrint(); makeReportPdf(); return; }
       // iOS Safari builds the print preview after print() returns, so print mode stays on until
       // printing really ends (afterprint) or the report is closed — never on a timer.
       window.addEventListener('afterprint', endPrint, { once: true });
@@ -3239,6 +3310,9 @@ function fit(){rep.style.zoom=pz*Math.min(1,(document.documentElement.clientWidt
     $('mmNext').addEventListener('click', () => openMatchAnalysis(mmIndex + 1));
     $('matchModal').addEventListener('click', (e) => { if (e.target === $('matchModal')) closeModal('matchModal'); });
     $('printReport').addEventListener('click', printReport);
+    $('pdfShare').addEventListener('click', sharePdf);
+    $('pdfOpen').addEventListener('click', openPdf);
+    $('pdfClose').addEventListener('click', () => closeModal('pdfModal'));
     $('teamAName').addEventListener('change', () => rememberNames($('teamAName').value));
     $('teamBName').addEventListener('change', () => rememberNames($('teamBName').value));
     $('teamAName').addEventListener('input', () => { render(); save(); });
