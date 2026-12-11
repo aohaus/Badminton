@@ -1504,6 +1504,7 @@
     #pdfModal { z-index: 30; }
     .pdf-modal { width: min(420px, 100%); display: grid; gap: 10px; }
     .pdf-modal h2 { margin: 0; }
+    .pdf-name { font-size: 13px; font-weight: 800; word-break: break-all; padding: 8px 10px; border-radius: 10px; background: rgba(127,127,127,.12); }
     .pdf-modal p { margin: 0 0 4px; font-size: 13px; line-height: 1.45; }
     .pdf-modal button { width: 100%; padding: 14px; border-radius: 14px; font-weight: 850; }
     .pdf-page { position: fixed; left: -10000px; top: 0; width: 718px; padding: 0; background: #fff; color: #111827; }
@@ -1526,7 +1527,7 @@
     <header>
       <div class="brand">
         <h1><a class="hub-link" href="../" title="Badminton Apps / アプリ一覧へ" aria-label="Badminton Apps"><img src="../icons/badminton-icon.svg" alt=""></a>ErrorZero Badminton</h1>
-        <p><span class="tagline">Track every point. Eliminate every mistake.</span> <a class="dev-badge" href="index.html" title="Open the stable version / 安定版を開く">DEV v1.5.2</a></p>
+        <p><span class="tagline">Track every point. Eliminate every mistake.</span> <a class="dev-badge" href="index.html" title="Open the stable version / 安定版を開く">DEV v1.5.3</a></p>
       </div>
       <div class="header-right">
         <div class="match-meta" aria-label="Match date, time and location">
@@ -1837,6 +1838,7 @@
     <div class="modal pdf-modal">
       <h2>PDF ready <small>PDFができました</small></h2>
       <p class="muted">Share → Print (プリント) to print, or save it to Files. 共有から「プリント」で印刷、または「ファイル」に保存できます。</p>
+      <div class="pdf-name" id="pdfName"></div>
       <button class="btn-dark" id="pdfShare">Share / Print <small>共有・印刷</small></button>
       <button class="btn-ghost" id="pdfOpen">Open PDF <small>PDFを開く</small></button>
       <button class="btn-ghost" id="pdfClose">Close <small>閉じる</small></button>
@@ -2330,7 +2332,7 @@
      * versions (new fields are only added), and before a new version first runs, the saved data is
      * copied to AUTO_BACKUP_KEY so it can be merged back from the ⋯ menu.
      */
-    const APP_VERSION = '1.5.2';
+    const APP_VERSION = '1.5.3';
     const VERSION_KEY = 'errorzero_appver';
     const AUTO_BACKUP_KEY = 'errorzero_autobackup_v1';
     function protectDataOnUpdate() {
@@ -3131,8 +3133,10 @@ function fit(){rep.style.zoom=pz*Math.min(1,(document.documentElement.clientWidt
         let w = 190, h = canvas.height / canvas.width * w;
         if (h > 277) { w = w * 277 / h; h = 277; }               // keep it on one page
         pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', (210 - w) / 2, 10, w, h);
-        const day = $('reportDate').value || 'report';
-        reportPdf = new File([pdf.output('blob')], `ErrorZero-${day}.pdf`, { type: 'application/pdf' });
+        const name = reportPdfName($('reportDate').value);
+        pdf.setProperties({ title: name.replace(/\.pdf$/, ''), creator: 'ErrorZero' });
+        reportPdf = new File([pdf.output('blob')], name, { type: 'application/pdf' });
+        $('pdfName').textContent = name;
         $('pdfShare').hidden = !(navigator.canShare && navigator.canShare({ files: [reportPdf] }));
         $('pdfModal').classList.add('show');
       } catch (err) {
@@ -3149,10 +3153,18 @@ function fit(){rep.style.zoom=pz*Math.min(1,(document.documentElement.clientWidt
       try { await navigator.share({ files: [reportPdf], title: reportPdf.name }); closeModal('pdfModal'); }
       catch (err) { if (err.name !== 'AbortError') openPdf(); }
     }
+    // ErrorZero_2026-12-09_1118.pdf — the report's day, then the time it was made, so every PDF has its own name.
+    function reportPdfName(day, now = new Date()) {
+      const pad = (n) => String(n).padStart(2, '0');
+      const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      return `ErrorZero_${day || today}_${pad(now.getHours())}${pad(now.getMinutes())}.pdf`;
+    }
     function openPdf() {
       if (!reportPdf) return;
       const url = URL.createObjectURL(reportPdf);
-      if (!window.open(url, '_blank')) location.href = url;
+      const a = document.createElement('a');           // download keeps the file name (a plain blob link shows a random one)
+      a.href = url; a.download = reportPdf.name; a.target = '_blank';
+      document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 60000);
     }
 
