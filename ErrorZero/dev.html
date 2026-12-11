@@ -1527,7 +1527,7 @@
     <header>
       <div class="brand">
         <h1><a class="hub-link" href="../" title="Badminton Apps / アプリ一覧へ" aria-label="Badminton Apps"><img src="../icons/badminton-icon.svg" alt=""></a>ErrorZero Badminton</h1>
-        <p><span class="tagline">Track every point. Eliminate every mistake.</span> <a class="dev-badge" href="index.html" title="Open the stable version / 安定版を開く">DEV v1.5.3</a></p>
+        <p><span class="tagline">Track every point. Eliminate every mistake.</span> <a class="dev-badge" href="index.html" title="Open the stable version / 安定版を開く">DEV v1.5.4</a></p>
       </div>
       <div class="header-right">
         <div class="match-meta" aria-label="Match date, time and location">
@@ -2332,7 +2332,7 @@
      * versions (new fields are only added), and before a new version first runs, the saved data is
      * copied to AUTO_BACKUP_KEY so it can be merged back from the ⋯ menu.
      */
-    const APP_VERSION = '1.5.3';
+    const APP_VERSION = '1.5.4';
     const VERSION_KEY = 'errorzero_appver';
     const AUTO_BACKUP_KEY = 'errorzero_autobackup_v1';
     function protectDataOnUpdate() {
@@ -3153,11 +3153,13 @@ function fit(){rep.style.zoom=pz*Math.min(1,(document.documentElement.clientWidt
       try { await navigator.share({ files: [reportPdf], title: reportPdf.name }); closeModal('pdfModal'); }
       catch (err) { if (err.name !== 'AbortError') openPdf(); }
     }
-    // ErrorZero_2026-12-09_1118.pdf — the report's day, then the time it was made, so every PDF has its own name.
-    function reportPdfName(day, now = new Date()) {
+    // ErrorZero_2026-12-09_1849.pdf — the report's day, then when its last match ended.
+    function reportPdfName(day) {
       const pad = (n) => String(n).padStart(2, '0');
-      const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-      return `ErrorZero_${day || today}_${pad(now.getHours())}${pad(now.getMinutes())}.pdf`;
+      const ends = reportList.map(m => Date.parse(matchTiming(m).end)).filter(Number.isFinite);
+      const t = new Date(ends.length ? Math.max(...ends) : Date.now());   // no matches: the time it was made
+      const d = day || `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
+      return `ErrorZero_${d}_${pad(t.getHours())}${pad(t.getMinutes())}.pdf`;
     }
     function openPdf() {
       if (!reportPdf) return;
