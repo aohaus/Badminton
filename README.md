@@ -6,7 +6,7 @@ https://aohaus.github.io/Badminton/
 
 | アプリ | URL | 移行元 | バージョン |
 |---|---|---|---|
-| PairPlay | [/Badminton/PairPlay/](https://aohaus.github.io/Badminton/PairPlay/) | aohaus/PairPlay | v1.5.0 |
+| PairPlay | [/Badminton/PairPlay/](https://aohaus.github.io/Badminton/PairPlay/) | aohaus/PairPlay | v1.6.0 |
 | RallyScore | [/Badminton/RallyScore/](https://aohaus.github.io/Badminton/RallyScore/) | aohaus/RallyScore | v2.1.3 |
 | ErrorZero | [/Badminton/ErrorZero/](https://aohaus.github.io/Badminton/ErrorZero/) | aohaus/ErrorZero | v1.5.4（前の安定版は `ErrorZero/v1.2.1.html`・`ErrorZero/v1.0.4.html`） |
 | Shatomin | [/Badminton/Shatomin/](https://aohaus.github.io/Badminton/Shatomin/) | aohaus/Shatomin | v1.0.5 |
@@ -17,7 +17,7 @@ https://aohaus.github.io/Badminton/
 
 | アプリ | URL | 内容 |
 |---|---|---|
-| PairPlay | [/Badminton/PairPlay/dev.html](https://aohaus.github.io/Badminton/PairPlay/dev.html) | v1.6.0：ポータルと同じモノトーンのデザイン、Next などの主ボタンを画面下に固定・横幅いっぱい（安定版は v1.5.0） |
+| PairPlay | [/Badminton/PairPlay/dev.html](https://aohaus.github.io/Badminton/PairPlay/dev.html) | 次の開発用（現在は v1.6.0 と同じ内容） |
 | ErrorZero | [/Badminton/ErrorZero/dev.html](https://aohaus.github.io/Badminton/ErrorZero/dev.html) | 次の開発用（現在は v1.5.4 と同じ内容） |
 | ErrorZero | [/Badminton/ErrorZero/dev-v1.1.0.html](https://aohaus.github.io/Badminton/ErrorZero/dev-v1.1.0.html) | v1.1.0 の保存版（戻す場合はこれを dev.html にコピー。Git ではコミット `1264eef` の状態） |
 
@@ -31,7 +31,7 @@ https://aohaus.github.io/Badminton/
 
 | アプリ | 戻り方 |
 |---|---|
-| PairPlay | 左上の「Badminton Apps」 |
+| PairPlay | 左上のシャトルのアイコン |
 | RallyScore | 下中央の「⋯」→「⌂ Badminton Apps」 |
 | ErrorZero | タイトル左のアイコン、または「⋯」→「⌂ Badminton Apps」 |
 | Shatomin | 上部の「‹ Badminton Apps」 |
