@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TacticsLab | Badminton</title>
 <meta name="description" content="ジュニア向けバドミントン戦術シミュレーション。ラリーを見て判断し、戦術の理由を英語と日本語で学ぶ。">
-<meta name="theme-color" content="#dcefe2">
+<meta name="theme-color" content="#f5f5f7">
 <link rel="icon" type="image/svg+xml" href="../icons/tacticslab-icon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../icons/tacticslab-icon-180.png">
 <meta name="apple-mobile-web-app-title" content="TacticsLab">
@@ -16,11 +16,12 @@
 <!-- tailwind:end -->
 <style>
   :root { --court:#2f8f5b; --court-dark:#1f6b43; --line:#ffffff; --me:#2563eb; --opp:#ef4444; --ink:#1d1d1f; }
-  html { background:#f4f7f5; }
-  body { background:linear-gradient(180deg,#d6ecdd 0%,#eef6f0 280px,#f4f7f5 620px) no-repeat,#f4f7f5; color:var(--ink);
+  html, body { background:#f5f5f7; }
+  body { color:var(--ink);
          font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;
          -webkit-tap-highlight-color:transparent; }
-  .court-svg { width:100%; height:auto; max-height:58vh; display:block; margin:0 auto; touch-action:manipulation; }
+  .court-svg, .stage-svg { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .court-svg { touch-action:manipulation; }
   .choice-arrow { cursor:pointer; }
   .choice-arrow:hover path, .choice-arrow:focus path { stroke-width:5; }
   .pulse-ring { animation:ring 1.4s ease-out infinite; transform-origin:center; transform-box:fill-box; }
@@ -48,25 +49,98 @@
   .stamp-poor b { font-size:16px; }
   @keyframes stampIn { from { transform:rotate(-14deg) scale(1.9); opacity:0; } to { transform:rotate(-14deg) scale(1); opacity:.9; } }
   @media (max-width:380px) { .choice-box { padding-right:5.6rem; } .stamp { width:72px; height:72px; } .stamp b { font-size:15px; } }
-  button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline:3px solid rgba(47,143,91,.5); outline-offset:2px; }
+  button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline:3px solid rgba(29,29,31,.4); outline-offset:2px; }
+
+  /* v1.2.0: monotone look of the Badminton App portal; the top bar is the same as PairPlay's.
+     Tailwind's greys and weights are toned to match, colour is left to the court, the choices and right / wrong. */
+  .bar { position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:6px;
+         padding:calc(env(safe-area-inset-top) + 4px) max(12px,env(safe-area-inset-right)) 4px max(8px,env(safe-area-inset-left));
+         background:rgba(245,245,247,.88); -webkit-backdrop-filter:saturate(180%) blur(20px); backdrop-filter:saturate(180%) blur(20px); }
+  .barHome { display:grid; place-items:center; flex:none; width:44px; height:44px; margin-right:-4px; }
+  .barHome svg { width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:3.5; stroke-linecap:round; stroke-linejoin:round; }
+  .barHome .solid { fill:currentColor; stroke:none; }
+  .barName { font-size:18px; font-weight:700; letter-spacing:-.02em; }
+  .barVer { margin-right:auto; font-size:11px; font-weight:600; color:#6e6e73; }
+  .barPill { padding:7px 12px; border:1px solid #d2d2d7; border-radius:999px; background:#fff; font-size:13px; font-weight:600; line-height:20px; white-space:nowrap; }
+  span.barPill { border-color:transparent; background:none; padding-right:0; }
+  #app { overflow-x:clip; max-width:980px; padding:0 max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left)); }
+  #home, #summary, #scIntro { max-width:576px; margin:0 auto; padding:12px 0 28px; }
+  .font-extrabold { font-weight:700; }
+  .border-gray-900 { border-color:#1d1d1f; }
+  .tracking-widest { letter-spacing:.02em; font-weight:600; }
+  .bg-gray-900 { background-color:#1d1d1f; }
+  .text-gray-500, .text-gray-600, .ja { color:#6e6e73; }
+  .shadow-sm, .shadow-md, .shadow-lg, .hover\:shadow-md:hover, .hover\:shadow-lg:hover { box-shadow:none; }
+
+  /* Game and Scouting: everything for one question on one screen. The picture takes the height that is left. */
+  .play { --barH:calc(52px + env(safe-area-inset-top)); display:flex; flex-direction:column; gap:8px;
+          min-height:calc(100vh - var(--barH) - 12px - env(safe-area-inset-bottom)); min-height:calc(100dvh - var(--barH) - 12px - env(safe-area-inset-bottom)); }
+  .play.hidden, #scPlay.hidden { display:none; }
+  .play h2 { font-size:20px; line-height:1.2; margin:2px 0 0; }
+  .play .ja { font-size:12px; line-height:1.35; }
+  .pic { position:relative; flex:1 1 0; min-height:190px; }
+  .stage-svg { overflow:visible; }
+  /* After the answer the picture gets lower: keep the figure clear of the label */
+  #scPlay:has(#scFeedback:not(.hidden)) .stage-svg { left:80px; width:calc(100% - 80px); }
+  #scOptions .text-white .text-xs { color:#fff; }
+  .picStage { background:#fff; border-radius:20px; overflow:hidden; }
+  /* The caption and the question share one place, sized for the question from the start, so nothing jumps when it appears */
+  .talk { display:grid; }
+  .talk > * { grid-area:1 / 1; }
+  #caption { align-self:start; padding:12px 14px; border-radius:16px; background:#fff; font-size:15px; line-height:1.4; }
+  #caption.off, #question.hidden { display:block; visibility:hidden; }
+  #qText { font-size:16px; font-weight:700; line-height:1.25; }
+  #options { display:grid; gap:6px; margin-top:8px; }
+  .opt { display:flex; align-items:center; gap:10px; min-height:50px; padding:6px 12px 6px 8px; border-radius:14px; background:#fff; text-align:left; }
+  .opt:active { background:#e8e8ed; }
+  .optKey { display:grid; place-items:center; flex:none; width:32px; height:32px; border-radius:50%; color:#fff; font-weight:700; }
+  .optText { flex:1; min-width:0; font-size:15px; font-weight:600; line-height:1.22; }
+  .optText .ja { display:block; font-weight:400; }
+  .optShot { flex:none; max-width:74px; padding-left:8px; border-left:3px solid; font-size:11px; font-weight:600; line-height:1.2; color:#6e6e73; }
+  .playBtns { display:flex; gap:8px; }
+  .playBtns button { min-height:42px; padding:0 20px; border:1px solid #d2d2d7; border-radius:999px; background:#fff; font-size:14px; font-weight:600; }
+  .playBtns button:first-child { flex:1; }
+  #scPlay { flex:1; display:flex; flex-direction:column; gap:8px; }
+  /* Next stays in reach at the bottom of long explanations */
+  #debriefBody .term { background:#f5f5f7; }
+  .stickBtns { grid-template-columns:1.3fr 1fr; }
+  .stickBtns button { padding-left:4px; padding-right:4px; font-size:15px; white-space:nowrap; }
+  @media (max-width:359px) { .stickBtns button { font-size:13px; } .stickBtns .text-xs { font-size:10px; } }
+  .stickBtns { position:sticky; bottom:0; margin-bottom:-20px; padding:10px 0 calc(16px + env(safe-area-inset-bottom)); background:#fff; }
+  #scFeedback .stickBtns { margin-bottom:-12px; background:#f5f5f7; }
+
+  /* Wide screens and a phone on its side: the picture on the left, the words on the right */
+  @media (min-width:700px) {
+    #game:not(.hidden) { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:auto auto 1fr; column-gap:28px; align-content:start; }
+    #game .pic { grid-column:1; grid-row:1 / -1; min-height:280px; }
+    #game .playHead, #game .talk, #game .playBtns { grid-column:2; }
+    #game .playBtns { align-self:start; }
+    #scPlay:not(.hidden) .pic { min-height:220px; }
+  }
+  @media (min-width:700px) and (min-height:600px) {
+    .play h2 { font-size:28px; } .play .ja { font-size:14px; } #qText { font-size:19px; } .optText { font-size:17px; } .opt { min-height:64px; padding:10px 14px; }
+    #game:not(.hidden) { row-gap:16px; padding-top:12px; }
+  }
+  @media (max-height:620px) {
+    .play { gap:6px; } .play h2 { font-size:17px; } .play .ja { font-size:11px; line-height:1.25; } .pic { min-height:150px; }
+    #qText { font-size:14px; } #options { gap:4px; margin-top:5px; } .opt { min-height:42px; padding:4px 10px 4px 6px; } .optText { font-size:14px; line-height:1.15; } .optKey { width:28px; height:28px; } .playBtns button { min-height:36px; }
+  }
+  @media (max-width:359px) { .barVer { visibility:hidden; width:0; } .bar { gap:4px; } .barPill { padding-left:9px; padding-right:9px; font-size:12px; } }
 </style>
 </head>
 <body class="min-h-screen">
-<div id="app" class="max-w-xl mx-auto px-4 pb-10">
-
-  <!-- Header -->
-  <header class="flex items-center justify-between pt-4 pb-2">
-    <a href="../" class="text-sm font-bold text-emerald-800">‹ Badminton Apps <span class="text-xs opacity-75">アプリ一覧</span></a>
-    <div class="flex items-center gap-2">
-      <button id="speedBtn" class="text-xs font-bold px-3 py-1.5 rounded-full bg-white shadow-sm">Speed 1x</button>
-      <span id="starTotal" class="text-xs font-bold px-3 py-1.5 rounded-full bg-amber-100 text-amber-800">⭐ 0</span>
-    </div>
-  </header>
+<header class="bar">
+  <a class="barHome" href="../" aria-label="Badminton App ホームへ戻る"><svg viewBox="0 0 56 56" aria-hidden="true"><g transform="rotate(-45 28 28)"><path d="M17 5h22l-6 29H23zM24.500 5l2 29M31.500 5l-2 29M19 15h18"/><path class="solid" d="M21.800 37h12.400v3a6.200 6.200 0 0 1-12.400 0z"/></g></svg></a>
+  <b class="barName">TacticsLab</b>
+  <span class="barVer">v1.2.0</span>
+  <button id="speedBtn" class="barPill">Speed 1x</button>
+  <span id="starTotal" class="barPill">⭐ 0</span>
+</header>
+<div id="app" class="mx-auto">
 
   <!-- Home -->
   <section id="home" class="fade-in">
     <div class="mt-2">
-      <div class="text-xs font-bold tracking-widest text-emerald-700">TACTICSLAB <span class="font-semibold text-gray-500">v1.1.0</span></div>
       <h1 class="text-4xl font-extrabold tracking-tight leading-none mt-2">Watch. Think.<br>Win the space.</h1>
       <p class="mt-3 text-gray-700">Watch the rally, stop at the key moment, and choose the smart shot.</p>
       <p class="ja">ラリーを見て、大事な場面で「どこに打つ？」を選ぼう。なぜそれが良いのかも学べるよ。</p>
@@ -74,25 +148,25 @@
 
     <div class="grid grid-cols-1 gap-3 mt-5">
       <button data-start="singles" class="text-left p-4 rounded-3xl bg-white shadow-md hover:shadow-lg transition">
-        <div class="text-xs font-bold tracking-widest text-blue-600">SINGLES <span class="text-gray-500 font-semibold">シングルス</span></div>
+        <div class="text-xs font-bold tracking-widest text-gray-900">SINGLES <span class="text-gray-500 font-semibold">シングルス</span></div>
         <div class="text-lg font-extrabold mt-1">Four corners & open space</div>
         <div class="ja">4すみ・あいているスペースをねらう</div>
         <div class="text-xs text-gray-500 mt-2" data-count="singles"></div>
       </button>
       <button data-start="doubles" class="text-left p-4 rounded-3xl bg-white shadow-md hover:shadow-lg transition">
-        <div class="text-xs font-bold tracking-widest text-rose-600">DOUBLES <span class="text-gray-500 font-semibold">ダブルス</span></div>
+        <div class="text-xs font-bold tracking-widest text-gray-900">DOUBLES <span class="text-gray-500 font-semibold">ダブルス</span></div>
         <div class="text-lg font-extrabold mt-1">Top & Back, Side by Side</div>
         <div class="ja">こうげきの形・まもりの形とローテーション</div>
         <div class="text-xs text-gray-500 mt-2" data-count="doubles"></div>
       </button>
       <button data-start="scout" class="text-left p-4 rounded-3xl bg-white shadow-md hover:shadow-lg transition">
-        <div class="text-xs font-bold tracking-widest text-amber-600">SCOUTING <span class="text-gray-500 font-semibold">相手を見極める</span></div>
+        <div class="text-xs font-bold tracking-widest text-gray-900">SCOUTING <span class="text-gray-500 font-semibold">相手を見極める</span></div>
         <div class="text-lg font-extrabold mt-1">Read the opponent</div>
         <div class="ja">フォームから、次のショットを予想しよう（タイムアタック）</div>
         <div class="text-xs text-gray-500 mt-2" data-count="scout"></div>
       </button>
-      <button data-start="all" class="p-4 rounded-full bg-emerald-700 text-white font-bold shadow-lg">Play all tactics <span class="text-sm opacity-90">戦術ぜんぶ挑戦</span></button>
-      <button id="openWords" class="p-3 rounded-full bg-white text-emerald-800 font-bold shadow-sm">📘 Word Book <span class="text-sm opacity-80">ことばノート</span></button>
+      <button data-start="all" class="p-4 rounded-full bg-gray-900 text-white font-bold">Play all tactics <span class="text-sm opacity-90">戦術ぜんぶ挑戦</span></button>
+      <button id="openWords" class="p-3 rounded-full bg-white font-bold">Word Book <span class="text-sm opacity-80">ことばノート</span></button>
     </div>
 
     <div class="mt-6 p-4 rounded-2xl bg-white/70 text-xs text-gray-600 leading-relaxed">
@@ -109,71 +183,68 @@
   </section>
 
   <!-- Game -->
-  <section id="game" class="hidden">
-    <div class="flex items-center justify-between mt-1">
-      <div id="scnTag" class="text-xs font-bold tracking-widest text-emerald-700"></div>
-      <div id="scnProgress" class="text-xs font-bold text-gray-500"></div>
+  <section id="game" class="play hidden">
+    <div class="playHead">
+      <div class="flex items-center justify-between">
+        <div id="scnTag" class="text-xs tracking-widest text-gray-500"></div>
+        <div id="scnProgress" class="text-xs font-bold text-gray-500"></div>
+      </div>
+      <h2 id="scnTitle" class="font-extrabold tracking-tight"></h2>
+      <div id="scnTitleJa" class="ja"></div>
     </div>
-    <h2 id="scnTitle" class="text-2xl font-extrabold tracking-tight mt-1 leading-tight"></h2>
-    <div id="scnTitleJa" class="ja"></div>
-
-    <div class="mt-3 rounded-3xl bg-white shadow-md p-2 relative">
-      <svg id="court" class="court-svg" viewBox="0 0 300 611" aria-label="Badminton court"></svg>
-      <div id="shotChip" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-gray-900/85 text-white text-sm font-bold hidden"></div>
+    <div class="pic">
+      <svg id="court" class="court-svg" viewBox="0 0 300 330" aria-label="Badminton court"></svg>
+      <div id="shotChip" class="hidden"></div>
       <div id="resultBanner" class="absolute inset-x-6 top-1/2 -translate-y-1/2 text-center py-3 rounded-2xl text-white text-xl font-extrabold shadow-xl hidden"></div>
     </div>
-
-    <div id="caption" class="mt-3 p-3 rounded-2xl bg-white/80 text-sm min-h-[3.25rem]"></div>
-
-    <div id="question" class="hidden mt-3 fade-in">
-      <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
-        <div class="text-xs font-bold text-amber-700">YOUR CHOICE · どうする？</div>
-        <div id="qText" class="font-bold mt-1"></div>
+    <div class="talk">
+      <div id="caption"></div>
+      <div id="question" class="hidden fade-in">
+        <div id="qText"></div>
         <div id="qTextJa" class="ja"></div>
+        <div id="options"></div>
       </div>
-      <div id="options" class="grid gap-2 mt-2"></div>
     </div>
-
-    <div class="flex gap-2 mt-3">
-      <button id="replayBtn" class="flex-1 py-3 rounded-full bg-white font-bold shadow-sm">↺ Replay <span class="text-xs opacity-75">もう一度見る</span></button>
-      <button id="quitBtn" class="py-3 px-5 rounded-full bg-white font-bold shadow-sm">Menu</button>
+    <div class="playBtns">
+      <button id="replayBtn">↺ Replay <span class="text-xs opacity-75">もう一度見る</span></button>
+      <button id="quitBtn">Menu</button>
     </div>
   </section>
 
   <!-- Scouting -->
-  <section id="scout" class="hidden">
+  <section id="scout" class="play hidden">
     <div class="flex items-center justify-between mt-1">
-      <div id="scTag" class="text-xs font-bold tracking-widest text-amber-600">SCOUTING · 相手を見極める</div>
+      <div id="scTag" class="text-xs tracking-widest text-gray-500">SCOUTING · 相手を見極める</div>
       <div id="scProgress" class="text-xs font-bold text-gray-500"></div>
     </div>
 
     <div id="scIntro" class="fade-in">
-      <h2 class="text-3xl font-extrabold tracking-tight mt-2 leading-tight">Same preparation for every opponent?</h2>
+      <h2 class="text-3xl font-extrabold tracking-tight" style="font-size:30px">Same preparation for every opponent?</h2>
       <div class="ja text-lg">相手が違っても、同じ準備でいい？</div>
       <div class="grid grid-cols-2 gap-2 mt-4">
         <button data-intro="same" class="p-4 rounded-2xl bg-white shadow-md font-bold">Yes, always the same<div class="ja">はい、いつも同じ</div></button>
         <button data-intro="read" class="p-4 rounded-2xl bg-white shadow-md font-bold">No, watch &amp; adjust<div class="ja">いいえ、相手を見て変える</div></button>
       </div>
       <div id="scIntroAnswer" class="hidden mt-3 p-4 rounded-2xl bg-gray-900 text-white fade-in">
-        <div class="text-[11px] font-bold tracking-widest text-amber-300">COACH · コーチから</div>
+        <div class="text-[11px] font-bold tracking-widest opacity-75">COACH · コーチから</div>
         <div class="font-extrabold mt-1 leading-snug">Both! Your ready position is always the same — racket up, on your toes, split step. But <u>where</u> you move first depends on reading the opponent.</div>
         <div class="text-sm mt-1 opacity-85">どちらも正解！ かまえ（ラケットを上げる・つま先・スプリットステップ）はいつも同じ。でも、最初にどこへ動くかは、相手のフォームを読んで変えるんだ。</div>
         <div class="text-sm mt-2">Watch the racket, the contact point and the feet. You will have only a few seconds! <span class="opacity-85">ラケット・打点・足を見よう。考える時間は数秒だけ！</span></div>
-        <button id="scBegin" class="mt-3 w-full py-3 rounded-full bg-amber-400 text-gray-900 font-extrabold">Start reading › <span class="text-sm">読みはじめる</span></button>
+        <button id="scBegin" class="mt-3 w-full py-3 rounded-full bg-white text-gray-900 font-extrabold">Start reading › <span class="text-sm">読みはじめる</span></button>
       </div>
     </div>
 
     <div id="scPlay" class="hidden">
       <h2 id="scTitle" class="text-2xl font-extrabold tracking-tight mt-1 leading-tight"></h2>
       <div id="scTitleJa" class="ja"></div>
-      <div class="mt-3 rounded-3xl bg-white shadow-md p-2 relative">
-        <svg id="stage" class="w-full h-auto block" viewBox="0 -56 360 396" aria-label="Opponent's form"></svg>
+      <div class="pic picStage">
+        <svg id="stage" class="stage-svg" preserveAspectRatio="xMidYMax meet" viewBox="0 -56 360 396" aria-label="Opponent's form"></svg>
         <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-gray-900/85 text-white text-xs font-bold" id="scPhase">Watch… 見て…</div>
       </div>
-      <div class="mt-2 h-2.5 rounded-full bg-gray-200 overflow-hidden"><div id="scTimer" class="h-full bg-amber-500" style="width:100%"></div></div>
-      <div class="mt-2 text-sm font-bold">What will the opponent hit? <span class="ja">相手は次に何を打つ？</span></div>
-      <div id="scOptions" class="grid grid-cols-3 gap-2 mt-2"></div>
-      <div id="scFeedback" class="hidden mt-3"></div>
+      <div class="h-2.5 rounded-full bg-gray-200 overflow-hidden"><div id="scTimer" class="h-full bg-gray-900" style="width:100%"></div></div>
+      <div class="text-sm font-bold">What will the opponent hit? <span class="ja">相手は次に何を打つ？</span></div>
+      <div id="scOptions" class="grid grid-cols-3 gap-2"></div>
+      <div id="scFeedback" class="hidden"></div>
     </div>
   </section>
 
@@ -204,8 +275,16 @@
 <script>
 /* ===================== Court geometry (meters -> SVG) ===================== */
 // Court: 6.1 m wide, 13.4 m long. y = 0 is the opponent's back line (top), 13.4 is ours (bottom).
-const S = 42.62, OX = 20, OY = 20;
-const px = (x) => OX + x * S, py = (y) => OY + y * S;
+// Drawn as if seen from above and behind our side: the length is shortened (SY < S) to fit the height that is free.
+const S = 42.62, OX = 20, OY = 18;
+let SY = 22, courtH = 330;
+const px = (x) => OX + x * S, py = (y) => OY + y * SY;
+function fitCourt() {
+  const box = $('court').parentElement;
+  if (box.clientWidth && box.clientHeight) courtH = Math.max(box.clientHeight < 300 ? 250 : 320, Math.min(611, 300 * box.clientHeight / box.clientWidth));
+  SY = (courtH - 2 * OY) / 13.4;
+  $('court').setAttribute('viewBox', `0 0 300 ${courtH}`);
+}
 const NET = 6.7;
 const BASE = { me: [3.05, 10.1], opp: [3.05, 3.3] };
 // Named spots (from the coach's point of view on our side)
@@ -894,6 +973,7 @@ function el(tag, attrs, parent) {
 }
 let layers = {};
 function drawCourt() {
+  fitCourt();
   const svg = $('court');
   svg.innerHTML = '';
   const defs = el('defs', {}, svg);
@@ -901,9 +981,8 @@ function drawCourt() {
     const m = el('marker', { id: 'ah' + c.slice(1), viewBox: '0 0 10 10', refX: 7, refY: 5, markerWidth: 5, markerHeight: 5, orient: 'auto-start-reverse' }, defs);
     el('path', { d: 'M0,0 L10,5 L0,10 z', fill: c }, m);
   });
-  el('rect', { x: 0, y: 0, width: 300, height: 611, rx: 18, fill: '#dfeee4' }, svg);
-  el('rect', { x: px(0), y: py(0), width: 6.1 * S, height: 13.4 * S, fill: 'var(--court)' }, svg);
-  el('rect', { x: px(0), y: py(0), width: 6.1 * S, height: NET * S, fill: 'var(--court-dark)', opacity: .35 }, svg);
+  el('rect', { x: px(0), y: py(0), width: 6.1 * S, height: 13.4 * SY, fill: 'var(--court)' }, svg);
+  el('rect', { x: px(0), y: py(0), width: 6.1 * S, height: NET * SY, fill: 'var(--court-dark)', opacity: .35 }, svg);
   const line = (x1, y1, x2, y2, w = 2) => el('line', { x1: px(x1), y1: py(y1), x2: px(x2), y2: py(y2), stroke: 'var(--line)', 'stroke-width': w, opacity: .9 }, svg);
   line(0, 0, 6.1, 0); line(0, 13.4, 6.1, 13.4); line(0, 0, 0, 13.4); line(6.1, 0, 6.1, 13.4);
   line(0.46, 0, 0.46, 13.4); line(5.64, 0, 5.64, 13.4);
@@ -912,8 +991,8 @@ function drawCourt() {
   line(3.05, 0, 3.05, NET - 1.98); line(3.05, NET + 1.98, 3.05, 13.4);
   el('line', { x1: px(-0.3), y1: py(NET), x2: px(6.4), y2: py(NET), stroke: '#111827', 'stroke-width': 4 }, svg);
   el('line', { x1: px(-0.3), y1: py(NET) - 2, x2: px(6.4), y2: py(NET) - 2, stroke: '#ffffff', 'stroke-width': 1.5 }, svg);
-  const lab = (t, y) => { const tx = el('text', { x: 150, y, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 800, fill: '#1f6b43', opacity: .8 }, svg); tx.textContent = t; };
-  lab('OPPONENT · 相手', 12); lab('YOU · あなた', 606);
+  const lab = (t, y) => { const tx = el('text', { x: 150, y, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 800, fill: '#6e6e73' }, svg); tx.textContent = t; };
+  lab('OPPONENT · 相手', 12); lab('YOU · あなた', courtH - 5);
   layers = { space: el('g', {}, svg), trails: el('g', {}, svg), arrows: el('g', {}, svg), players: el('g', {}, svg), shuttle: el('g', {}, svg) };
 }
 
@@ -972,7 +1051,7 @@ function addTrail(from, to, type, faded) {
 function showSpace(space, color = '#22c55e') {
   layers.space.innerHTML = '';
   if (!space) return;
-  el('circle', { cx: px(space.at[0]), cy: py(space.at[1]), r: space.r * S, fill: color, opacity: .45, class: 'space-glow' }, layers.space);
+  el('ellipse', { cx: px(space.at[0]), cy: py(space.at[1]), rx: space.r * S, ry: Math.max(16, space.r * SY), fill: color, opacity: .45, class: 'space-glow' }, layers.space);
   const t = el('text', { x: px(space.at[0]), y: py(space.at[1]) + 4, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 900, fill: '#fff', stroke: '#166534', 'stroke-width': 3, 'paint-order': 'stroke' }, layers.space);
   t.textContent = space.label || 'SPACE';
 }
@@ -1020,7 +1099,6 @@ function showChip(step) {
   const chip = $('shotChip');
   const who = { me: 'You', p: 'Partner', opp: 'Opponent', o2: 'Opponent' }[step.by] || '';
   chip.textContent = `${who}: ${sh.en} · ${sh.ja}`;
-  chip.classList.remove('hidden');
   const cap = $('caption');
   const extra = step.label ? `<div class="mt-1 font-bold">${step.label} <span class="ja">${step.labelJa || ''}</span></div>` : '';
   cap.innerHTML = `<span class="inline-block w-2.5 h-2.5 rounded-full mr-1" style="background:${sh.color}"></span><b>${who}</b> plays a <b class="term underline decoration-dotted" data-word="${wordFor(step.type)}">${sh.en}</b> <span class="ja">（${sh.ja}）</span>${extra}`;
@@ -1062,6 +1140,8 @@ async function loadScenario() {
   $('resultBanner').classList.add('hidden');
   $('shotChip').classList.add('hidden');
   $('caption').innerHTML = `${scn.intro}<div class="ja">${scn.introJa}</div>`;
+  $('caption').classList.remove('off');
+  layOutQuestion();
   drawCourt(); hideShuttle();
   placePlayers(scn.start);
   await sleep(900);
@@ -1071,18 +1151,22 @@ async function loadScenario() {
   askQuestion(myRun);
 }
 
-function askQuestion(myRun) {
-  $('shotChip').classList.add('hidden');
+const OPT_COLOR = { A: '#2563eb', B: '#f59e0b', C: '#ef4444' };
+function layOutQuestion() {
   $('qText').textContent = scn.question;
   $('qTextJa').textContent = scn.questionJa;
-  const box = $('options');
-  const colors = { A: '#2563eb', B: '#f59e0b', C: '#ef4444' };
-  box.innerHTML = scn.options.map((o) => `
-    <button data-opt="${o.key}" class="text-left flex items-center gap-3 p-3 rounded-2xl bg-white shadow-sm hover:shadow-md active:scale-[.99] transition">
-      <span class="flex-none w-9 h-9 rounded-full grid place-items-center text-white font-extrabold" style="background:${colors[o.key]}">${o.key}</span>
-      <span class="min-w-0"><span class="block font-bold leading-snug">${o.label}</span><span class="block ja">${o.labelJa}</span>
-      ${o.type ? `<span class="inline-block mt-1 text-[11px] font-bold px-2 py-0.5 rounded-full text-white" style="background:${SHOT[o.type].color}">${SHOT[o.type].en} · ${SHOT[o.type].ja}</span>` : ''}</span>
+  $('options').innerHTML = scn.options.map((o) => `
+    <button data-opt="${o.key}" class="opt">
+      <span class="optKey" style="background:${OPT_COLOR[o.key]}">${o.key}</span>
+      <span class="optText">${o.label}<span class="ja">${o.labelJa}</span></span>
+      ${o.type ? `<span class="optShot" style="border-color:${SHOT[o.type].color}">${SHOT[o.type].en}</span>` : ''}
     </button>`).join('');
+}
+
+function askQuestion(myRun) {
+  const colors = OPT_COLOR;
+  layers.trails.querySelectorAll('text').forEach((t) => t.remove());   // shot names would cover A, B, C
+  $('shotChip').classList.add('hidden');
   // option arrows / ghost positions on the court
   layers.arrows.innerHTML = '';
   scn.options.forEach((o) => {
@@ -1111,8 +1195,8 @@ function askQuestion(myRun) {
     }
   });
   $('question').classList.remove('hidden');
-  $('caption').innerHTML = `<b>Pause!</b> Look at the court. <span class="ja">止まったよ。コートをよく見よう。</span>`;
-  // On phones the choices sit below the court: bring them into view.
+  $('caption').classList.add('off');
+  // Small screens where not everything fits: bring the choices into view.
   const q = $('question');
   if (q.getBoundingClientRect().bottom > window.innerHeight) q.scrollIntoView({ behavior: 'smooth', block: 'end' });
 }
@@ -1123,7 +1207,9 @@ async function choose(key) {
   if (!opt) return;
   const myRun = ++run;
   $('question').classList.add('hidden');
+  $('caption').classList.remove('off');
   layers.arrows.innerHTML = '';
+  $('caption').innerHTML = `<b>${opt.key}</b> ${opt.label}<div class="ja">${opt.labelJa}</div>`;
   const steps = [];
   if (opt.type) steps.push({ by: 'me', type: opt.type, to: opt.to, pos: opt.type === 'into_net' ? {} : { me: scn.doubles ? positions.me : BASE.me } });
   steps.push(...opt.steps);
@@ -1155,7 +1241,7 @@ function openDebrief(opt) {
   const best = scn.options.find((o) => o.grade === 'best');
   const g = GRADE[opt.grade];
   const starStr = '⭐'.repeat(g.stars) + '☆'.repeat(2 - g.stars);
-  const wordChips = scn.words.map((w) => `<button class="term px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 text-sm font-bold" data-word="${w}">${w} <span class="font-semibold opacity-75">${WORDS[w][0]}</span></button>`).join('');
+  const wordChips = scn.words.map((w) => `<button class="term px-3 py-1.5 rounded-full bg-gray-50 text-sm font-bold" data-word="${w}">${w} <span class="font-semibold opacity-75">${WORDS[w][0]}</span></button>`).join('');
   $('debriefBody').innerHTML = `
     <div class="flex items-center justify-between">
       <div class="text-xs font-bold tracking-widest text-gray-500">DEBRIEF · ふりかえり</div>
@@ -1175,21 +1261,21 @@ function openDebrief(opt) {
       <div class="text-sm mt-1">${best.why}</div><div class="ja mt-0.5">${best.whyJa}</div>
     </div>` : ''}
     <div class="mt-3 p-4 rounded-2xl bg-gray-900 text-white">
-      <div class="text-[11px] font-bold tracking-widest text-emerald-300">${scn.principle.tag}</div>
+      <div class="text-[11px] font-bold tracking-widest opacity-75">${scn.principle.tag}</div>
       <div class="font-extrabold mt-1 leading-snug">${scn.principle.en}</div>
       <div class="text-sm mt-1 opacity-85">${scn.principle.ja}</div>
     </div>
-    <div class="mt-3 p-3 rounded-2xl bg-sky-50">
-      <div class="text-xs font-bold text-sky-700">👀 LOOK FOR · 見るポイント</div>
+    <div class="mt-3 p-3 rounded-2xl bg-gray-50">
+      <div class="text-xs font-bold text-gray-500">LOOK FOR · 見るポイント</div>
       <div class="text-sm mt-1">${scn.look}</div><div class="ja">${scn.lookJa}</div>
     </div>
     <div class="mt-3">
       <div class="text-xs font-bold text-gray-500 mb-1.5">WORDS · ことば（タップで意味）</div>
       <div class="flex flex-wrap gap-2">${wordChips}</div>
     </div>
-    <div class="grid grid-cols-2 gap-2 mt-4">
-      <button id="watchBest" class="py-3 rounded-full bg-white border-2 border-emerald-600 text-emerald-700 font-bold">▶ Watch best <span class="text-xs">ベストを見る</span></button>
-      <button id="nextBtn" class="py-3 rounded-full bg-emerald-600 text-white font-bold">${qi + 1 < queue.length ? 'Next ›' : 'Finish ›'} <span class="text-xs">${qi + 1 < queue.length ? '次へ' : 'おわり'}</span></button>
+    <div class="grid grid-cols-2 gap-2 mt-4 stickBtns">
+      <button id="watchBest" class="py-3 rounded-full bg-white border-2 border-gray-900 font-bold">▶ Watch best <span class="text-xs">ベストを見る</span></button>
+      <button id="nextBtn" class="py-3 rounded-full bg-gray-900 text-white font-bold">${qi + 1 < queue.length ? 'Next ›' : 'Finish ›'} <span class="text-xs">${qi + 1 < queue.length ? '次へ' : 'おわり'}</span></button>
     </div>`;
   $('debriefWrap').classList.remove('hidden');
   requestAnimationFrame(() => $('debrief').classList.add('open'));
@@ -1215,7 +1301,7 @@ async function watchBest() {
   if (!(await playSteps(steps, myRun))) return;
   hideShuttle();
   $('caption').innerHTML = `${scn.principle.en}<div class="ja">${scn.principle.ja}</div>
-    <button id="nextAfterWatch" class="mt-2 px-4 py-2 rounded-full bg-emerald-600 text-white text-sm font-bold">${qi + 1 < queue.length ? 'Next ›' : 'Finish ›'}</button>`;
+    <button id="nextAfterWatch" class="mt-2 px-4 py-2 rounded-full bg-gray-900 text-white text-sm font-bold">${qi + 1 < queue.length ? 'Next ›' : 'Finish ›'}</button>`;
   $('nextAfterWatch').onclick = next;
 }
 
@@ -1334,8 +1420,8 @@ function mixPose(a, b, t) {
 function drawStage(q, pose, cue) {
   const svg = $('stage');
   svg.innerHTML = '';
-  el('rect', { x: 0, y: -56, width: 360, height: 396, rx: 18, fill: q.scene === 'front' ? '#eef6f0' : '#f1f5f9' }, svg);
-  el('rect', { x: 0, y: 318, width: 360, height: 22, fill: '#2f8f5b' }, svg);
+  el('rect', { x: 0, y: -56, width: 360, height: 396, rx: 18, fill: '#ffffff' }, svg);
+  el('rect', { x: -1000, y: 318, width: 2360, height: 22, fill: '#2f8f5b' }, svg);
   if (q.scene === 'front') {
     el('line', { x1: 264, y1: 150, x2: 264, y2: 318, stroke: '#9ca3af', 'stroke-width': 1 }, svg);
     el('rect', { x: 258, y: 150, width: 12, height: 110, fill: '#e5e7eb', opacity: .8 }, svg);
@@ -1412,7 +1498,7 @@ async function loadScoutQ() {
   if (q.note) $('scTitleJa').innerHTML = `${q.titleJa}<div class="mt-1 p-2 rounded-xl bg-amber-50 text-amber-900 text-xs font-bold">📝 ${q.note}</div>`;
   $('scFeedback').classList.add('hidden');
   $('scTimer').style.width = '100%';
-  $('scTimer').className = 'h-full bg-amber-500';
+  $('scTimer').className = 'h-full bg-gray-900';
   $('scPhase').textContent = 'Watch… 見て…';
   $('scOptions').innerHTML = q.options.map((o) =>
     `<button data-shot="${o}" disabled class="py-3 rounded-2xl bg-white shadow-sm font-extrabold disabled:opacity-40">${SHOT_SC[o][0]}<div class="text-xs font-bold text-gray-500">${SHOT_SC[o][1]}</div></button>`).join('');
@@ -1456,7 +1542,7 @@ function answerScout(shot) {
   const grade = correct ? 'best' : 'poor';
   const stampEn = shot === null ? 'TOO LATE' : correct ? (stars === 2 ? 'READ IT!' : 'GOT IT') : 'MISS';
   const stampJa = shot === null ? 'おそい！' : correct ? (stars === 2 ? 'よめた！' : 'せいかい') : 'ざんねん';
-  const wordChips = q.words.map((w) => `<button class="term px-3 py-1.5 rounded-full bg-amber-50 text-amber-900 text-sm font-bold" data-word="${w}">${w} <span class="font-semibold opacity-75">${WORDS[w][0]}</span></button>`).join('');
+  const wordChips = q.words.map((w) => `<button class="term px-3 py-1.5 rounded-full bg-white text-sm font-bold" data-word="${w}">${w} <span class="font-semibold opacity-75">${WORDS[w][0]}</span></button>`).join('');
   $('scFeedback').innerHTML = `
     <div class="choice-box p-3 rounded-2xl bg-gray-50 fade-in">
       <div class="stamp stamp-${grade}" role="img" aria-label="${stampEn}"><b style="font-size:${stampEn.length > 6 ? 13 : 16}px">${stampEn}</b><span>${stampJa}</span></div>
@@ -1465,14 +1551,14 @@ function answerScout(shot) {
       <div class="text-sm font-bold mt-1">👀 ${q.cue.en}</div><div class="ja">${q.cue.ja}</div>
     </div>
     <div class="mt-2 p-4 rounded-2xl bg-gray-900 text-white">
-      <div class="text-[11px] font-bold tracking-widest text-amber-300">COACH’S EYE · コーチの目</div>
+      <div class="text-[11px] font-bold tracking-widest opacity-75">COACH’S EYE · コーチの目</div>
       <div class="text-sm mt-1 leading-relaxed">${q.why}</div>
       <div class="text-sm mt-1 opacity-85 leading-relaxed">${q.whyJa}</div>
     </div>
     <div class="flex flex-wrap gap-2 mt-2">${wordChips}</div>
-    <div class="grid grid-cols-2 gap-2 mt-3">
-      <button id="scSlow" class="py-3 rounded-full bg-white border-2 border-amber-500 text-amber-700 font-bold">▶ Slow replay <span class="text-xs">ゆっくり</span></button>
-      <button id="scNext" class="py-3 rounded-full bg-amber-500 text-white font-bold">${sc.i + 1 < SCOUT_Q.length ? 'Next ›' : 'Finish ›'} <span class="text-xs">${sc.i + 1 < SCOUT_Q.length ? '次へ' : 'おわり'}</span></button>
+    <div class="grid grid-cols-2 gap-2 mt-3 stickBtns">
+      <button id="scSlow" class="py-3 rounded-full bg-white border-2 border-gray-900 font-bold">▶ Slow replay <span class="text-xs">ゆっくり</span></button>
+      <button id="scNext" class="py-3 rounded-full bg-gray-900 text-white font-bold">${sc.i + 1 < SCOUT_Q.length ? 'Next ›' : 'Finish ›'} <span class="text-xs">${sc.i + 1 < SCOUT_Q.length ? '次へ' : 'おわり'}</span></button>
     </div>`;
   $('scFeedback').classList.remove('hidden');
   const fb = $('scFeedback');
@@ -1496,7 +1582,7 @@ function showScoutSummary() {
       <div><div class="font-bold">${r.title}</div><div class="ja">${r.titleJa}</div></div>
       <div class="text-sm text-right">${'⭐'.repeat(r.stars)}${'☆'.repeat(2 - r.stars)}<div class="text-xs text-gray-500">${r.timeout ? 'time up' : (r.ms / 1000).toFixed(1) + 's'}</div></div></div>`).join('');
   $('summary').innerHTML = `
-    <div class="mt-4 text-xs font-bold tracking-widest text-amber-600">SCOUTING RESULT · 見極めのけっか</div>
+    <div class="mt-4 text-xs font-bold tracking-widest text-gray-500">SCOUTING RESULT · 見極めのけっか</div>
     <h2 class="text-4xl font-extrabold tracking-tight mt-1">${got} / ${max} ⭐</h2>
     <p class="text-gray-700 mt-1">Correct ${right.length}/${SCOUT_Q.length} · average read time ${avg}s
       <span class="ja">正解 ${right.length}/${SCOUT_Q.length}・正解までの平均 ${avg}秒</span></p>
@@ -1505,7 +1591,7 @@ function showScoutSummary() {
     <div class="mt-4 p-4 rounded-3xl bg-white shadow-md">${rows}</div>
     <div class="grid grid-cols-2 gap-2 mt-4">
       <button id="againBtn" class="py-3 rounded-full bg-white font-bold shadow-sm">↺ Try again <span class="text-xs">もう一度</span></button>
-      <button id="homeBtn" class="py-3 rounded-full bg-amber-500 text-white font-bold">Menu <span class="text-xs">メニュー</span></button>
+      <button id="homeBtn" class="py-3 rounded-full bg-gray-900 text-white font-bold">Menu <span class="text-xs">メニュー</span></button>
     </div>`;
   show('summary');
   $('againBtn').onclick = () => { show('scout'); beginScout(); };
@@ -1520,14 +1606,14 @@ function showSummary() {
       <div><div class="font-bold">${r.title}</div><div class="ja">${r.titleJa}</div></div>
       <div class="text-sm">${'⭐'.repeat(GRADE[r.grade].stars)}${'☆'.repeat(2 - GRADE[r.grade].stars)}</div></div>`).join('');
   $('summary').innerHTML = `
-    <div class="mt-4 text-xs font-bold tracking-widest text-emerald-700">RESULT · けっか</div>
+    <div class="mt-4 text-xs font-bold tracking-widest text-gray-500">RESULT · けっか</div>
     <h2 class="text-4xl font-extrabold tracking-tight mt-1">${got} / ${max} ⭐</h2>
     <p class="text-gray-700 mt-1">${got === max ? 'Perfect tactician!' : got >= max * 0.6 ? 'Great thinking!' : 'Keep watching for the space!'}
       <span class="ja">${got === max ? 'かんぺき！戦術マスター！' : got >= max * 0.6 ? 'よく考えられたね！' : 'あいているスペースをさがし続けよう！'}</span></p>
     <div class="mt-4 p-4 rounded-3xl bg-white shadow-md">${rows}</div>
     <div class="grid grid-cols-2 gap-2 mt-4">
       <button id="againBtn" class="py-3 rounded-full bg-white font-bold shadow-sm">↺ Try again <span class="text-xs">もう一度</span></button>
-      <button id="homeBtn" class="py-3 rounded-full bg-emerald-600 text-white font-bold">Menu <span class="text-xs">メニュー</span></button>
+      <button id="homeBtn" class="py-3 rounded-full bg-gray-900 text-white font-bold">Menu <span class="text-xs">メニュー</span></button>
     </div>`;
   show('summary');
   $('againBtn').onclick = () => { qi = 0; sessionResults = []; show('game'); loadScenario(); };
@@ -1548,7 +1634,7 @@ function openWordBook() {
     <div class="text-sm font-bold">${learned.length} / ${Object.keys(WORDS).length}</div></div>
     <p class="ja mt-1">シナリオをクリアすると、ことばが追加されるよ。タップで意味を見よう。</p>
     <div class="grid grid-cols-2 gap-2 mt-3">${items}</div>
-    <button id="closeWords" class="mt-4 w-full py-3 rounded-full bg-emerald-600 text-white font-bold">Close <span class="text-xs">とじる</span></button>`;
+    <button id="closeWords" class="mt-4 w-full py-3 rounded-full bg-gray-900 text-white font-bold">Close <span class="text-xs">とじる</span></button>`;
   $('debriefWrap').classList.remove('hidden');
   requestAnimationFrame(() => $('debrief').classList.add('open'));
   $('closeWords').onclick = closeDebrief;
