@@ -17,7 +17,7 @@ https://aohaus.github.io/Badminton/
 
 | アプリ | URL | 内容 |
 |---|---|---|
-| PairPlay | [/Badminton/PairPlay/dev.html](https://aohaus.github.io/Badminton/PairPlay/dev.html) | 次の開発用（現在は v1.5.0 と同じ内容） |
+| PairPlay | [/Badminton/PairPlay/dev.html](https://aohaus.github.io/Badminton/PairPlay/dev.html) | v1.6.0：ポータルと同じモノトーンのデザイン、Next などの主ボタンを画面下に固定・横幅いっぱい（安定版は v1.5.0） |
 | ErrorZero | [/Badminton/ErrorZero/dev.html](https://aohaus.github.io/Badminton/ErrorZero/dev.html) | 次の開発用（現在は v1.5.4 と同じ内容） |
 | ErrorZero | [/Badminton/ErrorZero/dev-v1.1.0.html](https://aohaus.github.io/Badminton/ErrorZero/dev-v1.1.0.html) | v1.1.0 の保存版（戻す場合はこれを dev.html にコピー。Git ではコミット `1264eef` の状態） |
 
