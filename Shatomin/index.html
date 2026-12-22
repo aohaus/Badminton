@@ -3,362 +3,96 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Shatomin v1.0.5 - Badminton Rule Buddy</title>
+  <meta name="theme-color" content="#f5f5f7" />
+  <title>Shatomin v1.1.0 - Badminton Rule Buddy</title>
   <link rel="apple-touch-icon" sizes="180x180" href="../icons/shatomin-icon-180.png" />
   <meta name="apple-mobile-web-app-title" content="Shatomin" />
   <style>
-    :root {
-      --bg: #f5fbf7;
-      --card: rgba(255, 255, 255, 0.92);
-      --ink: #132019;
-      --muted: #66736b;
-      --line: rgba(30, 89, 59, 0.14);
-      --green: #26b36a;
-      --green-dark: #10834a;
-      --mint: #dff8eb;
-      --yellow: #ffd86b;
-      --danger: #cc5b43;
-      --shadow: 0 18px 45px rgba(20, 75, 48, 0.12);
-      --radius: 24px;
-    }
+    /* v1.1.0: monotone look of the Badminton App portal; the top bar is the same as PairPlay's and TacticsLab's.
+       The only colours left are Shatomin and the status dot. */
+    :root { --bg:#f5f5f7; --ink:#1d1d1f; --muted:#6e6e73; --line:#d2d2d7; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; background:var(--bg); color:var(--ink);
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","Hiragino Sans","Noto Sans JP",Roboto,sans-serif;
+      -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent; }
+    .bar { position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:6px;
+           padding:calc(env(safe-area-inset-top) + 4px) max(12px,env(safe-area-inset-right)) 4px max(8px,env(safe-area-inset-left));
+           background:rgba(245,245,247,.88); -webkit-backdrop-filter:saturate(180%) blur(20px); backdrop-filter:saturate(180%) blur(20px); }
+    .barHome { display:grid; place-items:center; flex:none; width:44px; height:44px; margin-right:-4px; }
+    .barHome svg { width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:3.5; stroke-linecap:round; stroke-linejoin:round; }
+    .barHome .solid { fill:currentColor; stroke:none; }
+    .barName { font-size:18px; font-weight:700; letter-spacing:-.02em; }
+    .barVer { margin-right:auto; font-size:11px; font-weight:600; color:#6e6e73; }
+    .barHome { color:inherit; }
 
-    * {
-      box-sizing: border-box;
-    }
+    .app { width:100%; max-width:920px; margin:0 auto;
+      padding:12px max(16px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left)); }
+    .hero { display:grid; grid-template-columns:1fr 170px; gap:24px; align-items:center; padding:20px 0 24px; }
+    h1 { margin:0 0 10px; font-size:44px; font-weight:700; letter-spacing:-.03em; line-height:1.08; }
+    .subtitle { margin:0; color:var(--muted); font-size:16px; line-height:1.6; }
+    .keep { white-space:nowrap; }
+    .en { font-size:.94em; }
+    .api-status { display:flex; gap:8px; align-items:center; margin-top:12px; color:var(--muted); font-size:12px; }
+    .dot { flex:none; width:8px; height:8px; border-radius:50%; background:#f5a623; }
+    .dot.live { background:#34c759; }
+    .shatomin-img-wrap { display:grid; place-items:center; }
+    .shatomin-img { width:156px; height:156px; padding:8px; object-fit:contain; border-radius:28px; background:#fff; }
 
-    html, body {
-      margin: 0;
-      min-height: 100%;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 15% 0%, rgba(255, 216, 107, 0.30), transparent 30%),
-        radial-gradient(circle at 85% 8%, rgba(38, 179, 106, 0.22), transparent 32%),
-        linear-gradient(180deg, #f8fff9 0%, var(--bg) 100%);
-      color: var(--ink);
-    }
+    .panel { margin-top:12px; padding:16px; border-radius:20px; background:#fff; }
+    .section-title { margin:0 0 12px; font-size:13px; font-weight:600; color:var(--muted); }
 
-    body {
-      padding: env(safe-area-inset-top) 14px env(safe-area-inset-bottom);
-    }
+    button { appearance:none; border:0; font:inherit; color:inherit; cursor:pointer; }
+    button:active { opacity:.7; }
+    button:disabled { opacity:.4; cursor:default; }
+    button:focus-visible, a:focus-visible { outline:3px solid rgba(29,29,31,.4); outline-offset:2px; }
+    .mode-row, .quick-row { display:flex; flex-wrap:wrap; gap:8px; }
+    .mode-btn, .quick-btn { min-height:48px; padding:7px 18px; border:1px solid var(--line); border-radius:999px; background:#fff; font-size:15px; font-weight:600; line-height:1.15; }
+    .mode-btn br, .quick-btn br { display:none; }
+    .mode-btn span, .quick-btn span { display:block; margin-top:2px; font-size:11px; font-weight:400; color:var(--muted); }
+    .mode-btn.active { border-color:var(--ink); background:var(--ink); color:#fff; }
+    .mode-btn.active span { color:#d2d2d7; }
 
-    .app {
-      width: min(920px, 100%);
-      margin: 0 auto;
-      padding: 14px 0 28px;
-    }
+    .chat { display:flex; flex-direction:column; gap:12px; min-height:320px; max-height:50vh; overflow-y:auto; scroll-behavior:smooth; }
+    .msg { display:flex; gap:8px; align-items:flex-start; }
+    .msg.user { justify-content:flex-end; }
+    .avatar { flex:none; width:36px; height:36px; object-fit:cover; border-radius:12px; border:1px solid #e2e2e7; background:#fff; padding:2px; }
+    .bubble { max-width:min(680px,82%); padding:11px 14px; border-radius:18px; font-size:15px; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .bot .bubble { background:var(--bg); border-top-left-radius:6px; }
+    .user .bubble { background:var(--ink); color:#fff; border-top-right-radius:6px; }
 
-    .hero {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 32px;
-      background:
-        linear-gradient(135deg, rgba(255,255,255,0.94), rgba(223,248,235,0.82)),
-        radial-gradient(circle at 82% 25%, rgba(255,216,107,0.45), transparent 28%);
-      box-shadow: var(--shadow);
-      padding: 20px;
-      display: grid;
-      grid-template-columns: 1fr 170px;
-      gap: 16px;
-      align-items: center;
-    }
+    .composer { display:grid; grid-template-columns:1fr auto; gap:8px; margin-top:14px; }
+    textarea { width:100%; min-height:54px; max-height:140px; resize:vertical; padding:14px; border:1px solid var(--line); border-radius:14px;
+      background:#fff; color:var(--ink); font:inherit; font-size:16px; line-height:1.5; outline:none; }
+    textarea:focus { border-color:var(--ink); }
+    .send-btn { min-width:110px; min-height:54px; border-radius:999px; background:var(--ink); color:#fff; font-size:17px; font-weight:600; }
+    .hint { margin:12px 0 0; color:var(--muted); font-size:12px; line-height:1.6; }
+    .disclaimer { padding:16px 0 0; background:none; color:var(--muted); font-size:12px; line-height:1.65; }
 
-    .hub-back {
-      display: inline-flex; align-items: center; gap: 6px; margin: 0 0 10px 4px;
-      color: var(--green-dark); font-weight: 700; font-size: 13px; text-decoration: none;
-    }
-    .hub-back small { color: inherit; opacity: .75; font-weight: 600; }
-
-    .badge {
-      display: inline-flex;
-      width: fit-content;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 11px;
-      border-radius: 999px;
-      background: rgba(38, 179, 106, 0.12);
-      color: var(--green-dark);
-      font-weight: 700;
-      font-size: 12px;
-      letter-spacing: 0.02em;
-      border: 1px solid rgba(38, 179, 106, 0.18);
-    }
-
-    h1 {
-      margin: 12px 0 4px;
-      font-size: clamp(32px, 8vw, 58px);
-      letter-spacing: -0.06em;
-      line-height: 0.95;
-    }
-
-    .subtitle {
-      margin: 0;
-      font-size: 16px;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-
-    .en {
-      color: var(--muted);
-      font-size: 0.96em;
-    }
-
-    .version {
-      display: inline-block;
-      margin-top: 12px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .shatomin-img-wrap {
-      display: grid;
-      place-items: center;
-      min-height: 150px;
-    }
-
-    .shatomin-img {
-      width: 156px;
-      height: 156px;
-      object-fit: contain;
-      border-radius: 28px;
-      background: white;
-      padding: 8px;
-      box-shadow: 0 14px 30px rgba(15, 88, 49, 0.16);
-      border: 1px solid rgba(16, 131, 74, 0.14);
-    }
-
-    .panel {
-      margin-top: 14px;
-      border-radius: var(--radius);
-      background: var(--card);
-      border: 1px solid var(--line);
-      box-shadow: 0 10px 28px rgba(20, 75, 48, 0.08);
-      padding: 14px;
-      backdrop-filter: blur(10px);
-    }
-
-    .section-title {
-      margin: 0 0 10px;
-      font-size: 14px;
-      color: var(--muted);
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .mode-row, .quick-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    button {
-      appearance: none;
-      border: 0;
-      font: inherit;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .mode-btn span, .quick-btn span {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      opacity: 0.82;
-      margin-top: 2px;
-    }
-
-    .mode-btn, .quick-btn {
-      border-radius: 999px;
-      padding: 10px 14px;
-      font-weight: 750;
-      line-height: 1.15;
-      transition: transform 0.12s ease, background 0.12s ease, color 0.12s ease;
-    }
-
-    .mode-btn {
-      background: #f1f6f3;
-      color: #31533f;
-      border: 1px solid rgba(49, 83, 63, 0.10);
-    }
-
-    .mode-btn.active {
-      background: var(--green);
-      color: #fff;
-      box-shadow: 0 9px 18px rgba(38, 179, 106, 0.24);
-    }
-
-    .quick-btn {
-      background: var(--mint);
-      color: var(--green-dark);
-      border: 1px solid rgba(38, 179, 106, 0.18);
-    }
-
-    .mode-btn:active, .quick-btn:active, .send-btn:active {
-      transform: scale(0.98);
-    }
-
-    .chat {
-      min-height: 320px;
-      max-height: 50vh;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 4px;
-      scroll-behavior: smooth;
-    }
-
-    .msg {
-      display: flex;
-      gap: 9px;
-      align-items: flex-start;
-    }
-
-    .msg.user {
-      justify-content: flex-end;
-    }
-
-    .avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 14px;
-      object-fit: cover;
-      flex: 0 0 auto;
-      border: 1px solid rgba(16, 131, 74, 0.14);
-      background: #fff;
-      padding: 2px;
-    }
-
-    .bubble {
-      max-width: min(680px, 82%);
-      padding: 12px 13px;
-      border-radius: 18px;
-      line-height: 1.68;
-      font-size: 15px;
-      white-space: pre-wrap;
-    }
-
-    .bot .bubble {
-      background: #fff;
-      border: 1px solid var(--line);
-      box-shadow: 0 8px 18px rgba(30, 89, 59, 0.06);
-      border-top-left-radius: 7px;
-    }
-
-    .user .bubble {
-      background: var(--green);
-      color: #fff;
-      border-top-right-radius: 7px;
-    }
-
-    .composer {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 9px;
-      margin-top: 12px;
-    }
-
-    textarea {
-      width: 100%;
-      min-height: 52px;
-      max-height: 140px;
-      resize: vertical;
-      border: 1px solid var(--line);
-      background: #fff;
-      border-radius: 18px;
-      padding: 13px 14px;
-      font: inherit;
-      outline: none;
-      line-height: 1.5;
-      color: var(--ink);
-    }
-
-    textarea:focus {
-      border-color: rgba(38, 179, 106, 0.55);
-      box-shadow: 0 0 0 4px rgba(38, 179, 106, 0.10);
-    }
-
-    .send-btn {
-      min-width: 84px;
-      border-radius: 18px;
-      padding: 0 18px;
-      background: var(--ink);
-      color: #fff;
-      font-weight: 850;
-    }
-
-    .hint {
-      margin: 9px 2px 0;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.6;
-    }
-
-    .disclaimer {
-      font-size: 12px;
-      color: #69776e;
-      line-height: 1.65;
-      background: rgba(255, 255, 255, 0.58);
-    }
-
-    .api-status {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      margin-top: 8px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--yellow);
-      box-shadow: 0 0 0 4px rgba(255,216,107,0.18);
-    }
-
-    .dot.live {
-      background: var(--green);
-      box-shadow: 0 0 0 4px rgba(38,179,106,0.18);
-    }
-
-    @media (max-width: 640px) {
-      .hero {
-        grid-template-columns: 1fr;
-        text-align: center;
-        padding: 18px;
-      }
-      .badge {
-        margin: 0 auto;
-      }
-      .shatomin-img-wrap {
-        min-height: auto;
-      }
-      .composer {
-        grid-template-columns: 1fr;
-      }
-      .send-btn {
-        min-height: 48px;
-      }
-      .bubble {
-        max-width: 88%;
-      }
+    @media (max-width:640px) {
+      .hero { grid-template-columns:1fr; gap:18px; padding:16px 0 20px; text-align:center; }
+      h1 { font-size:34px; }
+      .api-status { justify-content:center; }
+      .composer { grid-template-columns:1fr; }
+      textarea { min-height:102px; }   /* the whole example question shows */
+      .mode-row { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+      .mode-btn { padding:7px 2px; }
+      .bubble { max-width:88%; }
     }
   </style>
 </head>
 <body>
+  <header class="bar">
+    <a class="barHome" href="../" aria-label="Badminton App ホームへ戻る"><svg viewBox="0 0 56 56" aria-hidden="true"><g transform="rotate(-45 28 28)"><path d="M17 5h22l-6 29H23zM24.500 5l2 29M31.500 5l-2 29M19 15h18"/><path class="solid" d="M21.800 37h12.400v3a6.200 6.200 0 0 1-12.400 0z"/></g></svg></a>
+    <b class="barName">Shatomin</b>
+    <span class="barVer">v1.1.0</span>
+  </header>
   <main class="app">
-    <a class="hub-back" href="../" aria-label="Badminton Apps">‹ Badminton Apps <small>アプリ一覧</small></a>
     <section class="hero">
       <div>
-        <div class="badge">🏸 Badminton Rule Buddy</div>
-        <h1>Shatomin</h1>
+        <h1>Badminton Rule Buddy</h1>
         <p class="subtitle">
-          バドミントンのルール、サーブ順、フォルト、レット、試合中のちょっとした悩みに答えるミン。<br><span class="en">Ask Shatomin about badminton rules, service order, faults, lets, and match situations.</span>
+          バドミントンのルール、サーブ順、フォルト、レット、試合中のちょっとした悩みに<span class="keep">答えるミン。</span><br><span class="en">Ask Shatomin about badminton rules, service order, faults, lets, and match situations.</span>
         </p>
-        <span class="version">v1.0.5 Layout order update</span>
         <div class="api-status" aria-live="polite">
           <span id="apiDot" class="dot"></span>
           <span id="apiStatusText">Demo mode：API_ENDPOINTを設定するとBedrock連携できます / Set API_ENDPOINT to connect with Bedrock</span>
@@ -421,7 +155,7 @@
 
   <script>
     // ==============================
-    // Shatomin v1.0.5
+    // Shatomin v1.1.0
     // Set your API Gateway endpoint here when ready.
     // Example: const API_ENDPOINT = "https://xxxxx.execute-api.ap-southeast-5.amazonaws.com/prod/chat";
     // ==============================
@@ -532,7 +266,7 @@
             prompt: message,
             mode: state.mode,
             app: "shatomin",
-            version: "1.0.5"
+            version: "1.1.0"
           })
         });
 

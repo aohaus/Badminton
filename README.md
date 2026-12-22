@@ -9,7 +9,7 @@ https://aohaus.github.io/Badminton/
 | PairPlay | [/Badminton/PairPlay/](https://aohaus.github.io/Badminton/PairPlay/) | aohaus/PairPlay | v1.6.0 |
 | RallyScore | [/Badminton/RallyScore/](https://aohaus.github.io/Badminton/RallyScore/) | aohaus/RallyScore | v2.1.3 |
 | ErrorZero | [/Badminton/ErrorZero/](https://aohaus.github.io/Badminton/ErrorZero/) | aohaus/ErrorZero | v1.5.4（前の安定版は `ErrorZero/v1.2.1.html`・`ErrorZero/v1.0.4.html`） |
-| Shatomin | [/Badminton/Shatomin/](https://aohaus.github.io/Badminton/Shatomin/) | aohaus/Shatomin | v1.0.5 |
+| Shatomin | [/Badminton/Shatomin/](https://aohaus.github.io/Badminton/Shatomin/) | aohaus/Shatomin | v1.1.0 |
 | TacticsLab | [/Badminton/TacticsLab/](https://aohaus.github.io/Badminton/TacticsLab/) | （新規） | v1.2.0（戦術14シナリオ＋スカウティング9問） |
 | SmashTour | [/Badminton/SmashTour/](https://aohaus.github.io/Badminton/SmashTour/) | aohaus/Moku-ai の moku-badminton.html v0.10.11（コミット `1ee3634`） | v0.17.2（ダブルスのバドミントンゲーム。画面は英語） |
 
@@ -34,7 +34,7 @@ https://aohaus.github.io/Badminton/
 | PairPlay | 左上のシャトルのアイコン |
 | RallyScore | 下中央の「⋯」→「⌂ Badminton Apps」 |
 | ErrorZero | タイトル左のアイコン、または「⋯」→「⌂ Badminton Apps」 |
-| Shatomin | 上部の「‹ Badminton Apps」 |
+| Shatomin | 左上のシャトルのアイコン |
 | TacticsLab | 左上のシャトルのアイコン |
 | SmashTour | ホーム画面（World Tour の地図）右上の「Home」 |
 
