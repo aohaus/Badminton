@@ -43,6 +43,7 @@ https://aohaus.github.io/Badminton/
 ```
 index.html          ポータル
 icons/              共通アイコン（旧 aohaus/Hub/icons）
+icons/latest/       ポータルの The Latest カードの画像（各アプリの実際の画面）
 ErrorZero/          ErrorZero
 RallyScore/         RallyScore
 PairPlay/           PairPlay（「Open in RallyScore」で ../RallyScore/ に対戦カードを渡す）
@@ -51,6 +52,13 @@ TacticsLab/         TacticsLab（単一HTML。Tailwind はファイル内にコ�
 SmashTour/          SmashTour（ダブルスのバドミントンゲーム。Canvas 2D、効果音は Web Audio で合成）
 migration/          旧 URL に置く転送ページ（このサイト自体では使わない）
 ```
+
+## ポータルの表示（2026-12-22〜）
+
+- スマホ: アプリの一覧（縦1列）と最近の更新
+- PC・iPad（幅700px以上かつ高さ500px以上、または幅1000px以上）: モノトーンのアイコンの横並び → The Latest → 灰色の更新履歴
+
+アプリを更新したら、更新履歴（スマホと共通）に加えて The Latest のカード（`index.html` の `.cards`）も書き換えます。カードは1アプリ1枚・新しい順で、機能の一覧ではなく更新の目的・背景・価値を書きます。
 
 ## SmashTour について
 
