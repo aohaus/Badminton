@@ -88,6 +88,16 @@ Badminton Apps に合わせて変えたこと（v0.11.0）:
 キー名は変更していません（`errorzero_*`, `rallyScore.settings.v1`, `dechatgpt.badminton.memory.v1` など）。
 localStorage はドメイン単位のため、dechatgpt.com で保存したデータは github.io には引き継がれません。
 
+### バックアップ（ホームの Back up / Restore）
+
+全アプリの保存データを1つの JSON（`badminton-app-backup`）に書き出し、戻します。処理は `index.html` にあります。ErrorZero の書き出しファイル（`errorzero-backup`）も読めます。
+
+- 戻す時、ErrorZero の試合は足すだけで、今ある試合は消しません。TacticsLab と SmashTour は良いほうの成績を残し、設定はファイルの内容に変えます
+- 最後の保存から7日たち、記録が増えていれば、アイコンの下にお知らせを出します
+- 戻したあと、開いたままだったアプリの画面は自動で読み直します（`portal.restoredAt`。古い記録で上書きしないため）
+- **アプリに新しい保存キーを足したら、`index.html` の `JSON_KEYS` / `TEXT_KEYS` にも足してください**
+- 対象外: ErrorZero の更新前の自動バックアップ。PairPlay の組み合わせと Shatomin はブラウザに保存していません
+
 SmashTour は `smashtour:progress` と `smashtour:settings`（いまの大会と、🎽 Style で選んだ見た目）に保存します。同じ aohaus.github.io にある Moku 版（`moku:moku-badminton:*`）とは分けていて、Moku 版の進み具合は引き継ぎません。
 
 ## 旧 URL の転送
