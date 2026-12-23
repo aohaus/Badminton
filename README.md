@@ -88,11 +88,14 @@ Badminton Apps に合わせて変えたこと（v0.11.0）:
 キー名は変更していません（`errorzero_*`, `rallyScore.settings.v1`, `dechatgpt.badminton.memory.v1` など）。
 localStorage はドメイン単位のため、dechatgpt.com で保存したデータは github.io には引き継がれません。
 
-### バックアップ（ホームの Back up / Restore）
+### バックアップ（ホームの Back up / Open file）
 
 全アプリの保存データを1つの JSON（`badminton-app-backup`）に書き出し、戻します。処理は `index.html` にあります。ErrorZero の書き出しファイル（`errorzero-backup`）も読めます。
 
-- 戻す時、ErrorZero の試合は足すだけで、今ある試合は消しません。TacticsLab と SmashTour は良いほうの成績を残し、設定はファイルの内容に変えます
+- ファイルを開くと Merge（足す）か Restore（戻す）を選びます。どちらも ErrorZero の試合は足すだけで、今ある試合は消しません。TacticsLab は問題ごとに良いほうの星を残します
+- Merge は設定をこの端末のままにします（複数の端末で使う時）。Restore は設定と途中の試合もファイルから取ります（機種変更の時）
+- SmashTour の試合数や勝ち数は端末ごとの分を合計します。二重に数えないよう、端末の番号と他の端末の分を `portal.tourShares` に持ちます
+- ある端末で消した ErrorZero の試合も、その試合が入ったファイルを開くと戻ります
 - 最後の保存から7日たち、記録が増えていれば、アイコンの下にお知らせを出します
 - 戻したあと、開いたままだったアプリの画面は自動で読み直します（`portal.restoredAt`。古い記録で上書きしないため）
 - **アプリに新しい保存キーを足したら、`index.html` の `JSON_KEYS` / `TEXT_KEYS` にも足してください**
