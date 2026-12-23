@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="RallyScore">
 
-<title>RallyScore v2.1.3</title>
+<title>RallyScore v2.2.0</title>
 <style>
   :root{
     --bg:#0b0b0c;
@@ -892,6 +892,101 @@ body.ppLinked .pairplayReadonlyNote{display:block}
 }
 .resetBtn:active{transform:translateY(1px)}
 
+/* ==========================================================================
+   v2.2.0: メニューの新デザイン(ホームや SmashTour とそろえた黒・モノトーン)。
+   得点の画面(.board)はそのまま。上の古い見た目はここで上書きする。
+   ========================================================================== */
+.sheet, .settingsOverlay, .statsOverlay, .themePickerOverlay, .resetConfirmOverlay{
+  --m-tile:#1c1c1e; --m-line:#2c2c2e; --m-edge:#6e6e73; --m-ink:#f5f5f7; --m-mut:#98989d; --m-warn:#ff8a70;
+  color:var(--m-ink); color-scheme:dark; letter-spacing:0;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;
+}
+.sheet button, .settingsOverlay button, .statsOverlay button, .themePickerOverlay button, .resetConfirmOverlay button{ font-family:inherit; cursor:pointer; }
+.sheet :focus-visible, .settingsOverlay :focus-visible, .statsOverlay :focus-visible, .themePickerOverlay :focus-visible, .resetConfirmOverlay :focus-visible{ outline:2px solid #fff; outline-offset:2px; }
+.colonCell.active{ outline-color:rgba(255,255,255,.75); }
+
+/* 丸いボタン(右上の Done / Close、ダイアログ) */
+.settingsBack, .statsBack, .themePickerSkip, .playersDefaultBtn, .resetBtn{
+  position:static; transform:none; width:auto; min-width:0; height:auto; min-height:40px; padding:0 18px;
+  display:inline-flex; align-items:center; justify-content:center; flex:none;
+  border:1px solid var(--m-edge); border-radius:999px; background:none; color:var(--m-ink); font-size:15px; font-weight:500; line-height:1;
+}
+.settingsBack:active, .statsBack:active, .themePickerSkip:active, .playersDefaultBtn:active, .resetBtn:active{ background:none; transform:none; opacity:.6; }
+.settingsBack, .resetBtn.primary{ border-color:var(--m-ink); background:var(--m-ink); color:#1d1d1f; font-weight:600; }
+.settingsBack:active, .resetBtn.primary:active{ background:var(--m-ink); }
+
+/* ⋯ のメニュー */
+.overlay{ background:rgba(0,0,0,.6); }
+.sheet{ max-width:520px; margin:0 auto; max-height:100%; overflow-y:auto; visibility:hidden; transition:transform .22s ease, visibility 0s .22s; }
+.sheet.open{ visibility:visible; transition:transform .22s ease; }
+.sheetCard{ border:none; border-radius:24px; background:var(--m-tile); backdrop-filter:none; -webkit-backdrop-filter:none; }
+.sheetBar{ display:flex; align-items:center; gap:8px; padding:8px 18px 8px 10px; color:var(--m-ink); text-decoration:none; }
+.sheetBar svg{ width:44px; height:44px; padding:9px; flex:none; fill:none; stroke:currentColor; stroke-width:3.5; stroke-linecap:round; stroke-linejoin:round; }
+.sheetBar .solid{ fill:currentColor; stroke:none; }
+.sheetBar b{ font-size:19px; font-weight:700; letter-spacing:-.02em; } .sheetBar small{ font-size:12px; color:var(--m-mut); } .sheetBar em{ margin-left:auto; font-style:normal; font-size:13px; color:var(--m-mut); }
+.sheetRow{ width:100%; min-height:54px; padding:0 20px; gap:16px; border:none; border-top:1px solid var(--m-line); background:none; color:var(--m-ink); font-size:17px; font-weight:500; text-align:left; }
+.sheetRow:first-child{ border-top:1px solid var(--m-line); }
+.sheetRow:active, .sheetBar:active{ background:var(--m-line); }
+.sheetRow svg{ width:24px; height:24px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.sheet .danger{ color:var(--m-warn); }
+
+/* Settings / Stats は画面いっぱいの黒いページ */
+.settingsOverlay, .statsOverlay{ background:#000; }
+.settingsCard, .statsCard{ inset:0; border:none; border-radius:0; background:#000; backdrop-filter:none; -webkit-backdrop-filter:none; }
+.settingsTop, .statsTop{
+  flex:none; width:100%; max-width:760px; height:auto; min-height:64px; margin:0 auto; justify-content:space-between; border:none;
+  padding:calc(12px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 12px calc(20px + env(safe-area-inset-left));
+  font-size:28px; font-weight:700; letter-spacing:-.03em;
+}
+.settingsBack, .statsBack{ letter-spacing:0; }
+.settingsScroll, .statsScroll{
+  width:100%; max-width:760px; margin:0 auto;
+  padding:4px calc(20px + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));
+}
+.section{ margin:0 0 26px; border:none; border-radius:0; background:none; overflow:visible; }
+.sectionHeader{ padding:0 4px 8px; background:none; font-size:14px; font-weight:600; letter-spacing:0; color:var(--m-mut); opacity:1; }
+.sectionBody{ border-radius:18px; background:var(--m-tile); overflow:hidden; }
+.row{ min-height:60px; padding:12px 16px; border-top:1px solid var(--m-line); grid-template-columns:minmax(0,1fr) auto; }
+.label .title{ font-size:16px; font-weight:500; } .label .sub{ margin-top:3px; font-size:13px; line-height:1.35; color:var(--m-mut); opacity:1; }
+.settingsOverlay select, .settingsOverlay input[type="number"], .settingsOverlay input[type="text"]{
+  height:42px; min-width:0; padding:0 14px; border:1px solid transparent; border-radius:12px; background-color:var(--m-line); color:var(--m-ink); font:500 16px/1.2 inherit; font-family:inherit; }
+.settingsOverlay select{ -webkit-appearance:none; appearance:none; max-width:172px; padding-right:34px; text-overflow:ellipsis;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%2398989d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 13px center; background-size:12px 8px; }
+.settingsOverlay input[type="text"]{ width:clamp(110px, 38vw, 220px); } .settingsOverlay input[type="number"]{ max-width:84px; }
+.settingsOverlay input:disabled{ opacity:.5; }
+input[type="color"]{ -webkit-appearance:none; appearance:none; width:40px; height:40px; border-radius:50%; overflow:hidden; box-shadow:inset 0 0 0 1px var(--m-edge); }
+input[type="color"]::-webkit-color-swatch-wrapper{ padding:4px; } input[type="color"]::-webkit-color-swatch{ border:1px solid var(--m-edge); border-radius:50%; } input[type="color"]::-moz-color-swatch{ border:1px solid var(--m-edge); border-radius:50%; }
+.toggle{ height:32px; border:none; background:#48484a; cursor:pointer; } .toggle::after{ top:3px; left:3px; width:26px; height:26px; }
+.toggle.on{ background:var(--m-ink); } .toggle.on::after{ background:#1d1d1f; transform:translateX(20px); }
+.smallNote, .pairplayReadonlyNote{ margin:0; padding:12px 16px; border-top:1px solid var(--m-line); font-size:13px; line-height:1.45; color:var(--m-mut); opacity:1; }
+.playersDefaultRow{ align-items:center; padding:12px 16px; border-top:1px solid var(--m-line); } .playersDefaultHint{ font-size:13px; color:var(--m-mut); }
+.modeBadge, .modeBadge.standalone{ padding:0; border:none; background:none; font-size:16px; font-weight:600; color:var(--m-ink); }
+.modeSummary{ gap:3px; } .modeSummary .modeLine{ font-size:14px; font-weight:400; color:var(--m-ink); } .modeSummary .modeSub{ font-size:13px; color:var(--m-mut); overflow-wrap:anywhere; }
+.settingsBuildTag{ display:block; margin:0; padding:0; border:none; background:none; text-align:center; font-size:12px; color:var(--m-mut); }
+
+.statBox, .statsChartWrap{ border:none; border-radius:18px; background:var(--m-tile); }
+.statBox{ padding:16px; } .statLabel{ font-size:14px; font-weight:500; letter-spacing:0; color:var(--m-mut); opacity:1; }
+.statValue{ margin-top:4px; font-size:40px; font-weight:700; letter-spacing:-.03em; line-height:1.15; font-variant-numeric:tabular-nums; } .statSub, .statsFooterNote{ font-size:13px; color:var(--m-mut); opacity:1; }
+.chartHeader{ flex-wrap:wrap; gap:8px; padding:14px 16px 4px; border:none; background:none; } .chartTitle{ font-size:16px; font-weight:600; letter-spacing:0; }
+.chartNav{ gap:4px; margin-left:auto; } .chartBtn{ width:44px; height:44px; padding:0; border:none; border-radius:50%; background:var(--m-line); color:var(--m-ink); opacity:1; } .chartBtn:active{ background:#48484a; }
+.chartBtn svg{ width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.chartMode{ min-width:78px; font-size:15px; font-weight:600; letter-spacing:0; opacity:1; }
+.chartHint{ padding:0 16px 10px; font-size:13px; color:var(--m-mut); opacity:1; }
+
+/* 色の選択・リセットの確認 */
+.themePickerOverlay{ background:#000; } .resetConfirmOverlay{ background:rgba(0,0,0,.7); }
+.themePickerCard{ max-height:100%; padding:6px; border:none; border-radius:0; background:none; box-shadow:none; }
+.themePickerTitle{ font-size:28px; font-weight:700; letter-spacing:-.03em; } .themePickerSub{ font-size:14px; color:var(--m-mut); }
+.themePatternCard{ padding:14px; border:none; border-radius:18px; background:var(--m-tile); color:var(--m-ink); } .themePatternCard:active{ transform:none; opacity:.7; }
+.themePatternCard.selected{ outline:2px solid var(--m-ink); outline-offset:-2px; }
+.themePatternName{ font-size:16px; font-weight:600; } .themePreview{ border-radius:12px; border-color:#48484a; } .themePreviewSide{ font-weight:700; } .themePatternDesc{ font-size:13px; color:var(--m-mut); }
+.resetConfirmCard{ padding:24px; border:none; border-radius:24px; background:var(--m-tile); box-shadow:none; }
+.resetConfirmTitle{ font-size:24px; font-weight:700; letter-spacing:-.02em; } .resetConfirmText{ margin-bottom:20px; font-size:15px; color:var(--m-mut); }
+.resetBtn{ min-height:48px; font-size:17px; padding:0 12px; }
+
+@media (max-width:360px){ .settingsTop, .statsTop, .settingsScroll, .statsScroll{ padding-left:14px; padding-right:14px; } .row{ gap:8px; padding:12px; } .settingsOverlay select{ max-width:140px; } }
+@media (max-height:440px){ .sheetRow{ min-height:46px; } .settingsTop, .statsTop{ min-height:52px; padding-top:calc(6px + env(safe-area-inset-top)); padding-bottom:6px; font-size:24px; } }
+@media (min-width:700px) and (min-height:500px){ .settingsTop, .statsTop{ padding-top:calc(28px + env(safe-area-inset-top)); font-size:36px; } }
 </style>
 </head>
 <body>
@@ -925,27 +1020,11 @@ body.ppLinked .pairplayReadonlyNote{display:block}
   <div class="overlay" id="overlay"></div>
   <div class="sheet" id="sheet">
     <div class="sheetCard">
-      <a class="sheetRow sheetHub" id="sheetHub" href="../">
-        <div class="sheetIcon">⌂</div>
-        Badminton Apps <span class="sheetHint">アプリ一覧</span>
-      </a>
-      <div class="sheetRow" id="sheetSettings">
-        <div class="sheetIcon">☰</div>
-        Settings
-      </div>
-      <div class="sheetRow" id="sheetStats">
-        <div class="sheetIcon">📈</div>
-        Stats
-      </div>
-      <div class="sheetRow" id="sheetChange">
-        <div class="sheetIcon">⇄</div>
-        Change Court
-      </div>
-      <div class="sheetRow" id="sheetReset">
-        <div class="sheetIcon">⟲</div>
-        <span class="danger">Reset</span>
-        <span class="sheetHint">confirm</span>
-      </div>
+      <a class="sheetBar" id="sheetHub" href="../" aria-label="Badminton App Home"><svg viewBox="0 0 56 56" aria-hidden="true"><g transform="rotate(-45 28 28)"><path d="M17 5h22l-6 29H23zM24.500 5l2 29M31.500 5l-2 29M19 15h18"/><path class="solid" d="M21.800 37h12.400v3a6.200 6.200 0 0 1-12.400 0z"/></g></svg><b>RallyScore</b><small>v2.2.0</small><em>Home</em></a>
+      <button class="sheetRow" type="button" id="sheetSettings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5"/></svg>Settings</button>
+      <button class="sheetRow" type="button" id="sheetStats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 15l4-5 3 3 5-7"/></svg>Stats</button>
+      <button class="sheetRow" type="button" id="sheetChange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg>Change Court</button>
+      <button class="sheetRow danger" type="button" id="sheetReset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v5h5M5.5 10a7.5 7.5 0 1 1-.8 5"/></svg>Reset</button>
     </div>
   </div>
 
@@ -953,12 +1032,12 @@ body.ppLinked .pairplayReadonlyNote{display:block}
   <div class="settingsOverlay" id="settingsOverlay" role="dialog" aria-modal="true">
     <div class="settingsCard">
       <div class="settingsTop">
-        <button class="settingsBack" id="settingsBack" type="button" aria-label="Back to score display"><span class="arrow">‹</span><span class="label">Back</span></button>
         Settings
+        <button class="settingsBack" id="settingsBack" type="button">Done</button>
       </div>
       <div class="settingsScroll" id="settingsScroll">
         <div class="section" id="modeSection">
-          <div class="sectionHeader">MODE</div>
+          <div class="sectionHeader">Mode</div><div class="sectionBody">
           <div class="row">
             <div class="label modeSummary">
               <div><span id="modeBadge" class="modeBadge standalone">Standalone mode</span></div>
@@ -966,10 +1045,10 @@ body.ppLinked .pairplayReadonlyNote{display:block}
               <div id="modeSub" class="modeSub">No PairPlay match data was detected. You can edit Player A/B names below.</div>
             </div>
           </div>
-        </div>
+        </div></div>
 
         <div class="section">
-          <div class="sectionHeader">PLAYERS</div>
+          <div class="sectionHeader">Players</div><div class="sectionBody">
           <div class="row">
             <div class="label">
               <div class="title">Player A name</div>
@@ -989,10 +1068,10 @@ body.ppLinked .pairplayReadonlyNote{display:block}
             <div class="playersDefaultHint" aria-hidden="true"></div>
             <button class="playersDefaultBtn" type="button" id="btnPlayersDefault">Set to Default</button>
           </div>
-        </div>
+        </div></div>
 
         <div class="section">
-          <div class="sectionHeader">SCORE RULES</div>
+          <div class="sectionHeader">Score rules</div><div class="sectionBody">
 
           <div class="row">
             <div class="label">
@@ -1046,10 +1125,10 @@ body.ppLinked .pairplayReadonlyNote{display:block}
           </div>
 
           <div class="smallNote">Max games is fixed to 3. When a player wins the match, “GAME SET” is shown.</div>
-        </div>
+        </div></div>
 
         <div class="section">
-          <div class="sectionHeader">COLORS</div>
+          <div class="sectionHeader">Colors</div><div class="sectionBody">
           <div class="row">
             <div class="label">
               <div class="title">Color Pattern</div>
@@ -1082,10 +1161,10 @@ body.ppLinked .pairplayReadonlyNote{display:block}
               <input id="colBText" type="color" />
             </div>
           </div>
-        </div>
+        </div></div>
 
         <div class="section">
-          <div class="sectionHeader">DISPLAY</div>
+          <div class="sectionHeader">Display</div><div class="sectionBody">
 
           <div class="row">
             <div class="label">
@@ -1141,10 +1220,10 @@ body.ppLinked .pairplayReadonlyNote{display:block}
             </div>
             <input id="inDotSize" type="number" min="8" max="40" step="1" style="width:120px" />
           </div>
-        </div>
+        </div></div>
 
         <div class="section">
-          <div class="sectionHeader">GUIDANCE</div>
+          <div class="sectionHeader">Guidance</div><div class="sectionBody">
           <div class="row">
             <div class="label">
               <div class="title">Debug HUD</div>
@@ -1152,9 +1231,9 @@ body.ppLinked .pairplayReadonlyNote{display:block}
             </div>
             <div class="toggle" id="tgHud" role="switch" aria-checked="false"></div>
           </div>
-        </div>
+        </div></div>
 
-        <div class="settingsBuildTag" id="buildTag">RallyScore v2.1.3 settings-back-button</div>
+        <div class="settingsBuildTag" id="buildTag">RallyScore v2.2.0</div>
 
       </div>
     </div>
@@ -1171,8 +1250,8 @@ body.ppLinked .pairplayReadonlyNote{display:block}
   <div class="statsOverlay" id="statsOverlay" role="dialog" aria-modal="true" aria-label="Stats">
     <div class="statsCard">
       <div class="statsTop">
-        <div class="statsBack" id="statsBack">‹</div>
         Stats
+        <button class="statsBack" id="statsBack" type="button">Close</button>
       </div>
       <div class="statsScroll" id="statsScroll">
         <div class="statsSummary">
@@ -1192,17 +1271,17 @@ body.ppLinked .pairplayReadonlyNote{display:block}
           <div class="chartHeader">
   <div class="chartTitle">Score progression</div>
   <div class="chartNav">
-    <div class="chartBtn" id="statsPrev">←</div>
+    <button class="chartBtn" type="button" id="statsPrev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
     <div class="chartMode" id="statsMode">Game 1</div>
-    <div class="chartBtn" id="statsNext">→</div>
+    <button class="chartBtn" type="button" id="statsNext" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
   </div>
 </div>
-<div class="chartHint" id="chartHint" style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,.06); opacity:.7; font-size:12px;">Total points axis (5pt)</div>
+<div class="chartHint" id="chartHint">Total points axis (5pt)</div>
 
           <canvas class="statsCanvas" id="statsCanvas" width="800" height="520"></canvas>
         </div>
 
-        <div class="statsFooterNote">Tip: Use ← → to switch Game 1/2/3 and Total. History is kept until Reset.</div>
+        <div class="statsFooterNote">Use the arrows to switch between games and the total. History is kept until Reset.</div>
       </div>
     </div>
   </div>
