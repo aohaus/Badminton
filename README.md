@@ -7,7 +7,7 @@ https://aohaus.github.io/Badminton/
 | アプリ | URL | 移行元 | バージョン |
 |---|---|---|---|
 | PairPlay | [/Badminton/PairPlay/](https://aohaus.github.io/Badminton/PairPlay/) | aohaus/PairPlay | v1.6.0 |
-| RallyScore | [/Badminton/RallyScore/](https://aohaus.github.io/Badminton/RallyScore/) | aohaus/RallyScore | v2.1.3 |
+| RallyScore | [/Badminton/RallyScore/](https://aohaus.github.io/Badminton/RallyScore/) | aohaus/RallyScore | v2.2.0 |
 | ErrorZero | [/Badminton/ErrorZero/](https://aohaus.github.io/Badminton/ErrorZero/) | aohaus/ErrorZero | v1.5.4（前の安定版は `ErrorZero/v1.2.1.html`・`ErrorZero/v1.0.4.html`） |
 | Shatomin | [/Badminton/Shatomin/](https://aohaus.github.io/Badminton/Shatomin/) | aohaus/Shatomin | v1.1.0 |
 | TacticsLab | [/Badminton/TacticsLab/](https://aohaus.github.io/Badminton/TacticsLab/) | （新規） | v1.2.0（戦術14シナリオ＋スカウティング9問） |
@@ -32,7 +32,7 @@ https://aohaus.github.io/Badminton/
 | アプリ | 戻り方 |
 |---|---|
 | PairPlay | 左上のシャトルのアイコン |
-| RallyScore | 下中央の「⋯」→「⌂ Badminton Apps」 |
+| RallyScore | 下中央の「⋯」→ 上のシャトルのアイコン（Home） |
 | ErrorZero | タイトル左のアイコン、または「⋯」→「⌂ Badminton Apps」 |
 | Shatomin | 左上のシャトルのアイコン |
 | TacticsLab | 左上のシャトルのアイコン |
