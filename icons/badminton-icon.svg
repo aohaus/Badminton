@@ -1,16 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#3aa56b"/>
-      <stop offset="1" stop-color="#1f6b43"/>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5f5f7"/>
+      <stop offset="1" stop-color="#e3e3e8"/>
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#g)"/>
-  <g transform="rotate(-35 256 256)">
-    <path d="M176 112 L336 112 L292 300 L220 300 Z" fill="#ffffff"/>
-    <path d="M216 112 L232 300 M256 112 L256 300 M296 112 L280 300" stroke="#cfe8d7" stroke-width="10" stroke-linecap="round"/>
-    <path d="M176 112 L336 112" stroke="#cfe8d7" stroke-width="12" stroke-linecap="round"/>
-    <rect x="212" y="292" width="88" height="22" rx="8" fill="#e8f5ec"/>
-    <path d="M212 314 h88 v12 a44 44 0 0 1 -88 0 Z" fill="#ffffff"/>
+  <g transform="translate(284 286) rotate(-45) scale(8.4) translate(-28 -25.5)" fill="none" stroke="#3a3a3c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 5h22l-6 29H23zM24.5 5l2 29M31.5 5l-2 29M19 15h18"/>
+    <path d="M21.8 37h12.4v3a6.2 6.2 0 0 1-12.4 0z" fill="#3a3a3c" stroke="none"/>
   </g>
 </svg>
