@@ -27,6 +27,8 @@
   v0.13.0(2026-12-04): My Style を作り直した(保護者の依頼)。カードを画面いっぱいに広げ、左に大きな後ろ姿とラケット。
     シャツ・パンツはデザイン(2 色の模様 6 つ: Center line / Stripes / Hoops / Top band / Half & half / Sash)と Color 1・Color 2、
     シューズ・ラケット(フレーム)・ガット・グリップは色だけ。色はどれも 32 色(PALETTE)から。v0.12.0 で選んだものは近い色で引き継ぐ。
+  v0.19.0(2026-12-23): ショットとサーブのボタンを丸い黒ガラスに(ユーザーの依頼。打てる時は白)。Controls の画面(ホームと Paused から)で
+    大きさ(80〜140%)と場所を変えられる。プリセットは 3 つ(1 十字・2 弧・3 2×2 から始めて、それぞれ変えられる)。smashtour:settings の pad に保存。
   v0.18.0(2026-12-23): メニューを黒のミニマルなデザインに(保護者の依頼。ホームや PairPlay などの新デザインの黒版)。
     ヘッダーは他のアプリと同じ並び(シャトル = ポータルへ・名前・バージョン)、主なボタンは白、色は国旗・キャラ・正しい/まちがいだけ、
     金色は優勝の印だけ。試合の絵とショットのボタンはそのまま
@@ -479,24 +481,57 @@ body.playing #pauseBtn { display:block; }
 body.playing #shots { display:block; }
 body.playing.serving #shots { display:none; }
 body.playing.serving.you-serve #serves { display:block; }
-#shots .shot, #serves .shot { position:fixed; z-index:320; }
-.shot { position:relative; width:104px; height:94px; border-radius:16px; border:none; background:rgba(255,246,230,.92); /* v0.16.2: 外枠の線はなし(保護者の依頼) */
-  color:var(--ink); font-size:11px; font-weight:800; letter-spacing:.03em; display:flex; flex-direction:column; align-items:center;
-  justify-content:center; gap:1px; box-shadow:0 2px 6px rgba(0,0,0,.3); transition:transform .08s, background .12s, opacity .12s;
-  touch-action:manipulation; }
-.shot svg { width:58px; height:38px; }
-.shot .key { position:absolute; top:2px; right:5px; font-size:9px; opacity:.45; display:none; }
+/* v0.19.0(ユーザーの依頼): 丸い黒ガラスのボタン。大きさ --d と場所は placePad() が決める(Controls の画面で変えられる) */
+#shots .shot, #serves .shot, #padEdit .shot { position:fixed; z-index:320; }
+.shot { --c:#f5f5f7; width:var(--d, 90px); height:var(--d, 90px); padding:0; border:none; border-radius:50%; background:rgba(22,22,24,.86); color:#f5f5f7;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif; font-size:calc(var(--d, 90px) * .145); font-weight:700; letter-spacing:.01em; line-height:1.15;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.26), 0 2px 8px rgba(0,0,0,.35); transition:transform .08s, background .12s, opacity .12s; touch-action:none; }
+[data-shot="smash"] { --c:#FF8A63; } [data-shot="clear"], [data-serve="long"] { --c:#7CC4FF; } [data-shot="drop"], [data-serve="short"] { --c:#7FE0A0; } [data-shot="net"] { --c:#FFD166; }
+.shot svg, .padRow svg { fill:none; stroke:var(--c); stroke-width:3.4; stroke-linecap:round; stroke-linejoin:round; }
+.shot svg { width:calc(var(--d, 90px) * .42); height:calc(var(--d, 90px) * .27); }
+.shot svg .aid, .padRow svg .aid { stroke:currentColor; stroke-width:1.6; opacity:.6; }
+.shot .key { position:absolute; top:7%; left:0; right:0; text-align:center; font-size:9px; opacity:.55; display:none; }
 @media (hover:hover) and (pointer:fine) { .shot .key { display:block; } }
-.shot.dim { opacity:.32; }
-.shot.soon { border-color:#E0A21B; animation:soon .5s ease-in-out infinite alternate; }
-@keyframes soon { from { box-shadow:0 2px 6px rgba(0,0,0,.3), 0 0 0 0 rgba(255,205,70,.0); } to { box-shadow:0 2px 6px rgba(0,0,0,.3), 0 0 0 5px rgba(255,205,70,.55); } }
-.shot.ready { background:linear-gradient(#FFE58A,#FFC23D); transform:scale(1.07); animation:none;
-  box-shadow:0 2px 6px rgba(0,0,0,.3), 0 0 14px 4px rgba(255,215,90,.9); }
-.shot.charging { background:linear-gradient(#FFB070,#FF7A3D); color:#fff; transform:scale(1.1); }
-.shot.charging.full { box-shadow:0 2px 6px rgba(0,0,0,.3), 0 0 16px 6px rgba(255,140,60,.9); }
-.shot .hold { font-size:8.5px; font-weight:800; opacity:.6; letter-spacing:0; }
-.shot:active, .shot.hit { transform:scale(.94) translateY(2px); }
-.serve { width:136px; height:100px; font-size:16px; }
+.shot.dim { opacity:.58; }
+.shot.soon { animation:soon .5s ease-in-out infinite alternate; }
+@keyframes soon { from { box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.26), 0 0 0 0 rgba(255,255,255,0); } to { box-shadow:inset 0 0 0 2px rgba(255,255,255,.95), 0 0 0 4px rgba(255,255,255,.4); } }
+.shot.ready { background:#fff; color:#1d1d1f; transform:scale(1.05); animation:none; box-shadow:0 2px 8px rgba(0,0,0,.35), 0 0 14px 3px rgba(255,255,255,.55); }
+.shot.ready svg { stroke:currentColor; }
+.shot.charging { background:#FF6B3D; color:#fff; transform:scale(1.08); } .shot.charging svg { stroke:#fff; }
+.shot.charging.full { box-shadow:0 0 0 4px rgba(255,255,255,.9), 0 0 18px 6px rgba(255,107,61,.9); }
+.shot .hold { font-size:calc(var(--d, 90px) * .092); font-weight:600; opacity:.7; letter-spacing:0; }
+.shot:active, .shot.hit { transform:scale(.94); }
+#serves .serve { opacity:.8; } #serves .serve:active, #serves .serve.hit { opacity:.9; } /* サーブのボタンも透かす(v0.16.3) */
+
+/* Controls の画面: 左半分 = 設定、右半分 = 本物と同じ場所・大きさのボタン(指で動かす)。後ろに試合のコートが見える */
+#padEdit { position:fixed; inset:0; z-index:1100; display:none; color:#f5f5f7; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif; }
+#padEdit.show { display:block; }
+body.pad-edit #title, body.pad-edit #pause, body.pad-edit #hud, body.pad-edit #pauseBtn, body.pad-edit #shots, body.pad-edit #serves, body.pad-edit #hint, body.pad-edit #banner { visibility:hidden; }
+#padEdit .padPanel { position:absolute; left:0; top:0; bottom:0; width:50%; background:#000; overflow-y:auto; padding:calc(10px + var(--sat)) 14px calc(10px + var(--sab)) calc(16px + var(--sal));
+  display:flex; flex-direction:column; gap:8px; }
+#padEdit .padHead, #padEdit .padBar { display:flex; align-items:center; gap:8px; } #padEdit .padHead b { flex:1; font-size:24px; font-weight:700; letter-spacing:-.02em; }
+#padEdit .padBar { justify-content:space-between; }
+.padBtn { min-height:36px; padding:0 16px; border:1px solid #6e6e73; border-radius:999px; background:none; color:#f5f5f7; font:600 14px/1 inherit; font-family:inherit; }
+.padBtn.main { background:#f5f5f7; border-color:#f5f5f7; color:#1d1d1f; } .padBtn.text { border-color:transparent; padding:0 6px; color:#98989d; }
+.padSeg { display:flex; align-items:center; gap:2px; padding:2px; border-radius:999px; background:#1c1c1e; }
+.padSeg button { min-width:38px; min-height:32px; padding:0 12px; border:none; border-radius:999px; background:none; color:#98989d; font:600 13px/1 inherit; font-family:inherit; }
+.padSeg button.on { background:#f5f5f7; color:#1d1d1f; } .padSeg span { padding:0 4px 0 10px; font-size:12px; color:#98989d; }
+#padRows { border-radius:16px; background:#1c1c1e; overflow:hidden; flex-shrink:0; }
+.padRow { display:flex; align-items:center; gap:8px; height:46px; padding:0 8px 0 12px; } .padRow + .padRow { border-top:1px solid #2c2c2e; } .padRow.on { background:#2c2c2e; }
+.padRow svg { width:26px; height:17px; flex:none; } .padRow b { width:52px; font-size:13px; font-weight:600; } .padRow output { width:40px; font-size:13px; color:#98989d; text-align:right; font-variant-numeric:tabular-nums; }
+.padRow button { flex:none; width:34px; height:34px; border:none; border-radius:50%; background:#3a3a3c; color:#f5f5f7; font:500 20px/1 inherit; font-family:inherit; }
+.padRow input { flex:1; min-width:0; height:34px; margin:0; background:none; -webkit-appearance:none; appearance:none; }
+.padRow input::-webkit-slider-runnable-track { height:4px; border-radius:2px; background:#636366; } .padRow input::-moz-range-track { height:4px; border-radius:2px; background:#636366; }
+.padRow input::-webkit-slider-thumb { -webkit-appearance:none; width:20px; height:20px; margin-top:-8px; border-radius:50%; background:#f5f5f7; } .padRow input::-moz-range-thumb { width:20px; height:20px; border:none; border-radius:50%; background:#f5f5f7; }
+#padEdit :focus-visible { outline:2px solid #fff; outline-offset:2px; }
+#padEdit .padArea { position:absolute; left:50%; right:0; top:0; bottom:0; background:rgba(0,0,0,.45); }
+#padEdit .padArea p { position:absolute; left:16px; top:calc(16px + var(--sat)); font-size:13px; color:#f5f5f7; max-width:110px; }
+#padBtns .shot { cursor:grab; } #padBtns .shot:active { transform:none; } #padBtns .shot.on { box-shadow:0 0 0 2.5px #fff, 0 2px 8px rgba(0,0,0,.35); }
+@media (max-width:700px) { #padEdit .padPanel { padding-left:calc(10px + var(--sal)); padding-right:10px; } #padEdit .padHead b { font-size:19px; } .padBtn { padding:0 11px; font-size:13px; } .padSeg button { min-width:30px; padding:0 9px; } .padSeg span { display:none; }
+  .padRow { gap:5px; padding:0 6px 0 8px; } .padRow b { width:44px; font-size:12px; } .padRow output { width:34px; font-size:12px; } .padRow svg { width:20px; } }
+@media (max-height:360px) { #padEdit .padPanel { gap:6px; } .padRow { height:42px; } }
+@media (min-height:600px) { #padEdit .padPanel { padding:calc(28px + var(--sat)) 28px 28px calc(28px + var(--sal)); gap:18px; } #padEdit .padHead b { font-size:34px; } .padRow { height:60px; } .padRow b { width:64px; font-size:15px; } #padEdit .padArea p { font-size:15px; max-width:none; } }
 #hint { position:fixed; left:50%; bottom:calc(14px + var(--sab)); transform:translateX(-50%); z-index:310;
   background:rgba(255,246,230,.92); border:2px solid var(--ink); border-radius:999px; padding:4px 14px; font-size:12.5px; font-weight:800;
   display:none; white-space:nowrap; }
@@ -509,16 +544,9 @@ body.playing.serving.you-serve #serves { display:block; }
 @keyframes pop { from { transform:scale(.5); opacity:0; } to { transform:scale(1); opacity:1; } }
 
 @media (min-height:600px) {
-  .shot { width:124px; height:112px; font-size:15px; } .shot svg { width:68px; height:44px; }
-  .serve { width:152px; height:114px; font-size:17px; }
   #board { font-size:14px; grid-template-columns:auto auto 22px 36px; } #board .flag, #board .team, #board .srv, #board .num { height:27px; line-height:27px; }
   #board .num { font-size:18px; } #rally { top:62px; }
 }
-@media (max-height:440px) { #shots .shot { width:98px; height:84px; font-size:13px; } #shots .shot svg { height:32px; } }
-@media (max-height:440px) { #serves .serve { width:120px; height:88px; font-size:15px; } }
-#serves .serve { opacity:.32; } /* v0.16.3: サーブのボタンも他のボタンと同じ透け具合(保護者の依頼) */
-#serves .serve:active, #serves .serve.hit { opacity:.6; }
-@media (max-height:360px) { #shots .shot { width:86px; height:22vh; font-size:12px; } #shots .shot svg { height:8vh; } }
 
 /* 横向き専用(SPEC.md §4): 縦持ちのスマホ・タブレットでは回転をお願いする */
 #rotate-hint { display:none; position:fixed; inset:0; z-index:2000; background:#000; color:#f5f5f7; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif;
@@ -533,7 +561,7 @@ body:not(.on-title) #rotate-hint .bar { display:none; } /* 試合中にうっか
 </style>
 </head>
 <body class="on-title">
-<div id="rotate-hint"><div class="bar"><a class="barHome" href="../" aria-label="Badminton App Home"><svg viewBox="0 0 56 56" aria-hidden="true"><g transform="rotate(-45 28 28)"><path d="M17 5h22l-6 29H23zM24.500 5l2 29M31.500 5l-2 29M19 15h18"/><path class="solid" d="M21.800 37h12.400v3a6.200 6.200 0 0 1-12.400 0z"/></g></svg></a><b class="barName">SmashTour</b><span class="barVer">v0.18.0</span></div>
+<div id="rotate-hint"><div class="bar"><a class="barHome" href="../" aria-label="Badminton App Home"><svg viewBox="0 0 56 56" aria-hidden="true"><g transform="rotate(-45 28 28)"><path d="M17 5h22l-6 29H23zM24.500 5l2 29M31.500 5l-2 29M19 15h18"/><path class="solid" d="M21.800 37h12.400v3a6.200 6.200 0 0 1-12.400 0z"/></g></svg></a><b class="barName">SmashTour</b><span class="barVer">v0.19.0</span></div>
   <svg viewBox="0 0 88 72" aria-hidden="true"><rect x="8" y="6" width="26" height="46" rx="5" stroke="#636366" stroke-dasharray="4 5"/><rect x="34" y="40" width="46" height="26" rx="5"/><path d="M44 12c12 1 20 8 21 19M59 26l6 6 6-6"/></svg>
   <p>Turn to landscape<small>SmashTour is played sideways.</small></p></div>
 
@@ -547,25 +575,25 @@ body:not(.on-title) #rotate-hint .bar { display:none; } /* 試合中にうっか
 
 <div id="shots">
   <button class="shot" data-shot="smash"><span class="key">I</span>
-    <svg viewBox="0 0 40 26"><path d="M4 4 L34 21" stroke="#E2573C" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M27 21 L35 22 L31 14" stroke="#E2573C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>SMASH<span class="hold">hold = JUMP</span></button>
+    <svg viewBox="0 0 40 26"><path d="M5 4 L34 21M25 22 L35 21.5 L31 12.5"/></svg>SMASH<span class="hold">hold = JUMP</span></button>
   <button class="shot" data-shot="clear"><span class="key">K</span>
-    <svg viewBox="0 0 40 26"><path d="M4 22 Q18 -8 36 20" stroke="#3E8FCC" stroke-width="4" stroke-linecap="round" fill="none"/></svg>CLEAR</button>
+    <svg viewBox="0 0 40 26"><path d="M4 22 Q18 -8 36 20"/></svg>CLEAR</button>
   <button class="shot" data-shot="drop"><span class="key">J</span>
-    <svg viewBox="0 0 40 26"><path d="M4 8 Q16 2 22 22" stroke="#4E9A4A" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M20 3 L20 23" stroke="#4A2E1A" stroke-width="1.5" stroke-dasharray="2 2"/></svg>DROP</button>
+    <svg viewBox="0 0 40 26"><path d="M8 8 Q20 2 27 22"/><path class="aid" d="M22 9 L22 25" stroke-dasharray="2 3"/></svg>DROP</button>
   <button class="shot" data-shot="net"><span class="key">L</span>
-    <svg viewBox="0 0 40 26"><path d="M12 21 Q20 4 26 21" stroke="#D99A1E" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M20 10 L20 25" stroke="#4A2E1A" stroke-width="2"/></svg>NET<span class="hold">hold = HAIRPIN</span></button>
+    <svg viewBox="0 0 40 26"><path d="M12 22 Q20 -8 28 22"/><path class="aid" d="M20 13 L20 25"/></svg>NET<span class="hold">hold = HAIRPIN</span></button>
 </div>
 <div id="serves">
   <button class="shot serve" data-serve="short"><span class="key">J</span>
-    <svg viewBox="0 0 40 26"><path d="M4 20 Q14 8 22 21" stroke="#4E9A4A" stroke-width="4" stroke-linecap="round" fill="none"/></svg>SHORT</button>
+    <svg viewBox="0 0 40 26"><path d="M10 20 Q20 6 29 21"/></svg>SHORT</button>
   <button class="shot serve" data-serve="long"><span class="key">K</span>
-    <svg viewBox="0 0 40 26"><path d="M4 22 Q18 -8 36 20" stroke="#3E8FCC" stroke-width="4" stroke-linecap="round" fill="none"/></svg>LONG</button>
+    <svg viewBox="0 0 40 26"><path d="M4 22 Q18 -8 36 20"/></svg>LONG</button>
 </div>
 <div id="hint"></div>
 <div id="banner"><div class="big" id="bannerBig"></div><div class="small" id="bannerSmall"></div></div>
 
 <div class="overlay show" id="title">
-<header class="bar"><a class="barHome" href="../" aria-label="Badminton App Home"><svg viewBox="0 0 56 56" aria-hidden="true"><g transform="rotate(-45 28 28)"><path d="M17 5h22l-6 29H23zM24.500 5l2 29M31.500 5l-2 29M19 15h18"/><path class="solid" d="M21.800 37h12.400v3a6.200 6.200 0 0 1-12.400 0z"/></g></svg></a><b class="barName">SmashTour</b><span class="barVer">v0.18.0</span><span class="barTour">World Tour <b id="tourCount">0 / 4</b></span></header>
+<header class="bar"><a class="barHome" href="../" aria-label="Badminton App Home"><svg viewBox="0 0 56 56" aria-hidden="true"><g transform="rotate(-45 28 28)"><path d="M17 5h22l-6 29H23zM24.500 5l2 29M31.500 5l-2 29M19 15h18"/><path class="solid" d="M21.800 37h12.400v3a6.200 6.200 0 0 1-12.400 0z"/></g></svg></a><b class="barName">SmashTour</b><span class="barVer">v0.19.0</span><span class="barTour">World Tour <b id="tourCount">0 / 4</b></span></header>
 <div class="tour">
   <!-- ホーム画面 = World Tour(2026-11-27、Moku 版の Moku World Tour から): 東南アジアの絵本の地図に大会をめぐる道すじ。勝った所にトロフィー、次の所に YOU & PARTNER -->
   <div class="card tourMap">
@@ -574,7 +602,7 @@ body:not(.on-title) #rotate-hint .bar { display:none; } /* 試合中にうっか
   <div class="card tourSide">
     <div id="stopCard"></div>
     <div><div class="titleMenu"><button class="titleMenuItem" id="playBtn">Play</button></div>
-    <div class="titleMenu row"><button class="titleMenuItem plain small" id="recordsBtn">Records</button><button class="titleMenuItem plain small" id="bookBtn">Book</button><button class="titleMenuItem plain small" id="styleBtn">Style</button></div></div>
+    <div class="titleMenu row"><button class="titleMenuItem plain small" id="recordsBtn">Records</button><button class="titleMenuItem plain small" id="bookBtn">Book</button><button class="titleMenuItem plain small" id="styleBtn">Style</button><button class="titleMenuItem plain small" id="padBtn">Controls</button></div></div>
   </div>
 </div></div>
 
@@ -613,8 +641,22 @@ body:not(.on-title) #rotate-hint .bar { display:none; } /* 試合中にうっか
   <div class="logo">Paused</div>
   <div id="pauseScore"></div>
   <div class="titleMenu"><button class="titleMenuItem" id="resumeBtn">Resume</button>
+  <button class="titleMenuItem plain" id="pausePadBtn">Controls</button>
   <button class="titleMenuItem plain" id="quitBtn">Quit to menu</button></div>
 </div></div>
+
+<!-- Controls(2026-12-23、v0.19.0): ボタンの大きさと場所を変える。3 つまで覚える -->
+<div id="padEdit" role="dialog" aria-label="Controls">
+  <div class="padArea" id="padArea"><p>Drag a button to move it.</p></div>
+  <div class="padPanel">
+    <div class="padHead"><b>Controls</b><button class="padBtn" id="padCancel">Cancel</button><button class="padBtn main" id="padSave">Save</button></div>
+    <div class="padBar"><div class="padSeg" id="padSlots"><span>Preset</span><button data-slot="0" aria-label="Preset 1">1</button><button data-slot="1" aria-label="Preset 2">2</button><button data-slot="2" aria-label="Preset 3">3</button></div>
+      <div class="padSeg" id="padGroups"><button data-group="shots">Rally</button><button data-group="serves">Serve</button></div></div>
+    <div id="padRows"></div>
+    <div class="padBar"><button class="padBtn text" id="padReset">Reset this preset</button></div>
+  </div>
+  <div id="padBtns"></div>
+</div>
 
 <div class="overlay dim" id="result"><div class="card">
   <div id="resultTitle"></div>
@@ -709,8 +751,24 @@ body:not(.on-title) #rotate-hint .bar { display:none; } /* 試合中にうっか
     });
     return d;
   }
-  var settings = { stage: 0, style: defaultStyle() };
-  try { var st = JSON.parse(localStorage.getItem(SET_KEY) || 'null'); if (st) { if (STAGES[st.stage]) settings.stage = st.stage; settings.style = loadStyle(st.style); } } catch (e) {}
+  // v0.19.0: ボタンの大きさ(%)と場所。slots = 3 つのプリセット。pos は右下の角からボタンの真ん中までの px。
+  // 何も変えていないボタンは入れず、PAD_SHAPE の形(1 = 十字・2 = 弧・3 = 2×2)で置く
+  var PAD_MIN = 80, PAD_MAX = 140, PAD_KEYS = { shots: ['smash', 'clear', 'drop', 'net'], serves: ['long', 'short'] };
+  function loadPad(o) {
+    var d = { use: 0, slots: [0, 1, 2].map(function () { return { size: {}, pos: {} }; }) };
+    if (!o || typeof o !== 'object') return d;
+    if (o.use === 1 || o.use === 2) d.use = o.use;
+    d.slots.forEach(function (t, i) {
+      var v = (Array.isArray(o.slots) && o.slots[i]) || {}, z = v.size || {}, q = v.pos || {};
+      PAD_KEYS.shots.concat(PAD_KEYS.serves).forEach(function (k) {
+        if (isFinite(z[k]) && typeof z[k] === 'number') t.size[k] = Math.max(PAD_MIN, Math.min(PAD_MAX, Math.round(z[k])));
+        if (Array.isArray(q[k]) && q[k].length === 2 && q[k].every(function (n) { return typeof n === 'number' && isFinite(n); })) t.pos[k] = [q[k][0], q[k][1]];
+      });
+    });
+    return d;
+  }
+  var settings = { stage: 0, style: defaultStyle(), pad: loadPad() };
+  try { var st = JSON.parse(localStorage.getItem(SET_KEY) || 'null'); if (st) { if (STAGES[st.stage]) settings.stage = st.stage; settings.style = loadStyle(st.style); settings.pad = loadPad(st.pad); } } catch (e) {}
   function saveSettings() { try { localStorage.setItem(SET_KEY, JSON.stringify(settings)); } catch (e) {} }
 
   // unlocked = 開いている相手の数(1〜4)、beaten = 相手ごとの勝った回数
@@ -1581,26 +1639,109 @@ body:not(.on-title) #rotate-hint .bar { display:none; } /* 試合中にうっか
   // 上 SMASH(I)・左 DROP(J)・下 CLEAR(K)・右 NET(L)。サーブは左 SHORT(J)・下 LONG(K)。
   // v0.16.2(保護者の依頼): NET と CLEAR を入れかえて、下 NET・右 CLEAR。v0.16.4 からサーブは右の端に縦に(上 LONG・下 SHORT)並びは HTML のボタンの順(SMASH・CLEAR・DROP・NET)。
   // 上と下のボタンは左右のボタンと重ならないよう、ボタン1つ分(+すき間)上下にずらす
-  function layoutPad() {
-    [['shots', ['top', 'right', 'left', 'bottom']], ['serves', ['bottom', 'top']]].forEach(function (g) {
-      var bs = document.querySelectorAll('#' + g[0] + ' .shot');
-      if (!bs.length) return;
-      var cs = getComputedStyle(bs[0]), bw = parseFloat(cs.width), bh = parseFloat(cs.height), m = 8, gap = 8;
-      var dh = bw * 0.62, dv = bh + gap / 2;
-      dv = Math.min(dv, (H - safe.t - safe.b - 70 - 3 * bh) / 2 + bh); // 低い画面では上のボタンがスコア表にかからない所まで
-      var cx = m + dh + bw / 2, cy = m + dv + bh / 2;
-      if (g[0] === 'serves') { // サーブは右の端に縦に2つ(v0.16.4、保護者の依頼。上 LONG・下 SHORT)、コートにかからない右上(スタンドの前)に
-        dh = 0; dv = (bh + gap) / 2; cx = m + bw / 2;
-        var boardTop = P(HL, 0.62, -HW - 2.0)[1]; // コートの向こうの LED の広告板の上の端の高さ(buildBg の boardH 0.62・backZ と同じ)
-        cy = H - boardTop + 6 + dv + bh / 2; // 下からの位置(2つの真ん中)。下のボタンの下の端が広告板より上(コートにも広告板の文字にもかからない)
-        cy = Math.min(cy, H - safe.t - safe.b - 12 - dv - bh / 2);
-      }
-      for (var i = 0; i < bs.length; i++) {
-        var pos = g[1][i], x = cx + (pos === 'left' ? dh : pos === 'right' ? -dh : 0), y = cy + (pos === 'top' ? dv : pos === 'bottom' ? -dv : 0);
-        bs[i].style.right = 'calc(' + Math.round(x - bw / 2) + 'px + var(--sar))';
-        bs[i].style.bottom = 'calc(' + Math.round(y - bh / 2) + 'px + var(--sab))';
-      }
+  // v0.19.0: ボタンは丸に。場所と大きさは Controls の画面で変えられる(settings.pad)。下は何も変えていない時の形
+  function padBase() { return H <= 360 ? 76 : H <= 440 ? 90 : H < 600 ? 104 : 116; }
+  function padSize(slot, i, k) { return slot.size[k] || (i === 1 && k === 'smash' ? 120 : 100); }
+  function padHome(i, k) { // 右下の角からボタンの真ん中まで [右から, 下から]
+    var b = padBase(), m = 8, gap = 8, s = (b + gap) / Math.SQRT2, c = m + s + b / 2;
+    if (k === 'long' || k === 'short') { // サーブは右の端に縦に2つ(上 LONG・下 SHORT)、なるべくコートの向こうの広告板より上
+      var boardTop = P(HL, 0.62, -HW - 2.0)[1], dv = (b + gap) / 2, cy = H - safe.b - boardTop + 6 + dv + b / 2; // buildBg の boardH 0.62・backZ と同じ
+      cy = Math.min(cy, H - safe.t - safe.b - 12 - dv - b / 2);
+      return [m + b / 2, cy + (k === 'long' ? dv : -dv)];
+    }
+    if (i === 1) { // 弧: 大きな SMASH のまわりに 3 つ
+      var e = m + b * 0.6, ro = (b + gap) / (2 * Math.sin(Math.PI / 8)), a = { smash: 0, drop: 0, net: 45, clear: 90 }[k] * D2R;
+      return k === 'smash' ? [e, e] : [e + ro * Math.cos(a), e + ro * Math.sin(a)];
+    }
+    if (i === 2) return [m + b / 2 + (k === 'smash' || k === 'drop' ? b + gap : 0), m + b / 2 + (k === 'smash' || k === 'clear' ? b + gap : 0)];
+    return { smash: [c, c + s], clear: [c - s, c], drop: [c + s, c], net: [c, c - s] }[k];
+  }
+  function padClamp(o) { // 画面の右半分の中
+    o.x = Math.max(W / 2 + 4 + o.r, Math.min(W - safe.r - 4 - o.r, o.x)); o.y = Math.max(safe.t + 4 + o.r, Math.min(H - safe.b - 4 - o.r, o.y));
+  }
+  // ボタンの真ん中と半径(画面の px)。重なったら少しずつ離す(pin のボタンは動かさない)
+  function padItems(pad, g, pin) {
+    var slot = pad.slots[pad.use], it = PAD_KEYS[g].map(function (k) {
+      var q = slot.pos[k] || padHome(pad.use, k), o = { k: k, x: W - safe.r - q[0], y: H - safe.b - q[1], r: padBase() * padSize(slot, pad.use, k) / 200 };
+      padClamp(o); return o;
     });
+    for (var n = 0, moved = true; n < 300 && moved; n++) {
+      moved = false;
+      for (var i = 0; i < it.length; i++) for (var j = i + 1; j < it.length; j++) {
+        var a = it[i], b = it[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy), over = a.r + b.r + 6 - d;
+        if (over < 0.5) continue;
+        if (d < 1) { dx = -0.7; dy = -0.7; d = 1; }
+        var wa = a.k === pin ? 0 : b.k === pin ? 1 : 0.5; moved = true;
+        a.x -= dx / d * over * wa; a.y -= dy / d * over * wa; b.x += dx / d * over * (1 - wa); b.y += dy / d * over * (1 - wa);
+        padClamp(a); padClamp(b);
+      }
+    }
+    return it;
+  }
+  function placePad(el, o) {
+    el.style.setProperty('--d', Math.round(o.r * 2) + 'px'); el.style.left = Math.round(o.x - o.r) + 'px'; el.style.top = Math.round(o.y - o.r) + 'px';
+  }
+  function layoutPad() {
+    ['shots', 'serves'].forEach(function (g) {
+      padItems(settings.pad, g).forEach(function (o) { placePad(document.querySelector('#' + g + ' [data-' + (g === 'shots' ? 'shot' : 'serve') + '="' + o.k + '"]'), o); });
+    });
+    if (padDraft) renderPad();
+  }
+  // ── Controls の画面。Save を押すまでは下書き(padDraft)だけを変える ──
+  var padDraft = null, padGroup = 'shots', padSel = 'smash';
+  function padSrc(k) { return document.querySelector('#shots [data-shot="' + k + '"], #serves [data-serve="' + k + '"]'); }
+  function openPad() { padDraft = loadPad(settings.pad); document.body.classList.add('pad-edit'); document.getElementById('padEdit').classList.add('show'); padBuild('shots'); }
+  function closePad(save) {
+    if (save) { settings.pad = padDraft; saveSettings(); }
+    padDraft = null; document.body.classList.remove('pad-edit'); document.getElementById('padEdit').classList.remove('show'); layoutPad();
+  }
+  function padBuild(g) { // Rally / Serve を切りかえた時に、行とボタンを作る
+    padGroup = g; padSel = PAD_KEYS[g][0];
+    var rows = document.getElementById('padRows'), box = document.getElementById('padBtns'); rows.innerHTML = ''; box.innerHTML = '';
+    PAD_KEYS[g].forEach(function (k) {
+      var row = document.createElement('div'), n = k.toUpperCase();
+      row.className = 'padRow'; row.setAttribute('data-k', k); row.style.setProperty('--c', getComputedStyle(padSrc(k)).getPropertyValue('--c'));
+      row.innerHTML = padSrc(k).querySelector('svg').outerHTML + '<b>' + n + '</b><output></output><button aria-label="' + n + ' smaller">−</button><input type="range" min="' + PAD_MIN + '" max="' + PAD_MAX + '" step="5" aria-label="' + n + ' size"><button aria-label="' + n + ' bigger">+</button>';
+      var inp = row.querySelector('input'), bs = row.querySelectorAll('button');
+      function set(v) { padSel = k; padDraft.slots[padDraft.use].size[k] = Math.max(PAD_MIN, Math.min(PAD_MAX, v)); renderPad(); }
+      inp.addEventListener('input', function () { set(+inp.value); });
+      bs[0].addEventListener('click', function () { set(+inp.value - 5); }); bs[1].addEventListener('click', function () { set(+inp.value + 5); });
+      row.addEventListener('pointerdown', function () { padSel = k; renderPad(); });
+      rows.appendChild(row);
+      var el = document.createElement('div'); el.className = 'shot'; el.setAttribute('data-k', k); el.style.setProperty('--c', getComputedStyle(padSrc(k)).getPropertyValue('--c'));
+      el.innerHTML = padSrc(k).innerHTML; padDrag(el, k); box.appendChild(el);
+    });
+    renderPad();
+  }
+  function padDrag(el, k) {
+    var g0 = null;
+    el.addEventListener('pointerdown', function (e) {
+      e.preventDefault(); if (g0) return; try { el.setPointerCapture(e.pointerId); } catch (er) {}
+      padSel = k; renderPad();
+      var o = padItems(padDraft, padGroup).filter(function (q) { return q.k === k; })[0]; g0 = { id: e.pointerId, dx: o.x - e.clientX, dy: o.y - e.clientY, o: o, moved: false };
+    });
+    el.addEventListener('pointermove', function (e) {
+      if (!g0 || e.pointerId !== g0.id) return;
+      var x = e.clientX + g0.dx, y = e.clientY + g0.dy; if (!g0.moved && Math.abs(x - g0.o.x) + Math.abs(y - g0.o.y) < 5) return; // 選ぶだけのタップでは動かさない
+      g0.moved = true; g0.o.x = x; g0.o.y = y; padClamp(g0.o); placePad(el, g0.o);
+    });
+    function end(e) {
+      if (!g0 || e.pointerId !== g0.id) return; var g = g0; g0 = null; if (!g.moved || !padDraft) return;
+      if (e.type === 'pointercancel') { renderPad(); return; }
+      var pos = padDraft.slots[padDraft.use].pos; pos[k] = [W - safe.r - g.o.x, H - safe.b - g.o.y];
+      padItems(padDraft, padGroup, k).forEach(function (o) { pos[o.k] = [Math.round(W - safe.r - o.x), Math.round(H - safe.b - o.y)]; }); // 重なった相手をよけた場所ごと覚える
+      renderPad();
+    }
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  }
+  function renderPad() {
+    padItems(padDraft, padGroup).forEach(function (o) {
+      var el = document.querySelector('#padBtns [data-k="' + o.k + '"]'), row = document.querySelector('#padRows [data-k="' + o.k + '"]'), v = padSize(padDraft.slots[padDraft.use], padDraft.use, o.k);
+      placePad(el, o); el.classList.toggle('on', o.k === padSel); row.classList.toggle('on', o.k === padSel);
+      row.querySelector('output').textContent = v + '%'; row.querySelector('input').value = v;
+    });
+    document.querySelectorAll('#padSlots button').forEach(function (b, i) { b.classList.toggle('on', i === padDraft.use); b.setAttribute('aria-pressed', i === padDraft.use); });
+    document.querySelectorAll('#padGroups button').forEach(function (b) { var on = b.getAttribute('data-group') === padGroup; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   }
   function poly(g, pts, fill, stroke, lw) {
     g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (var i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]); g.closePath();
@@ -2166,6 +2307,7 @@ body:not(.on-title) #rotate-hint .bar { display:none; } /* 試合中にうっか
   var KEYS = { i: 'smash', k: 'clear', j: 'drop' };
   window.addEventListener('keydown', function (e) {
     if (e.repeat) return; var key = e.key.toLowerCase();
+    if (padDraft) { if (key === 'escape') closePad(false); return; }
     if (key === 'escape' || key === 'p') { if (phase !== 'title' && phase !== 'over') setPause(!paused); return; }
     if (phase === 'serve') { if (key === 'j') press('short'); else if (key === 'k' || key === ' ') press('long'); return; }
     if (key === 'i') { holdStart(); return; }
@@ -2509,6 +2651,12 @@ body:not(.on-title) #rotate-hint .bar { display:none; } /* 試合中にうっか
     if ((b = e.target.closest('.styPat'))) { S[styTab].pat = b.getAttribute('data-pat'); styChanged(); return; }
     if ((b = e.target.closest('.styCol'))) { if (isWear(styTab)) S[styTab][styWhich] = b.getAttribute('data-col'); else S[styTab] = b.getAttribute('data-col'); styChanged(); }
   });
+  ['padBtn', 'pausePadBtn'].forEach(function (id) { document.getElementById(id).addEventListener('click', openPad); });
+  document.getElementById('padCancel').addEventListener('click', function () { closePad(false); });
+  document.getElementById('padSave').addEventListener('click', function () { closePad(true); });
+  document.getElementById('padReset').addEventListener('click', function () { padDraft.slots[padDraft.use] = { size: {}, pos: {} }; renderPad(); });
+  document.querySelectorAll('#padSlots button').forEach(function (b, i) { b.addEventListener('click', function () { padDraft.use = i; renderPad(); }); });
+  document.querySelectorAll('#padGroups button').forEach(function (b) { b.addEventListener('click', function () { padBuild(b.getAttribute('data-group')); }); });
   document.getElementById('styleBtn').addEventListener('click', function () { renderStyle(); show('style', true); });
   document.getElementById('styleClose').addEventListener('click', function () { show('style', false); });
   document.getElementById('againBtn').addEventListener('click', function () {
