@@ -1522,6 +1522,11 @@
     #matchModal .icon-btn { font-size: 22px; font-weight: 700; }
     @media print { .match-no { border: none; background: none; color: inherit; padding: 0; min-width: 0; height: auto; } }
   </style>
+<script>
+/* After a restore on the home page, a copy of this page that was already open would save its old records over the restored ones: load it again. */
+(function(t){function f(){try{if(+localStorage.getItem('portal.restoredAt')>t)location.reload();}catch(e){}}
+addEventListener('pageshow',f);addEventListener('storage',f);})(Date.now());
+</script>
 </head>
 <body>
   <div class="app">

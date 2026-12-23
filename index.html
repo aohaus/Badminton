@@ -76,6 +76,32 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
 .card:active .open{opacity:.75}
 .card img{display:block; width:100%; max-width:340px; height:auto; margin-top:auto; border-radius:18px 18px 0 0; box-shadow:0 0 0 1px rgba(0,0,0,.07), 0 8px 40px rgba(0,0,0,.08)}
 
+/* Backup: the reminder under the icons, the panel after The Latest, and the box that asks before restoring */
+.remind{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:44px; margin:0; padding:0 20px 24px; border:none; background:var(--bg); color:var(--muted); font:inherit; font-size:14px; cursor:pointer}
+.remind[hidden]{display:none}
+.remind::before{content:""; flex:none; width:7px; height:7px; border-radius:50%; background:var(--ink)}
+.remind b{font-weight:600; color:var(--ink)}
+.backup{margin-top:12px; padding:44px 24px; text-align:center; background:var(--bg); scroll-margin-top:48px}
+.backup h2, .ask h2{margin:0; font-size:24px; font-weight:700; line-height:1.3; letter-spacing:-.02em}
+.backup h2 span{display:block; font-size:20px; color:var(--muted)}
+.backup p{margin:10px auto 0; max-width:30em; font-size:14px; line-height:1.6; color:var(--muted); text-wrap:pretty}
+.btns{display:flex; justify-content:center; gap:10px; margin-top:20px}
+.btns button{min-height:48px; padding:8px 24px; border:none; border-radius:999px; font:inherit; font-size:16px; font-weight:600; line-height:1.2; color:#fff; background:var(--ink); cursor:pointer}
+.btns button.sub{color:var(--ink); background:#e3e3e8}
+.btns button:active{opacity:.75}
+.btns small{display:inline-block; margin-left:5px; font-size:12px; font-weight:500; white-space:nowrap}
+@media (max-width:374.98px){ .btns button{padding:8px 14px} .btns small{display:block; margin:1px 0 0} }
+.backup .state{font-size:12px}
+.backup .state.done{color:var(--ink); font-weight:600}
+.ask{width:min(400px, calc(100% - 32px)); max-height:calc(100% - 32px); padding:28px 24px 24px; border:none; border-radius:24px; color:var(--ink); background:#fff; overflow:auto}
+.ask h2{outline:none}
+.ask::backdrop{background:rgba(0,0,0,.4)}
+.ask p{margin:4px 0 0; font-size:13px; line-height:1.6; color:var(--muted)}
+.ask ul{margin:16px 0; padding:0; list-style:none}
+.ask li{padding:10px 0; border-top:1px solid #e3e3e8; font-size:14px; line-height:1.5}
+.ask li b{display:block; font-size:15px}
+.ask .btns button{flex:1; padding:8px 12px}
+
 /* The update history and the update button, quiet grey */
 .news, .update{margin:0; padding:0 20px; color:var(--muted); font-size:12px}
 .news{padding-top:40px}
@@ -134,6 +160,12 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
   .card .open{display:none}
   .card img{max-width:none; border-radius:14px 14px 0 0; box-shadow:0 0 0 1px rgba(0,0,0,.07)}
 
+  .remind{justify-content:flex-start; width:auto; min-height:0; margin-top:28px; padding:4px 0}
+  .backup{display:grid; grid-template-columns:1fr auto; align-items:center; column-gap:40px; margin-top:24px; padding:28px 32px; border-radius:24px; text-align:left; background:#fff; box-shadow:0 2px 14px rgba(0,0,0,.06)}
+  .backup h2 span{display:inline-block; font-size:inherit}
+  .backup p{grid-column:1; margin:6px 0 0; max-width:none}
+  .backup .btns{grid-column:2; grid-row:1 / span 3; margin:0}
+
   .news{margin-top:40px; padding:24px 0 0; border-top:1px solid #d2d2d7}
   .news ul{line-height:1.9}
   .news li{padding:0}
@@ -182,6 +214,7 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
     <a href="TacticsLab/"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="5" width="36" height="46" rx="3"/><path d="M10 28h36" stroke-width="3.500"/><circle class="solid" cx="19" cy="42" r="4"/><path d="M23 36c3-9 7-15 14-20M29.500 15.500 37.500 15.500 35.500 23.500"/></svg>TacticsLab</a>
     <a href="SmashTour/"><svg viewBox="0 0 56 56" aria-hidden="true"><g transform="rotate(-45 28 28)"><path d="M17 5h22l-6 29H23zM24.500 5l2 29M31.500 5l-2 29M19 15h18"/><path class="solid" d="M21.800 37h12.400v3a6.200 6.200 0 0 1-12.400 0z"/></g></svg>SmashTour</a>
   </nav>
+  <button type="button" id="remind" class="remind" hidden><span><b>Back up your records</b> 記録のバックアップ</span></button>
 
   <!-- One card per recently updated app, newest first: why the update was made and what it is worth, not a feature list -->
   <section class="latest" aria-labelledby="latestTitle">
@@ -230,9 +263,21 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
     </div>
   </section>
 
+  <section class="backup" id="backup" aria-labelledby="backupTitle">
+    <h2 id="backupTitle">Keep your records. <span>記録のバックアップ。</span></h2>
+    <p>記録はこの端末の中だけにあり、ホーム画面のアイコンを消すと一緒に消えることがあります。全アプリの記録を1つのファイルにまとめて、iCloud Drive などに保存できます。</p>
+    <div class="btns">
+      <button type="button" id="backupBtn">Back up <small>保存</small></button>
+      <button type="button" id="restoreBtn" class="sub">Restore <small>戻す</small></button>
+    </div>
+    <p class="state" id="backupState" role="status"></p>
+    <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+  </section>
+
   <section class="news" aria-labelledby="newsTitle">
     <h2 id="newsTitle">WHAT’S NEW · 最近の更新</h2>
     <ul>
+      <li><time datetime="2026-12-24">12/24</time><span><b>Badminton App</b> — 全アプリの記録を1つのファイルに保存し、戻せるバックアップをホームに追加</span></li>
       <li><time datetime="2026-12-23">12/23</time><span><b>RallyScore v2.2.0</b> — メニュー・設定・Statsを黒のミニマルな新デザインに（得点の画面はそのまま）</span></li>
       <li><time datetime="2026-12-23">12/23</time><span><b>SmashTour v0.19.0</b> — 操作ボタンを新しいデザインに。大きさと場所を自分の手に合わせて変えられ、3つまで保存できます（ホームの Controls）</span></li>
       <li><time datetime="2026-12-23">12/23</time><span><b>SmashTour v0.18.0</b> — メニューを黒のミニマルな新デザインに。ヘッダーを他のアプリとそろえました（試合の画面と操作はそのまま）</span></li>
@@ -274,6 +319,16 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
     <p id="updateNote" class="updateNote">Apps saved to the home screen can show an older version. Tap to reload all apps. <span>ホーム画面から開くと古い版が表示されることがあります。押すと全アプリを最新版に読み直します（記録は消えません）。</span></p>
   </div>
 </main>
+<dialog id="ask" class="ask" aria-labelledby="askTitle">
+  <h2 id="askTitle" tabindex="-1" autofocus>Restore?</h2>
+  <p id="askFrom"></p>
+  <ul id="askList"></ul>
+  <p>今ある試合や成績は消えません。設定はファイルの内容に変わります。</p>
+  <div class="btns">
+    <button type="button" id="askNo" class="sub">Cancel <small>やめる</small></button>
+    <button type="button" id="askYes">Restore <small>戻す</small></button>
+  </div>
+</dialog>
 <script>
 // Phone menu: a full-screen list of the apps.
 (function () {
@@ -297,6 +352,181 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
   };
   news.classList.add('folded'); btn.hidden = false; label();
   btn.addEventListener('click', function () { news.classList.toggle('folded'); label(); });
+})();
+
+// Backup: one file with what every app saves in this browser. Restoring adds to what is here and never removes a match.
+// The home screen app and Safari keep separate records, and deleting the icon deletes its records (happened 2026-12-24).
+(function () {
+  var FORMAT = 'badminton-app-backup', DONE = 'portal.lastBackup', WEEK = 7 * 864e5;
+  var LOG = 'errorzero_matchlog_v1', NOW = 'errorzero_mvp_state_v1', NAMES = 'errorzero_roster_v1', RALLY = 'rallyScore.settings.v1',
+      STARS = 'tacticslab.progress.v1', TOUR = 'smashtour:progress';
+  // An app that starts saving something new must be added here.
+  var JSON_KEYS = [LOG, NOW, NAMES, 'errorzero_settings_v1', RALLY, STARS, TOUR, 'smashtour:settings', 'pairplay.tipsSeen.v1'];
+  var TEXT_KEYS = ['errorzero_match_location_v104', 'errorzero_theme_v1'];
+  var $ = function (id) { return document.getElementById(id); }, state = $('backupState'), ask = $('ask'), plan = null;
+
+  function raw(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function parse(t) { try { return JSON.parse(t); } catch (e) { return null; } }
+  function isObj(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
+  function obj(v) { return isObj(v) ? v : {}; }
+  function list(v) { return Array.isArray(v) ? v : []; }
+  function num(v) { return typeof v === 'number' && isFinite(v) ? v : 0; }
+  function stars(p) { var b = obj(obj(p).best); return Object.keys(b).reduce(function (s, k) { return s + num(b[k]); }, 0); }
+  function matches(n) { return n + (n === 1 ? ' match' : ' matches'); }
+  function say(text, done) { state.textContent = text; state.classList.toggle('done', !!done); }
+
+  // What there is to lose, as one short text: it changes when a match or a result is added.
+  function mark() {
+    var ez = list(parse(raw(LOG))), cur = list(obj(parse(raw(NOW))).rallies).length;
+    var t = [ez.length, ez.length ? ez[ez.length - 1].id : '', cur, stars(parse(raw(STARS))), num(obj(parse(raw(TOUR))).played)];
+    return t[0] || t[2] || t[3] || t[4] ? t.join('|') : '';
+  }
+  function show() {
+    var last = obj(parse(raw(DONE))), m = mark(), at = Date.parse(last.at);
+    $('remind').hidden = !m || (at && (m === last.mark || Date.now() - at < WEEK));
+    say(at ? 'Last backup 前回の保存: ' + new Date(at).toLocaleString() : 'No backup yet まだ保存していません');
+  }
+
+  /* ---- Back up ---- */
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function backedUp(m) {
+    try { localStorage.setItem(DONE, JSON.stringify({ at: new Date().toISOString(), mark: m })); } catch (e) {}
+    show();
+  }
+  $('backupBtn').addEventListener('click', function () {
+    var data = {}, m = mark(), d = new Date();
+    JSON_KEYS.concat(TEXT_KEYS).forEach(function (k) { var v = raw(k); if (v !== null) data[k] = v; });
+    if (!Object.keys(data).length) { say('Nothing to back up yet. まだ保存する記録がありません。'); return; }
+    var text = JSON.stringify({ format: FORMAT, version: 1, exportedAt: d.toISOString(), data: data });
+    var name = 'badminton-backup-' + d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + '.json';
+    var n = list(parse(data[LOG])).length;
+    var ok = function (how) { backedUp(m); say(how + ' (ErrorZero: ' + matches(n) + ' / ' + n + '試合)', true); };
+    var download = function () {
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
+      ok('File made. ファイルを書き出しました');
+    };
+    // Phones and iPads: the share sheet, where "Save to Files" can put it in iCloud Drive.
+    var file = null;
+    try { if (matchMedia('(pointer:coarse)').matches) { file = new File([text], name, { type: 'application/json' }); if (!navigator.canShare || !navigator.canShare({ files: [file] })) file = null; } } catch (e) { file = null; }
+    if (!file) { download(); return; }
+    navigator.share({ files: [file] }).then(function () { ok('Backed up. 保存しました'); }, function (e) {
+      if (e && e.name === 'AbortError') say('Not saved. 保存していません'); else download();
+    });
+  });
+
+  /* ---- Restore ---- */
+  // Reads the file into { from, set: {key: text}, notes: [[app, text]] } without changing anything.
+  function read(text) {
+    var f = parse(text), d;
+    if (isObj(f) && f.format === 'errorzero-backup') {   // ErrorZero's own "Export backup" file
+      d = {}; d[LOG] = JSON.stringify(list(f.matches)); d[NAMES] = JSON.stringify(list(f.roster));
+      if (isObj(f.current)) d[NOW] = JSON.stringify(f.current);
+    } else if (isObj(f) && f.format === FORMAT && isObj(f.data)) {
+      if (f.version !== 1) throw 'This file is from a newer version. Update first. 新しい版のファイルです。先に最新版に更新してください。';
+      d = f.data;
+    } else throw 'This is not a backup file. バックアップのファイルではありません。';
+    var set = {}, notes = [], has = function (k) { return typeof d[k] === 'string'; }, got = function (k) { return has(k) ? parse(d[k]) : null; };
+
+    // ErrorZero: add the matches that are not here yet
+    if (Array.isArray(got(LOG))) {
+      var hereText = raw(LOG), here = parse(hereText);
+      if (hereText !== null && !Array.isArray(here)) throw 'The ErrorZero records here cannot be read, so nothing was changed. この端末の ErrorZero の記録を読めないため、中止しました。';
+      here = list(here);
+      var ids = {}, bad = 0, same = 0, add = [];
+      here.forEach(function (m) { if (m) ids['#' + m.id] = 1; });
+      got(LOG).forEach(function (m) {
+        if (!isObj(m) || !m.id || !isObj(m.names) || !isObj(m.score) || !list(m.rallies).length || [11, 15, 21].indexOf(m.target) < 0) { bad++; return; }
+        if (ids['#' + m.id]) { same++; return; }
+        ids['#' + m.id] = 1; add.push(m);
+      });
+      var when = function (m) { return Date.parse(m.endedAt || m.savedAt) || 0; };
+      if (add.length) set[LOG] = JSON.stringify(here.concat(add).sort(function (a, b) { return when(a) - when(b); }));
+      notes.push(['ErrorZero', add.length + '試合を追加' + (same ? '（' + same + '試合はすでにあります）' : '') + (bad ? '（' + bad + '試合は読めません）' : '')]);
+      var cur = got(NOW), mine = obj(parse(raw(NOW)));
+      if (isObj(cur) && isObj(cur.names) && isObj(cur.score) && list(cur.rallies).length && !list(mine.rallies).length &&
+          !here.concat(add).some(function (m) { return m && m.startedAt && m.startedAt === cur.startedAt; })) {
+        set[NOW] = JSON.stringify(cur); notes.push(['ErrorZero', '途中の試合 ' + num(cur.score.A) + '-' + num(cur.score.B)]);
+      }
+    }
+    var names = list(got(NAMES)).filter(function (n) { return typeof n === 'string'; });
+    if (names.length) set[NAMES] = JSON.stringify(list(parse(raw(NAMES))).concat(names).filter(function (n, i, a) { return a.indexOf(n) === i; }).slice(0, 12));
+
+    // TacticsLab: the better star count of each question, all words
+    var p = got(STARS);
+    if (isObj(p)) {
+      var q = obj(parse(raw(STARS))), best = Object.assign({}, obj(q.best)), old = stars(q);
+      Object.keys(obj(p.best)).forEach(function (k) { best[k] = Math.max(num(best[k]), num(p.best[k])); });
+      q = Object.assign({}, p, q, { best: best, words: list(q.words).concat(list(p.words)).filter(function (w, i, a) { return a.indexOf(w) === i; }) });
+      set[STARS] = JSON.stringify(q);
+      if (stars(q)) notes.push(['TacticsLab', '⭐ ' + old + ' → ' + stars(q)]);
+    }
+
+    // SmashTour: the longer career, with the best records and every win of both
+    var t = got(TOUR);
+    if (isObj(t) && t.version === 1) {
+      var u = obj(parse(raw(TOUR))), far = num(t.played) > num(u.played) ? [u, t] : [t, u], w = Object.assign({}, far[0], far[1]);
+      ['unlocked', 'bestRally', 'topSmash', 'bestPerfectStreak', 'tacticsBest'].forEach(function (k) { if (k in w) w[k] = Math.max(num(t[k]), num(u[k])); });
+      ['beaten', 'badges'].forEach(function (k) {
+        var a = obj(t[k]), b = obj(u[k]); w[k] = {};
+        Object.keys(a).concat(Object.keys(b)).forEach(function (n) { w[k][n] = Math.max(num(a[n]), num(b[n])); });
+      });
+      if (t.book || u.book) w.book = Object.assign({}, obj(t.book), obj(u.book));
+      w.version = 1;
+      set[TOUR] = JSON.stringify(w);
+      if (num(w.played)) notes.push(['SmashTour', num(w.played) + '試合の成績（ここには' + num(u.played) + '試合）']);
+    }
+
+    // RallyScore: settings from the file, but a score being kept here stays
+    var s = got(RALLY);
+    if (isObj(s)) {
+      var c = obj(parse(raw(RALLY)));
+      if (['scoreA', 'scoreB', 'gamesA', 'gamesB', 'winA', 'winB'].some(function (k) { return num(c[k]) > 0; }))
+        ['nameA', 'nameB', 'pointLimit', 'customPoint', 'deuce', 'deuceCap', 'deuceCapValue', 'scoreA', 'scoreB', 'gamesA', 'gamesB', 'winA', 'winB', 'server', 'endSwapped'].forEach(function (k) { if (k in c) s[k] = c[k]; });
+      set[RALLY] = JSON.stringify(s);
+    }
+    ['errorzero_settings_v1', 'smashtour:settings', 'pairplay.tipsSeen.v1'].forEach(function (k) { if (isObj(got(k))) set[k] = d[k]; });
+    TEXT_KEYS.forEach(function (k) { if (has(k)) set[k] = d[k]; });
+    if ([RALLY, 'errorzero_settings_v1', 'smashtour:settings', TEXT_KEYS[1]].some(function (k) { return k in set; })) notes.push(['Settings', '設定（RallyScore の表示、SmashTour のボタンなど）']);
+    if (!notes.length) throw 'There are no records in this file. このファイルに記録はありません。';
+    return { from: f.exportedAt, set: set, notes: notes };
+  }
+  // All or nothing: if the storage fills up half way, put everything back.
+  function write(set) {
+    var before = {};
+    try {
+      Object.keys(set).forEach(function (k) { before[k] = localStorage.getItem(k); localStorage.setItem(k, set[k]); });
+      localStorage.setItem('portal.restoredAt', String(Date.now()));   // app pages left open reload instead of saving old data
+      return true;
+    } catch (e) {
+      Object.keys(before).forEach(function (k) { try { localStorage.removeItem(k); } catch (e2) {} });
+      Object.keys(before).forEach(function (k) { try { if (before[k] !== null) localStorage.setItem(k, before[k]); } catch (e2) {} });
+      return false;
+    }
+  }
+  $('restoreBtn').addEventListener('click', function () { $('restoreFile').click(); });
+  $('restoreFile').addEventListener('change', function (e) {
+    var f = e.target.files[0]; if (!f) return;
+    f.text().then(function (text) {
+      plan = { text: text, view: read(text) };
+      var d = new Date(plan.view.from), ul = $('askList');
+      $('askFrom').textContent = f.name + (isNaN(d) ? '' : ' · ' + d.toLocaleString());
+      ul.textContent = '';
+      plan.view.notes.forEach(function (n) { var li = document.createElement('li'), b = document.createElement('b'); b.textContent = n[0]; li.append(b, n[1]); ul.append(li); });
+      ask.showModal();
+    }).catch(function (err) { say(typeof err === 'string' ? err : 'The file could not be read. ファイルを読めませんでした。', true); });
+    e.target.value = '';
+  });
+  $('askNo').addEventListener('click', function () { ask.close(); });
+  $('askYes').addEventListener('click', function () {
+    var text = plan.text; ask.close();
+    try {
+      if (write(read(text).set)) { show(); say('Restored. 記録を戻しました', true); }   // read again: an app in another tab may have saved since
+      else say('Storage is full. Nothing was changed. 保存領域がいっぱいのため、何も変えていません。', true);
+    } catch (err) { say(String(err), true); }
+  });
+  $('remind').addEventListener('click', function () { $('backup').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center' }); });
+  window.addEventListener('pageshow', show);
 })();
 
 // Manual update: re-download every app page past the browser cache, then reload this page.

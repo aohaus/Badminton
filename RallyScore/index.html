@@ -988,6 +988,11 @@ input[type="color"]::-webkit-color-swatch-wrapper{ padding:4px; } input[type="co
 @media (max-height:440px){ .sheetRow{ min-height:46px; } .settingsTop, .statsTop{ min-height:52px; padding-top:calc(6px + env(safe-area-inset-top)); padding-bottom:6px; font-size:24px; } }
 @media (min-width:700px) and (min-height:500px){ .settingsTop, .statsTop{ padding-top:calc(28px + env(safe-area-inset-top)); font-size:36px; } }
 </style>
+<script>
+/* After a restore on the home page, a copy of this page that was already open would save its old records over the restored ones: load it again. */
+(function(t){function f(){try{if(+localStorage.getItem('portal.restoredAt')>t)location.reload();}catch(e){}}
+addEventListener('pageshow',f);addEventListener('storage',f);})(Date.now());
+</script>
 </head>
 <body>
   <div class="app">

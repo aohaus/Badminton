@@ -559,6 +559,11 @@ body:not(.on-title) #rotate-hint .bar { display:none; } /* 試合中にうっか
   #rotate-hint { display:flex; }
 }
 </style>
+<script>
+/* After a restore on the home page, a copy of this page that was already open would save its old records over the restored ones: load it again. */
+(function(t){function f(){try{if(+localStorage.getItem('portal.restoredAt')>t)location.reload();}catch(e){}}
+addEventListener('pageshow',f);addEventListener('storage',f);})(Date.now());
+</script>
 </head>
 <body class="on-title">
 <div id="rotate-hint"><div class="bar"><a class="barHome" href="../" aria-label="Badminton App Home"><svg viewBox="0 0 56 56" aria-hidden="true"><g transform="rotate(-45 28 28)"><path d="M17 5h22l-6 29H23zM24.500 5l2 29M31.500 5l-2 29M19 15h18"/><path class="solid" d="M21.800 37h12.400v3a6.200 6.200 0 0 1-12.400 0z"/></g></svg></a><b class="barName">SmashTour</b><span class="barVer">v0.19.0</span></div>
