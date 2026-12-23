@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f5f5f7"/>
-      <stop offset="1" stop-color="#e3e3e8"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="112" fill="url(#g)"/>
-  <g transform="translate(287 289) rotate(-45) scale(9.4) translate(-28 -25.5)" fill="none" stroke="#3a3a3c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M17 5h22l-6 29H23zM28 5v29M19 15h18"/>
-    <path d="M21.8 37h12.4v3a6.2 6.2 0 0 1-12.4 0z" fill="#3a3a3c" stroke="none"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfbfd"/><stop offset="1" stop-color="#f1f0f6"/></linearGradient></defs><rect width="512" height="512" rx="124" fill="url(#g)"/><g transform="translate(286 286) rotate(-45) scale(1.08)"><path d="M-126.6 -126A43 43 0 1 1 -43 -140A43 43 0 0 1 43 -140A43 43 0 1 1 126.6 -126L62 60Q56 78 40 78H-40Q-56 78 -62 60Z" fill="#fff" stroke="#000" stroke-width="30" stroke-linejoin="round"/><path d="M-43 -132L-18 66M43 -132L18 66" fill="none" stroke="#000" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M-52 114H52Q62 114 62 122V126A62 62 0 0 1 -62 126V122Q-62 114 -52 114Z" fill="#fff" stroke="#000" stroke-width="26" stroke-linejoin="round"/></g></svg>
