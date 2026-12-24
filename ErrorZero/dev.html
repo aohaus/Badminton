@@ -1185,6 +1185,7 @@
 
     /* --- Coder layout: names come from the Players sheet, every control fits the first phone screen --- */
     .setup[hidden] { display: none !important; }
+    .ver-badge { font-size: 11px; font-weight: 850; color: #1e40af; background: #dbeafe; border-radius: 999px; padding: 2px 8px; margin-left: 4px; }
     .hub-link { display: inline-flex; vertical-align: -0.08em; margin-right: .3em; }
     .hub-link img { width: .82em; height: .82em; border-radius: .2em; display: block; }
     .menu-hub { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; color: var(--ink); border-radius: 16px; padding: 13px 15px; font-weight: 800; font-size: 15px; }
@@ -1520,6 +1521,171 @@
     .mm-card .section-title h2 small { font-size: .6em; color: var(--muted); }
     #matchModal .icon-btn { font-size: 22px; font-weight: 700; }
     @media print { .match-no { border: none; background: none; color: inherit; padding: 0; min-width: 0; height: auto; } }
+    /* ===== v1.6.0 "New" design: the monotone look of the Badminton App portal, same header as the other apps.
+       Everything is under body.mono, so the older Night (green) and Day designs stay exactly as they were (Menu > Design). ===== */
+    .mono-mark, .brand .short { display: none; }
+    .design-seg .seg small { margin-left: 3px; }
+    body.mono {
+      --bg: #f5f5f7; --card: #fff; --ink: #1d1d1f; --muted: #6e6e73; --line: #d2d2d7;
+      --blue: #1d1d1f; --blue-dark: #1d1d1f; --green: #1d1d1f; --red: #a1a1a6; --amber: #c7c7cc;
+      --shadow: none; --radius: 22px;
+      background: #f5f5f7; -webkit-font-smoothing: antialiased;
+    }
+    body.mono .app { padding-top: 0; }
+    body.mono button:not(.match-no), body.mono .btn-ghost { font-family: inherit; font-weight: 600; }
+    body.mono button:focus-visible, body.mono a:focus-visible { outline: 3px solid rgba(29,29,31,.4); outline-offset: 2px; }
+    /* header */
+    body.mono header {
+      position: sticky; top: 0; z-index: 14; display: flex; flex-flow: row nowrap; align-items: center; gap: 6px; margin: 0 -14px 8px;
+      padding: calc(env(safe-area-inset-top) + 4px) 14px 4px 8px;
+      background: rgba(245,245,247,.88); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+    }
+    body.mono .brand { flex: 1; min-width: 0; flex-flow: row nowrap; align-items: center; gap: 6px; }
+    body.mono .brand h1 { display: flex; align-items: center; font-size: 18px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; white-space: nowrap; }
+    body.mono .brand h1 .long, body.mono .brand .tagline, body.mono .hub-link img, body.mono .match-meta, body.mono .mi { display: none; }
+    body.mono .hub-link { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin-right: 2px; color: var(--ink); }
+    body.mono .brand .short { display: inline; }
+    body.mono .mono-mark { display: block; width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+    body.mono .mono-mark .solid { fill: currentColor; stroke: none; }
+    body.mono .ver-badge, body.mono .dev-badge { margin: 0; padding: 0; background: none; color: var(--muted); font-size: 11px; font-weight: 600; }
+    body.mono .header-right { flex: none; width: auto; }
+    body.mono .top-actions { display: flex; flex-wrap: nowrap; width: auto; gap: 6px; padding: 0; }
+    body.mono .top-actions #openHelpTop, body.mono .top-actions #openStatsTop, body.mono .top-actions #printBtn, body.mono .top-actions #themeToggle { display: none; }
+    body.mono .top-actions button { flex: none; width: auto; min-width: 44px; min-height: 36px; padding: 7px 14px; border-radius: 999px; font-size: 13px; line-height: 20px; }
+    body.mono .top-actions button small { font-size: 11px; font-weight: 500; }
+    body.mono .top-actions .menu-btn { padding: 7px 12px; font-size: 18px; }
+    /* surfaces and buttons */
+    body.mono .card { border: none; background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    body.mono .btn-ghost { background: #fff; border: 1px solid var(--line); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    body.mono .btn-blue, body.mono .btn-dark { background: var(--ink); color: #fff; box-shadow: none; }
+    body.mono .btn-red { background: #fff; border: 1px solid var(--line); color: #b3261e; }
+    body.mono button:active { opacity: .75; }
+    body.mono input, body.mono select { font-weight: 500; background: #fff; }
+    body.mono input:focus { border-color: var(--ink); box-shadow: none; }
+    body.mono .seg-label { font-weight: 600; }
+    body.mono .seg { border-radius: 999px; }
+    body.mono .seg.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+    /* recording: the winner is black, a mistake is grey, the seldom ones are quiet */
+    body.mono .strip-side .strip-name { color: var(--ink); font-size: 15px; font-weight: 600; }
+    body.mono .strip-score { font-size: 40px; font-weight: 700; }
+    body.mono .strip-score.lead { text-decoration: none; }
+    body.mono .strip-score:not(.lead) { color: #86868b; }
+    body.mono .score-strip:not(:has(.lead)) .strip-score { color: var(--ink); }
+    body.mono .strip-dash { color: #c7c7cc; font-weight: 500; }
+    body.mono .strip-target { font-weight: 600; }
+    body.mono .last-text { color: var(--ink); font-weight: 500; }
+    body.mono .last-text small { font-weight: 500; }
+    body.mono .side-dot { background: var(--ink); }
+    body.mono .side-dot.b { background: #fff; box-shadow: inset 0 0 0 2.5px var(--ink); }
+    body.mono .undo-mini { padding: 8px 16px; border-radius: 999px; font-size: 14px; }
+    body.mono .code-cols { gap: 14px; }
+    body.mono .code-col, body.mono .code-col.b { padding: 0; border: none; background: none; }
+    body.mono .col-head { padding: 0 4px; color: var(--ink); font-size: 14px; font-weight: 600; }
+    body.mono .code-btn { border: none; border-radius: 16px; box-shadow: none; }
+    body.mono .code-btn b { font-weight: 600; }
+    body.mono .code-btn small { font-weight: 500; }
+    body.mono .code-btn.win { background: var(--ink); color: #fff; }
+    body.mono .code-btn.win small { color: #c7c7cc; }
+    body.mono .code-btn.err { background: #ececf0; }
+    body.mono .code-btn.unk, body.mono .code-btn.unk.small { background: none; box-shadow: inset 0 0 0 1px #e3e3e8; }
+    body.mono .foot-next { border-radius: 999px; font-size: 15px; }
+    body.mono .foot-players, body.mono .foot-swap, body.mono .foot-reset { border-radius: 999px; }
+    body.mono .hold-fill { background: rgba(179,38,30,.18); }
+    body.mono .next-btn.pulse, body.mono.game-over .foot-next { animation: none; }
+    /* 2-tap input */
+    body.mono .team-panel { border: none; background: #f5f5f7; }
+    body.mono .team-panel.active::before { border-color: var(--ink); }
+    body.mono .team-name { font-weight: 600; }
+    body.mono .score { font-weight: 700; }
+    body.mono .point-btn { background: var(--ink); color: #fff; border-radius: 999px; }
+    body.mono .pending { background: none; color: var(--muted); font-weight: 500; }
+    body.mono .vs { color: #a1a1a6; font-weight: 600; }
+    body.mono .reason-btn, body.mono .reason-btn.error { border: none; background: #ececf0; }
+    body.mono .reason-btn.winner { background: var(--ink); color: #fff; }
+    body.mono .reason-btn.winner .label { color: #c7c7cc; }
+    body.mono .reason-btn.unknown, body.mono #cancelPending { background: none; box-shadow: inset 0 0 0 1px #e3e3e8; }
+    body.mono .reason-btn .code { font-weight: 700; }
+    body.mono .reason-btn .label { font-weight: 500; }
+    body.mono .next-btn, body.mono .controls button { border-radius: 999px; }
+    body.mono .gameover { background: var(--ink); }
+    body.mono .gameover .go-btn { background: #fff; color: var(--ink); border-radius: 999px; }
+    /* analysis */
+    body.mono .section-title h2 { font-weight: 700; }
+    body.mono .section-title span { font-weight: 500; }
+    body.mono .match-no-tag { font-weight: 600; }
+    body.mono .summary-card .num { color: var(--ink); font-weight: 700; font-size: 26px; }
+    body.mono .summary-card .txt { font-weight: 500; }
+    body.mono .stat-head strong { color: var(--ink); font-weight: 600; }
+    body.mono .stat-head span, body.mono .wf-title, body.mono .wf-legend, body.mono .bar-row { font-weight: 500; }
+    body.mono .bar-row { color: var(--ink); }
+    body.mono .stat-label strong { font-weight: 600; }
+    body.mono .bar-track { background: #ececf0; }
+    body.mono .wf-title small, body.mono .wf-legend small { font-weight: 500; }
+    body.mono .insight { border: none; padding: 4px 0 0; color: var(--muted); font-weight: 500; }
+    body.mono .sheet, body.mono .progress-panel { border: none; background: none; }
+    body.mono .progress-panel { padding-left: 0; padding-right: 0; }
+    body.mono .progress-legend { font-weight: 500; }
+    body.mono .progress-chart { border: none; background: none; }
+    body.mono .progress-empty { background: none; font-weight: 500; }
+    body.mono .progress-chart polyline:nth-of-type(2) { stroke: #a1a1a6; stroke-dasharray: 9 7; }
+    body.mono .legend-swatch.b { background: repeating-linear-gradient(90deg, #a1a1a6 0 6px, transparent 6px 10px); }
+    body.mono .sheet-wrap::-webkit-scrollbar-thumb { background: #c7c7cc; }
+    body.mono .standard-sheet { border: 1px solid #a1a1a6; background: #fff; }
+    body.mono .standard-sheet .player-name, body.mono .standard-sheet .service-cell, body.mono .standard-sheet .rally-cell { color: var(--ink); font-weight: 600; }
+    body.mono .standard-sheet .player-name.future-partner { color: #a1a1a6; background: #fafafc; font-weight: 500; opacity: 1; }
+    body.mono .standard-sheet .game-label { color: var(--muted); font-weight: 600; }
+    body.mono .standard-sheet .rally-cell { background: #fff; border-color: #e3e3e8; }
+    body.mono .standard-sheet .rally-cell.team-separator { border-bottom: 2px solid #a1a1a6; }
+    body.mono .standard-sheet .player-name, body.mono .standard-sheet .game-label, body.mono .standard-sheet .service-cell { border-right-color: #a1a1a6; }
+    body.mono .standard-sheet .player-name.row-2, body.mono .standard-sheet .service-cell.team-separator { border-bottom-color: #a1a1a6; }
+    body.mono .standard-sheet .rally-cell.error-mark { background: #f0f0f3; }
+    body.mono .standard-sheet .rally-cell.winner-mark { background: var(--ink); color: #fff; }
+    body.mono .standard-sheet .reason-suffix { color: var(--muted); }
+    body.mono .sheet-note { font-weight: 500; }
+    body.mono .rally-list { padding: 0; border: none; background: none; }
+    body.mono .chip, body.mono .chip.error, body.mono .chip.winner { border: none; background: #f0f0f3; color: var(--ink); font-weight: 600; box-shadow: none; }
+    body.mono .chip.winner { background: var(--ink); color: #fff; }
+    body.mono .chip.team-a .team-badge { background: var(--ink); }
+    body.mono .chip.team-a.winner .team-badge { background: #fff; color: var(--ink); }
+    body.mono .chip.team-b .team-badge { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+    /* sheets */
+    body.mono .modal-backdrop { background: rgba(0,0,0,.4); }
+    body.mono .modal { padding: 22px 20px; border-radius: 24px; box-shadow: none; }
+    body.mono .modal-header h2 { font-weight: 700; letter-spacing: -.02em; }
+    body.mono h2 small { font-weight: 500; color: var(--muted); opacity: 1; }
+    body.mono .modal-header > .btn-ghost { padding: 8px 16px; border: none; border-radius: 999px; background: #ececf0; font-size: 14px; }
+    body.mono .icon-btn, body.mono .match-modal .icon-btn { border: none; border-radius: 50%; background: #ececf0; }
+    body.mono .icon-btn.btn-dark { background: var(--ink); }
+    body.mono .report-actions select { border-radius: 999px; padding: 9px 12px; }
+    body.mono .menu-grid { gap: 8px; }
+    body.mono .menu-row + .menu-grid { margin-top: 8px; }
+    body.mono .menu-grid .btn-ghost { min-height: 48px; border: none; border-radius: 14px; background: #f5f5f7; color: var(--ink); font-weight: 600; }
+    body.mono .menu-loc .meta-pill { min-height: 40px; border: none; border-radius: 999px; background: #f5f5f7; color: var(--ink); }
+    body.mono .menu-loc .location-input { font-weight: 500; }
+    body.mono .menu-loc .location-input:focus { background: none; }
+    body.mono .help-grid > div { border: none; background: #f5f5f7; font-weight: 500; }
+    body.mono .help-code { background: var(--ink); color: #fff; font-weight: 700; }
+    body.mono #pickA .pick, body.mono #pickB .pick { border: 1px solid var(--line); }
+    body.mono #pickA .pick.on, body.mono #pickB .pick.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+    body.mono .pick-label { font-weight: 600; }
+    body.mono .next-saved, body.mono .next-preview, body.mono .next-note, body.mono .pdf-name { background: #f5f5f7; color: var(--ink); font-weight: 600; }
+    body.mono .next-note { font-weight: 500; }
+    body.mono .add-row .btn-ghost, body.mono .next-actions button, body.mono .pdf-modal button { border-radius: 999px; }
+    body.mono .modal .report { padding: 0; }
+    /* the printed page and the PDF stay the same in every design */
+    @media screen { body.mono .modal .match-no { border: none; background: var(--ink); color: #fff; font-family: inherit; font-weight: 700; } body.mono .modal .rep-table .tag { background: #ececf0; color: var(--ink); } }
+    body.mono .mm-card { padding: 14px 0 0; border-top: 1px solid #e3e3e8; border-radius: 0; }
+    body.mono .toast { background: var(--ink); font-weight: 600; }
+    @media (max-width: 560px) {
+      body.mono header { margin: 0 -10px 4px; padding-right: 10px; }
+      body.mono .modal-backdrop { padding: 12px; }
+      body.mono .card { padding: 12px; }
+      body.mono .code-cols { gap: 10px; }
+      body.mono .top-actions button small { display: none; }
+    }
+    @media (max-width: 359px) { body.mono .ver-badge { display: none; } body.mono .top-actions button { padding: 7px 11px; } body.mono .undo-mini { padding: 8px 12px; } }
+    @media print { body.mono { background: #fff; } body.mono header { position: static; }
+      body.mono.print-report .modal { padding: 0; border-radius: 0; } }
   </style>
 <script>
 /* After a restore on the home page, a copy of this page that was already open would save its old records over the restored ones: load it again. */
@@ -1531,8 +1697,8 @@ addEventListener('pageshow',f);addEventListener('storage',f);})(Date.now());
   <div class="app">
     <header>
       <div class="brand">
-        <h1><a class="hub-link" href="../" title="Badminton Apps / アプリ一覧へ" aria-label="Badminton Apps"><img src="../icons/badminton-icon.svg" alt=""></a>ErrorZero Badminton</h1>
-        <p><span class="tagline">Track every point. Eliminate every mistake.</span> <a class="dev-badge" href="index.html" title="Open the stable version / 安定版を開く">DEV v1.5.4</a></p>
+        <h1><a class="hub-link" href="../" title="Badminton Apps / アプリ一覧へ" aria-label="Badminton Apps"><img src="../icons/badminton-icon.svg" alt=""><svg class="mono-mark" viewBox="0 0 56 56" aria-hidden="true"><g transform="rotate(-45 28 28)"><path d="M17 5h22l-6 29H23zM24.500 5l2 29M31.500 5l-2 29M19 15h18"/><path class="solid" d="M21.800 37h12.400v3a6.200 6.200 0 0 1-12.400 0z"/></g></svg></a><span class="long">ErrorZero Badminton</span><span class="short">ErrorZero</span></h1>
+        <p><span class="tagline">Track every point. Eliminate every mistake.</span> <a class="dev-badge" href="index.html" title="Open the stable version / 安定版を開く">DEV v1.6.0</a></p>
       </div>
       <div class="header-right">
         <div class="match-meta" aria-label="Match date, time and location">
@@ -1787,15 +1953,22 @@ addEventListener('pageshow',f);addEventListener('storage',f);})(Date.now());
         <button class="btn-ghost" data-menu="stats">Stats <small>分析</small></button>
         <button class="btn-ghost" data-menu="print">Print <small>印刷</small></button>
         <button class="btn-ghost" data-menu="help">Help <small>ヘルプ</small></button>
-        <a class="btn-ghost menu-hub" href="../">⌂ Badminton Apps <small>アプリ一覧</small></a>
-        <button class="btn-ghost" data-menu="theme" id="menuTheme">Night <small>夜間</small></button>
+        <a class="btn-ghost menu-hub" href="../"><span class="mi">⌂ </span>Badminton App <small>アプリ一覧</small></a>
+      </div>
+      <div class="menu-row">
+        <span class="seg-label">Design <small>デザイン</small></span>
+        <div class="target-seg design-seg" id="designSeg" role="group" aria-label="Design">
+          <button type="button" class="seg" data-design="new">New <small>白</small></button>
+          <button type="button" class="seg" data-design="night">Night <small>緑</small></button>
+          <button type="button" class="seg" data-design="day">Day <small>青</small></button>
+        </div>
       </div>
       <div class="menu-row"><span class="seg-label">Data <small>データ</small></span></div>
       <div class="menu-grid">
-        <button class="btn-ghost" data-menu="export">⬇ Export backup <small>書き出し（JSON）</small></button>
-        <button class="btn-ghost" data-menu="import">⬆ Import <small>読み込み</small></button>
-        <button class="btn-ghost" data-menu="csv" style="grid-column:1 / -1">⬇ Export for Excel <small>表計算用（CSV）</small></button>
-        <button class="btn-ghost" data-menu="restore" style="grid-column:1 / -1">↺ Restore auto-backup <small>更新前の自動バックアップから戻す</small></button>
+        <button class="btn-ghost" data-menu="export"><span class="mi">⬇ </span>Export backup <small>書き出し（JSON）</small></button>
+        <button class="btn-ghost" data-menu="import"><span class="mi">⬆ </span>Import <small>読み込み</small></button>
+        <button class="btn-ghost" data-menu="csv" style="grid-column:1 / -1"><span class="mi">⬇ </span>Export for Excel <small>表計算用（CSV）</small></button>
+        <button class="btn-ghost" data-menu="restore" style="grid-column:1 / -1"><span class="mi">↺ </span>Restore auto-backup <small>更新前の自動バックアップから戻す</small></button>
       </div>
       <input type="file" id="importFile" accept=".json,application/json" hidden />
       <div class="menu-row">
@@ -2337,7 +2510,7 @@ addEventListener('pageshow',f);addEventListener('storage',f);})(Date.now());
      * versions (new fields are only added), and before a new version first runs, the saved data is
      * copied to AUTO_BACKUP_KEY so it can be merged back from the ⋯ menu.
      */
-    const APP_VERSION = '1.5.4';
+    const APP_VERSION = '1.6.0';
     const VERSION_KEY = 'errorzero_appver';
     const AUTO_BACKUP_KEY = 'errorzero_autobackup_v1';
     function protectDataOnUpdate() {
@@ -2650,7 +2823,6 @@ addEventListener('pageshow',f);addEventListener('storage',f);})(Date.now());
         ? `Game over ${state.score.A}-${state.score.B} · Save &amp; next <small>保存して次へ</small>`
         : 'Save &amp; next <small>保存して次へ</small>';
       document.querySelectorAll('#modeSeg .seg').forEach(b => b.classList.toggle('on', b.dataset.mode === ui.mode));
-      $('menuTheme').innerHTML = document.body.classList.contains('night') ? 'Day <small>昼間</small>' : 'Night <small>夜間</small>';
     }
 
     function setMode(mode) {
@@ -3224,16 +3396,22 @@ function fit(){rep.style.zoom=pz*Math.min(1,(document.documentElement.clientWidt
     $('resetBtn').addEventListener('click', resetGame);
     $('printBtn').addEventListener('click', () => window.print());
     const THEME_KEY = 'errorzero_theme_v1';
-    function applyTheme(theme) {
-      const isNight = theme === 'night';
-      document.body.classList.toggle('night', isNight);
-      const btn = $('themeToggle');
-      if (btn) btn.textContent = isNight ? 'Day' : 'Night';
-      try { localStorage.setItem(THEME_KEY, isNight ? 'night' : 'day'); } catch (e) {}
+    const DESIGN_KEY = 'errorzero_design_v1';   // 'new' (since v1.6.0) or 'classic' = Night / Day as chosen in THEME_KEY
+    function applyDesign(look) {   // 'new' | 'night' | 'day'
+      const body = document.body.classList, isNew = look === 'new';
+      body.toggle('mono', isNew);
+      body.toggle('night', look === 'night');
+      $('themeToggle').textContent = look === 'night' ? 'Day' : 'Night';
+      document.querySelectorAll('#designSeg .seg').forEach(b => { const on = b.dataset.design === look; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+      try {
+        localStorage.setItem(DESIGN_KEY, isNew ? 'new' : 'classic');
+        if (!isNew) localStorage.setItem(THEME_KEY, look);
+      } catch (e) {}
     }
-    const savedTheme = (() => { try { return localStorage.getItem(THEME_KEY) || 'night'; } catch (e) { return 'night'; } })();
-    applyTheme(savedTheme);
-    $('themeToggle').addEventListener('click', () => applyTheme(document.body.classList.contains('night') ? 'day' : 'night'));
+    applyDesign((() => {
+      try { return localStorage.getItem(DESIGN_KEY) !== 'classic' ? 'new' : localStorage.getItem(THEME_KEY) === 'day' ? 'day' : 'night'; } catch (e) { return 'new'; }
+    })());
+    $('themeToggle').addEventListener('click', () => applyDesign(document.body.classList.contains('night') ? 'day' : 'night'));
     $('openStats').addEventListener('click', () => $('statsModal').classList.add('show'));
     $('openStatsTop').addEventListener('click', () => $('statsModal').classList.add('show'));
     $('closeStats').addEventListener('click', () => $('statsModal').classList.remove('show'));
@@ -3302,7 +3480,6 @@ function fit(){rep.style.zoom=pz*Math.min(1,(document.documentElement.clientWidt
       const m = e.target.closest('[data-menu]');
       if (m) {
         const act = m.dataset.menu;
-        if (act === 'theme') { $('themeToggle').click(); render(); return; }
         closeMenu();
         if (act === 'stats') $('statsModal').classList.add('show');
         if (act === 'print') window.print();
@@ -3314,6 +3491,8 @@ function fit(){rep.style.zoom=pz*Math.min(1,(document.documentElement.clientWidt
       }
       const seg = e.target.closest('#modeSeg .seg');
       if (seg) setMode(seg.dataset.mode);
+      const look = e.target.closest('#designSeg .seg');
+      if (look) { applyDesign(look.dataset.design); render(); }
     });
     $('closeReport').addEventListener('click', () => { endPrint(); closeModal('reportModal'); });
     $('reportModal').addEventListener('click', (e) => {

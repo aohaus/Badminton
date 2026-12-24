@@ -8,7 +8,7 @@ https://aohaus.github.io/Badminton/
 |---|---|---|---|
 | PairPlay | [/Badminton/PairPlay/](https://aohaus.github.io/Badminton/PairPlay/) | aohaus/PairPlay | v1.6.0 |
 | RallyScore | [/Badminton/RallyScore/](https://aohaus.github.io/Badminton/RallyScore/) | aohaus/RallyScore | v2.2.0 |
-| ErrorZero | [/Badminton/ErrorZero/](https://aohaus.github.io/Badminton/ErrorZero/) | aohaus/ErrorZero | v1.5.4（前の安定版は `ErrorZero/v1.2.1.html`・`ErrorZero/v1.0.4.html`） |
+| ErrorZero | [/Badminton/ErrorZero/](https://aohaus.github.io/Badminton/ErrorZero/) | aohaus/ErrorZero | v1.6.0（前の安定版は `ErrorZero/v1.2.1.html`・`ErrorZero/v1.0.4.html`） |
 | Shatomin | [/Badminton/Shatomin/](https://aohaus.github.io/Badminton/Shatomin/) | aohaus/Shatomin | v1.1.0 |
 | TacticsLab | [/Badminton/TacticsLab/](https://aohaus.github.io/Badminton/TacticsLab/) | （新規） | v1.2.0（戦術14シナリオ＋スカウティング9問） |
 | SmashTour | [/Badminton/SmashTour/](https://aohaus.github.io/Badminton/SmashTour/) | aohaus/Moku-ai の moku-badminton.html v0.10.11（コミット `1ee3634`） | v0.19.0（ダブルスのバドミントンゲーム。画面は英語） |
@@ -18,7 +18,7 @@ https://aohaus.github.io/Badminton/
 | アプリ | URL | 内容 |
 |---|---|---|
 | PairPlay | [/Badminton/PairPlay/dev.html](https://aohaus.github.io/Badminton/PairPlay/dev.html) | 次の開発用（現在は v1.6.0 と同じ内容） |
-| ErrorZero | [/Badminton/ErrorZero/dev.html](https://aohaus.github.io/Badminton/ErrorZero/dev.html) | 次の開発用（現在は v1.5.4 と同じ内容） |
+| ErrorZero | [/Badminton/ErrorZero/dev.html](https://aohaus.github.io/Badminton/ErrorZero/dev.html) | 次の開発用（現在は v1.6.0 と同じ内容） |
 | ErrorZero | [/Badminton/ErrorZero/dev-v1.1.0.html](https://aohaus.github.io/Badminton/ErrorZero/dev-v1.1.0.html) | v1.1.0 の保存版（戻す場合はこれを dev.html にコピー。Git ではコミット `1264eef` の状態） |
 
 開発版で確認できたら `dev.html` の内容を `index.html` に反映して安定版にします。
@@ -82,6 +82,10 @@ Badminton Apps に合わせて変えたこと（v0.11.0）:
   - `/RallyHub/icons/pairplay-icon-180.png` → `../icons/pairplay-icon-180.png`
   - ホームリンク `/`（dechatgpt Studio）→ `../`（Badminton Apps）
 - RallyScore: `../Hub/icons/rallyscore-icon-180.png` → `../icons/rallyscore-icon-180.png`
+
+## ErrorZero のデザイン
+
+「⋯」メニューの Design で New（白・モノトーン。v1.6.0 からの初期設定）、Night（緑）、Day（青）を選べます。New の見た目はすべて CSS の `body.mono` の下にあり、Night と Day は v1.5.4 のままです。印刷と PDF はどのデザインでも同じです。選んだものは `errorzero_design_v1`（`new` / `classic`）と `errorzero_theme_v1`（`night` / `day`）に保存します。
 
 ## 保存データ（localStorage）
 
