@@ -225,6 +225,14 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
   <section class="latest" aria-labelledby="latestTitle">
     <h2 id="latestTitle">The Latest. <span>アップデートに込めたこと。</span></h2>
     <div class="cards">
+      <a class="card" href="ErrorZero/">
+        <time datetime="2026-12-24">Dec 24</time>
+        <h3>ErrorZero</h3>
+        <strong lang="en">Stay with the rally.</strong>
+        <p lang="en">A quiet screen and one tap per point, so you never miss the next shot.</p>
+        <span class="open">Open</span>
+        <img src="icons/latest/errorzero.webp?v=2" alt="" loading="lazy" width="720" height="631">
+      </a>
       <a class="card" href="RallyScore/">
         <time datetime="2026-12-23">Dec 23</time>
         <h3>RallyScore</h3>
@@ -257,14 +265,6 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
         <span class="open">Open</span>
         <img src="icons/latest/pairplay.webp" alt="" loading="lazy" width="720" height="631">
       </a>
-      <a class="card" href="ErrorZero/">
-        <time datetime="2026-12-11">Dec 11</time>
-        <h3>ErrorZero</h3>
-        <strong lang="en">Hand over the lesson.</strong>
-        <p lang="en">One page that player and coach can read together, and look back on later.</p>
-        <span class="open">Open</span>
-        <img src="icons/latest/errorzero.webp" alt="" loading="lazy" width="720" height="631">
-      </a>
     </div>
   </section>
 
@@ -282,6 +282,7 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
   <section class="news" aria-labelledby="newsTitle">
     <h2 id="newsTitle">WHAT’S NEW · 最近の更新</h2>
     <ul>
+      <li><time datetime="2026-12-24">12/24</time><span><b>ErrorZero v1.6.0</b> — ホームと同じモノトーンの新デザインを追加。これまでの緑・青のデザインも「⋯」メニューの Design でいつでも選べます</span></li>
       <li><time datetime="2026-12-24">12/24</time><span><b>Badminton App</b> — 全アプリの記録を1つのファイルに保存し、戻せるバックアップをホームに追加。別の端末の記録を足すこともできます（Merge）</span></li>
       <li><time datetime="2026-12-23">12/23</time><span><b>RallyScore v2.2.0</b> — メニュー・設定・Statsを黒のミニマルな新デザインに（得点の画面はそのまま）</span></li>
       <li><time datetime="2026-12-23">12/23</time><span><b>SmashTour v0.19.0</b> — 操作ボタンを新しいデザインに。大きさと場所を自分の手に合わせて変えられ、3つまで保存できます（ホームの Controls）</span></li>
@@ -369,7 +370,7 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
       STARS = 'tacticslab.progress.v1', TOUR = 'smashtour:progress', SHARES = 'portal.tourShares';
   // An app that starts saving something new must be added here.
   var JSON_KEYS = [LOG, NOW, NAMES, 'errorzero_settings_v1', RALLY, STARS, TOUR, 'smashtour:settings', 'pairplay.tipsSeen.v1'];
-  var TEXT_KEYS = ['errorzero_match_location_v104', 'errorzero_theme_v1'];
+  var TEXT_KEYS = ['errorzero_match_location_v104', 'errorzero_theme_v1', 'errorzero_design_v1'];
   var $ = function (id) { return document.getElementById(id); }, state = $('backupState'), ask = $('ask'), plan = null;
 
   function raw(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -538,7 +539,7 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
     }
     ['errorzero_settings_v1', 'smashtour:settings', 'pairplay.tipsSeen.v1'].forEach(function (k) { if (isObj(got(k)) && takes(k)) set[k] = d[k]; });
     TEXT_KEYS.forEach(function (k) { if (has(k) && takes(k)) set[k] = d[k]; });
-    if ([RALLY, 'errorzero_settings_v1', 'smashtour:settings', TEXT_KEYS[1]].some(has)) extra.push('設定（RallyScore の表示、SmashTour のボタンなど）');
+    if ([RALLY, 'errorzero_settings_v1', 'smashtour:settings', TEXT_KEYS[1], TEXT_KEYS[2]].some(has)) extra.push('設定（RallyScore の表示、SmashTour のボタンなど）');
     if (!notes.length && !extra.length) throw 'There are no records in this file. このファイルに記録はありません。';
     return { from: f.exportedAt, set: set, notes: notes, extra: extra };
   }
