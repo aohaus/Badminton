@@ -65,7 +65,7 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
 
 /* The Latest: panels on phones, cards on PC and iPad */
 .latest h2{margin:0; padding:44px 20px 20px; font-size:24px; font-weight:700; line-height:1.3; letter-spacing:-.02em}
-.latest h2 span{display:block; font-size:20px; color:var(--muted)}
+.latest h2 .t span{display:block; font-size:20px; color:var(--muted)}
 .cards{display:grid; grid-template-columns:minmax(0, 1fr); gap:12px}
 .card{display:flex; flex-direction:column; align-items:center; padding:48px 24px 0; overflow:hidden; text-align:center; background:var(--bg)}
 .card time{display:none}
@@ -83,7 +83,7 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
 .remind b{font-weight:600; color:var(--ink)}
 .backup{margin-top:12px; padding:44px 24px; text-align:center; background:var(--bg); scroll-margin-top:48px}
 .backup h2, .ask h2{margin:0; font-size:24px; font-weight:700; line-height:1.3; letter-spacing:-.02em}
-.backup h2 span{display:block; font-size:20px; color:var(--muted)}
+.backup h2 .t span{display:block; font-size:20px; color:var(--muted)}
 .backup p{margin:10px auto 0; max-width:30em; font-size:14px; line-height:1.6; color:var(--muted); text-wrap:pretty}
 .btns{display:flex; justify-content:center; gap:10px; margin-top:20px}
 .btns button{min-height:48px; padding:8px 24px; border:none; border-radius:999px; font:inherit; font-size:16px; font-weight:600; line-height:1.2; color:#fff; background:var(--ink); cursor:pointer}
@@ -123,6 +123,7 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
 .update .btn:disabled{opacity:.6}
 .updateNote{margin:0; font-size:11.5px}
 .updateNote span{display:block}
+#lastUpdate:empty{display:none}
 
 /* Phone panels: SmashTour is an arena at night, TacticsLab a pale blue.
    A phone on its side puts two panels next to each other. */
@@ -152,7 +153,7 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
 
   .latest{margin-top:80px}
   .latest h2{padding:0; font-size:28px; line-height:1.25}
-  .latest h2 span{display:inline; font-size:inherit}
+  .latest h2 .t span{display:inline; font-size:inherit}
   .cards{grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(280px, 1fr); gap:20px; margin:0 -48px; padding:24px 48px 40px;
     overflow-x:auto; scroll-snap-type:x proximity; scroll-padding:0 48px; scrollbar-width:none}
   .cards::-webkit-scrollbar{display:none}
@@ -167,7 +168,7 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
 
   .remind{justify-content:flex-start; width:auto; min-height:0; margin-top:28px; padding:4px 0}
   .backup{display:grid; grid-template-columns:1fr auto; align-items:center; column-gap:40px; margin-top:24px; padding:28px 32px; border-radius:24px; text-align:left; background:#fff; box-shadow:0 2px 14px rgba(0,0,0,.06)}
-  .backup h2 span{display:inline-block; font-size:inherit}
+  .backup h2 .t span{display:inline-block; font-size:inherit}
   .backup p{grid-column:1; margin:6px 0 0; max-width:none}
   .backup .btns{grid-column:2; grid-row:1 / span 3; margin:0}
 
@@ -187,6 +188,23 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
   .card:hover{transform:scale(1.01); box-shadow:0 6px 24px rgba(0,0,0,.1)}
 }
 @media (prefers-reduced-motion:reduce){ .shelf svg, .card{transition:none !important} }
+/* Language: only the chosen copy of each text shows */
+html[data-lang="en"] .t:not([lang="en"]), html[data-lang="ja"] .t:not([lang="ja"]), html[data-lang="ms"] .t:not([lang="ms"]){display:none}
+/* Language switcher, the same as on the dechatgpt.com landing page, in this page's black and white */
+.lang-switcher{position:fixed; right:18px; bottom:max(18px, env(safe-area-inset-bottom)); z-index:20; display:flex; flex-direction:column; align-items:flex-end; gap:8px}
+.lang-panel{display:none; min-width:190px; padding:8px; border-radius:18px; border:1px solid rgba(0,0,0,.08); background:rgba(255,255,255,.78);
+  backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); box-shadow:0 18px 48px rgba(0,0,0,.14)}
+.lang-panel.open{display:block}
+.lang-option, .lang-button{width:100%; border:0; border-radius:999px; padding:10px 14px; font:inherit; font-size:14px; font-weight:800; color:var(--ink); background:transparent; cursor:pointer; text-align:left}
+.lang-option.active{color:#fff; background:var(--ink)}
+.lang-button{width:auto; min-width:156px; text-align:center; background:var(--ink); color:#fff; box-shadow:0 10px 28px rgba(0,0,0,.18)}
+@media (hover:hover){ .lang-option:not(.active):hover{background:rgba(0,0,0,.06)} }
+@media (max-width:699.98px), (max-width:999.98px) and (max-height:499.98px){
+  .lang-switcher{right:14px; bottom:max(14px, env(safe-area-inset-bottom))}
+  .lang-button{min-width:0; padding:9px 14px; font-size:13px}
+  .update{padding-bottom:max(88px, calc(env(safe-area-inset-bottom) + 72px))}
+}
+@media (min-width:700px) and (min-height:500px), (min-width:1000px){ main{padding-bottom:96px} }
 </style>
 </head>
 <body>
@@ -208,7 +226,7 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
 <main>
   <header class="head">
     <h1>Badminton App</h1>
-    <p>Train. Plan. <br>Play. Analyze.</p>
+    <p><span class="t" lang="en">Train. Plan. <br>Play. Analyze.</span><span class="t" lang="ja">練習。作戦。<br>試合。分析。</span><span class="t" lang="ms">Latih. Rancang. <br>Main. Analisis.</span></p>
   </header>
 
   <nav class="shelf" aria-label="Apps">
@@ -219,124 +237,164 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
     <a href="TacticsLab/"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="5" width="36" height="46" rx="3"/><path d="M10 28h36" stroke-width="3.500"/><circle class="solid" cx="19" cy="42" r="4"/><path d="M23 36c3-9 7-15 14-20M29.500 15.500 37.500 15.500 35.500 23.500"/></svg>TacticsLab</a>
     <a href="SmashTour/"><svg viewBox="0 0 56 56" aria-hidden="true"><g transform="rotate(-45 28 28)"><path d="M17 5h22l-6 29H23zM24.500 5l2 29M31.500 5l-2 29M19 15h18"/><path class="solid" d="M21.800 37h12.400v3a6.200 6.200 0 0 1-12.400 0z"/></g></svg>SmashTour</a>
   </nav>
-  <button type="button" id="remind" class="remind" hidden><span><b>Back up your records</b> 記録のバックアップ</span></button>
+  <button type="button" id="remind" class="remind" hidden><span><b><span class="t" lang="en">Back up your records</span><span class="t" lang="ja">記録をバックアップしましょう</span><span class="t" lang="ms">Sandarkan rekod anda</span></b></span></button>
 
   <!-- One card per recently updated app, newest first: why the update was made and what it is worth, not a feature list -->
   <section class="latest" aria-labelledby="latestTitle">
-    <h2 id="latestTitle">The Latest. <span>アップデートに込めたこと。</span></h2>
+    <h2 id="latestTitle"><span class="t" lang="en">The Latest. <span>What each update is for.</span></span><span class="t" lang="ja">最新情報。<span>アップデートに込めたこと。</span></span><span class="t" lang="ms">Terkini. <span>Tujuan setiap kemas kini.</span></span></h2>
     <div class="cards">
       <a class="card" href="ErrorZero/">
-        <time datetime="2026-12-24">Dec 24</time>
+        <time datetime="2026-12-24"><span class="t" lang="en">Dec 24</span><span class="t" lang="ja">12/24</span><span class="t" lang="ms">24 Dis</span></time>
         <h3>ErrorZero</h3>
-        <strong lang="en">Stay with the rally.</strong>
-        <p lang="en">A quiet screen and one tap per point, so you never miss the next shot.</p>
-        <span class="open">Open</span>
+        <strong><span class="t" lang="en">Stay with the rally.</span><span class="t" lang="ja">ラリーから目を離さない。</span><span class="t" lang="ms">Kekal bersama rali.</span></strong>
+        <p><span class="t" lang="en">A quiet screen and one tap per point, so you never miss the next shot.</span><span class="t" lang="ja">静かな画面と1点1タップで、次のショットを見逃しません。</span><span class="t" lang="ms">Skrin yang tenang dan satu ketikan bagi setiap mata, supaya anda tidak terlepas pukulan seterusnya.</span></p>
+        <span class="open"><span class="t" lang="en">Open</span><span class="t" lang="ja">開く</span><span class="t" lang="ms">Buka</span></span>
         <img src="icons/latest/errorzero.webp?v=2" alt="" loading="lazy" width="720" height="631">
       </a>
       <a class="card" href="RallyScore/">
-        <time datetime="2026-12-23">Dec 23</time>
+        <time datetime="2026-12-23"><span class="t" lang="en">Dec 23</span><span class="t" lang="ja">12/23</span><span class="t" lang="ms">23 Dis</span></time>
         <h3>RallyScore</h3>
-        <strong lang="en">Keep the score in sight.</strong>
-        <p lang="en">Quiet menus you can use between points, then straight back to the match.</p>
-        <span class="open">Open</span>
+        <strong><span class="t" lang="en">Keep the score in sight.</span><span class="t" lang="ja">スコアをいつも目の前に。</span><span class="t" lang="ms">Skor sentiasa di depan mata.</span></strong>
+        <p><span class="t" lang="en">Quiet menus you can use between points, then straight back to the match.</span><span class="t" lang="ja">ポイントの合間に使える静かなメニュー。終わればすぐ試合の画面へ。</span><span class="t" lang="ms">Menu yang tenang untuk digunakan antara mata, kemudian terus kembali ke perlawanan.</span></p>
+        <span class="open"><span class="t" lang="en">Open</span><span class="t" lang="ja">開く</span><span class="t" lang="ms">Buka</span></span>
         <img src="icons/latest/rallyscore.webp" alt="" loading="lazy" width="720" height="631">
       </a>
       <a class="card" href="SmashTour/">
-        <time datetime="2026-12-23">Dec 23</time>
+        <time datetime="2026-12-23"><span class="t" lang="en">Dec 23</span><span class="t" lang="ja">12/23</span><span class="t" lang="ms">23 Dis</span></time>
         <h3>SmashTour</h3>
-        <strong lang="en">Made for your hands.</strong>
-        <p lang="en">Every button sits where your thumb lands, so your eyes stay on the shuttle.</p>
-        <span class="open">Open</span>
+        <strong><span class="t" lang="en">Made for your hands.</span><span class="t" lang="ja">あなたの手に合わせて。</span><span class="t" lang="ms">Dibuat untuk tangan anda.</span></strong>
+        <p><span class="t" lang="en">Every button sits where your thumb lands, so your eyes stay on the shuttle.</span><span class="t" lang="ja">どのボタンも親指が届く場所に。目はシャトルから離れません。</span><span class="t" lang="ms">Setiap butang berada di tempat ibu jari anda, jadi mata anda kekal pada bulu tangkis.</span></p>
+        <span class="open"><span class="t" lang="en">Open</span><span class="t" lang="ja">開く</span><span class="t" lang="ms">Buka</span></span>
         <img src="icons/latest/smashtour.webp" alt="" loading="lazy" width="720" height="631">
       </a>
       <a class="card" href="TacticsLab/">
-        <time datetime="2026-12-22">Dec 22</time>
+        <time datetime="2026-12-22"><span class="t" lang="en">Dec 22</span><span class="t" lang="ja">12/22</span><span class="t" lang="ms">22 Dis</span></time>
         <h3>TacticsLab</h3>
-        <strong lang="en">See it all, then decide.</strong>
-        <p lang="en">The court and your choices share one view, so your mind stays on the next shot.</p>
-        <span class="open">Open</span>
+        <strong><span class="t" lang="en">See it all, then decide.</span><span class="t" lang="ja">全部見てから、決める。</span><span class="t" lang="ms">Lihat semuanya, kemudian putuskan.</span></strong>
+        <p><span class="t" lang="en">The court and your choices share one view, so your mind stays on the next shot.</span><span class="t" lang="ja">コートと選択肢が1つの画面に。頭は次のショットに集中できます。</span><span class="t" lang="ms">Gelanggang dan pilihan anda dalam satu paparan, jadi fikiran anda kekal pada pukulan seterusnya.</span></p>
+        <span class="open"><span class="t" lang="en">Open</span><span class="t" lang="ja">開く</span><span class="t" lang="ms">Buka</span></span>
         <img src="icons/latest/tacticslab.webp" alt="" loading="lazy" width="720" height="631">
       </a>
       <a class="card" href="PairPlay/">
-        <time datetime="2026-12-22">Dec 22</time>
+        <time datetime="2026-12-22"><span class="t" lang="en">Dec 22</span><span class="t" lang="ja">12/22</span><span class="t" lang="ms">22 Dis</span></time>
         <h3>PairPlay</h3>
-        <strong lang="en">Start playing sooner.</strong>
-        <p lang="en">The next step is always under your thumb, so pairs are ready in moments.</p>
-        <span class="open">Open</span>
+        <strong><span class="t" lang="en">Start playing sooner.</span><span class="t" lang="ja">もっと早く、試合を始めよう。</span><span class="t" lang="ms">Mula bermain lebih cepat.</span></strong>
+        <p><span class="t" lang="en">The next step is always under your thumb, so pairs are ready in moments.</span><span class="t" lang="ja">次の操作はいつも親指の下に。ペアがすぐに決まります。</span><span class="t" lang="ms">Langkah seterusnya sentiasa di bawah ibu jari anda, jadi pasangan sedia dalam sekelip mata.</span></p>
+        <span class="open"><span class="t" lang="en">Open</span><span class="t" lang="ja">開く</span><span class="t" lang="ms">Buka</span></span>
         <img src="icons/latest/pairplay.webp" alt="" loading="lazy" width="720" height="631">
       </a>
     </div>
   </section>
 
   <section class="backup" id="backup" aria-labelledby="backupTitle">
-    <h2 id="backupTitle">Keep your records. <span>記録のバックアップ。</span></h2>
-    <p>記録はこの端末の中だけにあり、ホーム画面のアイコンを消すと一緒に消えることがあります。全アプリの記録を1つのファイルにまとめて、iCloud Drive などに保存できます。別の端末で保存したファイルを足して、記録を合わせることもできます。</p>
+    <h2 id="backupTitle"><span class="t" lang="en">Keep your records. <span>Back up every app in one file.</span></span><span class="t" lang="ja">記録を守る。<span>記録のバックアップ。</span></span><span class="t" lang="ms">Simpan rekod anda. <span>Sandarkan semua aplikasi dalam satu fail.</span></span></h2>
+    <p><span class="t" lang="en">Your records live only on this device, and deleting the home screen icon can delete them too. Save the records of every app in one file, for example to iCloud Drive. You can also add a file saved on another device to bring the records together.</span><span class="t" lang="ja">記録はこの端末の中だけにあり、ホーム画面のアイコンを消すと一緒に消えることがあります。全アプリの記録を1つのファイルにまとめて、iCloud Drive などに保存できます。別の端末で保存したファイルを足して、記録を合わせることもできます。</span><span class="t" lang="ms">Rekod anda hanya disimpan dalam peranti ini, dan memadam ikon di skrin utama boleh memadamnya juga. Simpan rekod semua aplikasi dalam satu fail, contohnya ke iCloud Drive. Anda juga boleh menambah fail yang disimpan pada peranti lain untuk menggabungkan rekod.</span></p>
     <div class="btns">
-      <button type="button" id="backupBtn">Back up <small>保存</small></button>
-      <button type="button" id="restoreBtn" class="sub">Open file <small>読み込む</small></button>
+      <button type="button" id="backupBtn"><span class="t" lang="en">Back up</span><span class="t" lang="ja">保存する</span><span class="t" lang="ms">Sandarkan</span></button>
+      <button type="button" id="restoreBtn" class="sub"><span class="t" lang="en">Open file</span><span class="t" lang="ja">ファイルを開く</span><span class="t" lang="ms">Buka fail</span></button>
     </div>
     <p class="state" id="backupState" role="status"></p>
     <input type="file" id="restoreFile" accept=".json,application/json" hidden>
   </section>
 
   <section class="news" aria-labelledby="newsTitle">
-    <h2 id="newsTitle">WHAT’S NEW · 最近の更新</h2>
+    <h2 id="newsTitle"><span class="t" lang="en">WHAT’S NEW</span><span class="t" lang="ja">最近の更新</span><span class="t" lang="ms">APA YANG BAHARU</span></h2>
     <ul>
-      <li><time datetime="2026-12-24">12/24</time><span><b>ErrorZero v1.6.0</b> — ホームと同じモノトーンの新デザインを追加。これまでの緑・青のデザインも「⋯」メニューの Design でいつでも選べます</span></li>
-      <li><time datetime="2026-12-24">12/24</time><span><b>Badminton App</b> — 全アプリの記録を1つのファイルに保存し、戻せるバックアップをホームに追加。別の端末の記録を足すこともできます（Merge）</span></li>
-      <li><time datetime="2026-12-23">12/23</time><span><b>RallyScore v2.2.0</b> — メニュー・設定・Statsを黒のミニマルな新デザインに（得点の画面はそのまま）</span></li>
-      <li><time datetime="2026-12-23">12/23</time><span><b>SmashTour v0.19.0</b> — 操作ボタンを新しいデザインに。大きさと場所を自分の手に合わせて変えられ、3つまで保存できます（ホームの Controls）</span></li>
-      <li><time datetime="2026-12-23">12/23</time><span><b>SmashTour v0.18.0</b> — メニューを黒のミニマルな新デザインに。ヘッダーを他のアプリとそろえました（試合の画面と操作はそのまま）</span></li>
-      <li><time datetime="2026-12-22">12/22</time><span><b>Shatomin v1.1.0</b> — ホームと同じモノトーンの新デザイン。ヘッダーとボタンを他のアプリとそろえました</span></li>
-      <li><time datetime="2026-12-22">12/22</time><span><b>TacticsLab v1.2.0</b> — コート・問題・3つの選択肢をスクロールなしの1画面に。ホームと同じモノトーンの新デザイン</span></li>
-      <li><time datetime="2026-12-22">12/22</time><span><b>PairPlay v1.6.0</b> — ホームと同じモノトーンの新デザイン。Next ボタンを画面下に固定して横幅いっぱいに、選手一覧は2列で見やすく</span></li>
-      <li><time datetime="2026-12-11">12/11</time><span><b>ErrorZero v1.5.4</b> — レポートPDFのファイル名に日付と最後の試合の時刻（例 ErrorZero_2026-12-09_1849.pdf）</span></li>
-      <li><time datetime="2026-12-10">12/10</time><span><b>ErrorZero v1.5.2</b> — ホーム画面アプリから印刷できるように（PDFを作って共有→プリント）、印刷用ページのはみ出しを修正</span></li>
-      <li><time datetime="2026-12-05">12/5</time><span><b>SmashTour v0.17.2</b> — 吹き出しと Review・Book のコートの図も同じデザインに</span></li>
-      <li><time datetime="2026-12-05">12/5</time><span><b>SmashTour v0.17.1</b> — Records・Book・Style・結果などのカードもホーム画面と同じデザインに</span></li>
-      <li><time datetime="2026-12-05">12/5</time><span><b>SmashTour v0.17.0</b> — ホーム画面（World Tour の地図）を試合の画面に合わせた暗いアリーナ風のデザインに</span></li>
-      <li><time datetime="2026-12-05">12/5</time><span><b>SmashTour v0.16.4</b> — サーブのボタンを右の端に縦に（上 LONG・下 SHORT）</span></li>
-      <li><time datetime="2026-12-04">12/4</time><span><b>SmashTour v0.16.3</b> — ショットのボタンを右下に十字に（上 SMASH・左 DROP・右 CLEAR・下 NET）・一回り大きく・外枠なし。サーブのボタンはコートにかからない右上に。NET の短押しは鋭く刺さる PUSH に</span></li>
-      <li><time datetime="2026-12-04">12/4</time><span><b>SmashTour v0.15.0</b> — スコア表を大会中継のような左上の表に（チーム名・金色の点数・サーブ側のシャトル）</span></li>
-      <li><time datetime="2026-12-04">12/4</time><span><b>SmashTour v0.14.0</b> — 試合会場を本物の大会のアリーナ風に（スタンドの観客・LED の広告板・緑のマット・主審台）</span></li>
-      <li><time datetime="2026-12-04">12/4</time><span><b>SmashTour v0.13.0</b> — 🎽 Style を広く：シャツとパンツは模様（6種類）と2色、シューズ・ラケット・ガット・グリップは色を32色から</span></li>
-      <li><time datetime="2026-12-04">12/4</time><span><b>SmashTour v0.12.0</b> — ホーム画面に「🎽 Style」：シャツ・パンツ・シューズ・ガット・グリップの色を選んで自分を見分けやすく</span></li>
-      <li><time datetime="2026-12-04">12/4</time><span><b>SmashTour v0.11.1</b> — SmashTour 専用のアイコン</span></li>
-      <li><time datetime="2026-12-04">12/4</time><span><b>SmashTour v0.11.0</b> — 新しいアプリ：ダブルスのバドミントンゲーム（4つの大会・戦術の振り返り・Tactics Book）</span></li>
-      <li><time datetime="2026-11-18">11/18</time><span><b>ErrorZero v1.5.0</b> — 今日の試合番号、番号から試合ごとの分析（スコアシート・推移）を表示</span></li>
-      <li><time datetime="2026-11-18">11/18</time><span><b>ErrorZero v1.4.1</b> — 入力（緑）と表示（グレー）を色で分けて見やすく</span></li>
-      <li><time datetime="2026-11-12">11/12</time><span><b>ErrorZero v1.4.0</b> — 深い緑の新デザイン（Night）。新しく使う人はこのデザインで開きます</span></li>
-      <li><time datetime="2026-11-12">11/12</time><span><b>ErrorZero v1.3.4</b> — ミスの理由ボタンを頻度順に（Net・Return ＞ Serve・Out ＞ Fault・Unknown）</span></li>
-      <li><time datetime="2026-11-12">11/12</time><span><b>ErrorZero v1.3.3</b> — 印刷ボタンの修正、入力ボタンと表示の見分けやすさを改善</span></li>
-      <li><time datetime="2026-11-12">11/12</time><span><b>ErrorZero v1.3.2</b> — スマホ縦でも Live Analysis を2人横並びに、記録画面の上部ボタンをアイコン化</span></li>
-      <li><time datetime="2026-11-11">11/11</time><span><b>ErrorZero v1.3.1</b> — 試合中の選手・点数変更、コーチフィードバック英日併記、データの書き出し／読み込み、更新前の自動バックアップ</span></li>
-      <li><time datetime="2026-10-24">10/24</time><span><b>TacticsLab v1.1.0</b> — シナリオを14本に（シングルス9・ダブルス5）、相手を見極める「スカウティング」モードを追加</span></li>
-      <li><time datetime="2026-10-24">10/24</time><span><b>TacticsLab v1.0.1</b> — ふりかえりの評価をスタンプ表示に（BEST・GOOD・OOPS!）</span></li>
-      <li><time datetime="2026-10-23">10/23</time><span><b>TacticsLab v1.0.0</b> — 新しいアプリ：ジュニア向け戦術シミュレーション（シングルス5・ダブルス3シナリオ）</span></li>
-      <li><time datetime="2026-10-21">10/21</time><span><b>ErrorZero v1.2.1</b> — 試合時間の記録（1点目〜保存して次へ）と今日の記録への表示</span></li>
-      <li><time datetime="2026-10-20">10/20</time><span><b>ErrorZero v1.2.0</b> — 1タップ記録・保存して次へ・今日の記録（A4）とコーチのフィードバック</span></li>
-      <li><time datetime="2026-10-20">10/20</time><span><b>PairPlay v1.5.0</b> — 英日併記・登録名簿・連続ペアの解消・スマホ向けA4表示</span></li>
+      <li><time datetime="2026-12-24">12/24</time><span><b>ErrorZero v1.6.0</b> — <span class="t" lang="en">A new monochrome design that matches the home page. The green and blue designs can still be chosen any time under Design in the “⋯” menu.</span><span class="t" lang="ja">ホームと同じモノトーンの新デザインを追加。これまでの緑・青のデザインも「⋯」メニューの Design でいつでも選べます</span><span class="t" lang="ms">Reka bentuk monokrom baharu yang sepadan dengan halaman utama. Reka bentuk hijau dan biru masih boleh dipilih bila-bila masa di Design dalam menu “⋯”.</span></span></li>
+      <li><time datetime="2026-12-24">12/24</time><span><b>Badminton App</b> — <span class="t" lang="en">Backup on the home page: save the records of every app in one file and restore them. You can also add the records of another device (Merge).</span><span class="t" lang="ja">全アプリの記録を1つのファイルに保存し、戻せるバックアップをホームに追加。別の端末の記録を足すこともできます（Merge）</span><span class="t" lang="ms">Sandaran di halaman utama: simpan rekod semua aplikasi dalam satu fail dan pulihkannya. Anda juga boleh menambah rekod dari peranti lain (Merge).</span></span></li>
+      <li><time datetime="2026-12-23">12/23</time><span><b>RallyScore v2.2.0</b> — <span class="t" lang="en">Menus, settings and Stats in a new minimal black design (the scoring screen is unchanged).</span><span class="t" lang="ja">メニュー・設定・Statsを黒のミニマルな新デザインに（得点の画面はそのまま）</span><span class="t" lang="ms">Menu, tetapan dan Stats dalam reka bentuk hitam minimal yang baharu (skrin skor tidak berubah).</span></span></li>
+      <li><time datetime="2026-12-23">12/23</time><span><b>SmashTour v0.19.0</b> — <span class="t" lang="en">New control buttons. Change their size and place to fit your hand, and save up to three layouts (Controls on the home screen).</span><span class="t" lang="ja">操作ボタンを新しいデザインに。大きさと場所を自分の手に合わせて変えられ、3つまで保存できます（ホームの Controls）</span><span class="t" lang="ms">Butang kawalan baharu. Ubah saiz dan kedudukannya mengikut tangan anda, dan simpan sehingga tiga susunan (Controls di skrin utama).</span></span></li>
+      <li><time datetime="2026-12-23">12/23</time><span><b>SmashTour v0.18.0</b> — <span class="t" lang="en">Menus in a new minimal black design, with the same header as the other apps (the match screen and controls are unchanged).</span><span class="t" lang="ja">メニューを黒のミニマルな新デザインに。ヘッダーを他のアプリとそろえました（試合の画面と操作はそのまま）</span><span class="t" lang="ms">Menu dalam reka bentuk hitam minimal yang baharu, dengan pengepala yang sama seperti aplikasi lain (skrin perlawanan dan kawalan tidak berubah).</span></span></li>
+      <li><time datetime="2026-12-22">12/22</time><span><b>Shatomin v1.1.0</b> — <span class="t" lang="en">A new monochrome design that matches the home page, with the same header and buttons as the other apps.</span><span class="t" lang="ja">ホームと同じモノトーンの新デザイン。ヘッダーとボタンを他のアプリとそろえました</span><span class="t" lang="ms">Reka bentuk monokrom baharu yang sepadan dengan halaman utama, dengan pengepala dan butang yang sama seperti aplikasi lain.</span></span></li>
+      <li><time datetime="2026-12-22">12/22</time><span><b>TacticsLab v1.2.0</b> — <span class="t" lang="en">The court, the question and the three choices on one screen without scrolling. A new monochrome design that matches the home page.</span><span class="t" lang="ja">コート・問題・3つの選択肢をスクロールなしの1画面に。ホームと同じモノトーンの新デザイン</span><span class="t" lang="ms">Gelanggang, soalan dan tiga pilihan dalam satu skrin tanpa menatal. Reka bentuk monokrom baharu yang sepadan dengan halaman utama.</span></span></li>
+      <li><time datetime="2026-12-22">12/22</time><span><b>PairPlay v1.6.0</b> — <span class="t" lang="en">A new monochrome design that matches the home page. The Next button stays full width at the bottom, and the player list shows two columns.</span><span class="t" lang="ja">ホームと同じモノトーンの新デザイン。Next ボタンを画面下に固定して横幅いっぱいに、選手一覧は2列で見やすく</span><span class="t" lang="ms">Reka bentuk monokrom baharu yang sepadan dengan halaman utama. Butang Next kekal selebar skrin di bawah, dan senarai pemain dalam dua lajur.</span></span></li>
+      <li><time datetime="2026-12-11">12/11</time><span><b>ErrorZero v1.5.4</b> — <span class="t" lang="en">Report PDFs are named with the date and the time of the last match (e.g. ErrorZero_2026-12-09_1849.pdf).</span><span class="t" lang="ja">レポートPDFのファイル名に日付と最後の試合の時刻（例 ErrorZero_2026-12-09_1849.pdf）</span><span class="t" lang="ms">Fail PDF laporan dinamakan dengan tarikh dan masa perlawanan terakhir (cth. ErrorZero_2026-12-09_1849.pdf).</span></span></li>
+      <li><time datetime="2026-12-10">12/10</time><span><b>ErrorZero v1.5.2</b> — <span class="t" lang="en">Print from the home screen app (it makes a PDF to share → Print), and the printable page no longer runs off the edge.</span><span class="t" lang="ja">ホーム画面アプリから印刷できるように（PDFを作って共有→プリント）、印刷用ページのはみ出しを修正</span><span class="t" lang="ms">Cetak dari aplikasi skrin utama (ia membuat PDF untuk Kongsi → Cetak), dan halaman cetakan tidak lagi terkeluar dari tepi.</span></span></li>
+      <li><time datetime="2026-12-05">12/5</time><span><b>SmashTour v0.17.2</b> — <span class="t" lang="en">Speech bubbles and the court diagrams in Review and Book in the same design.</span><span class="t" lang="ja">吹き出しと Review・Book のコートの図も同じデザインに</span><span class="t" lang="ms">Belon dialog dan rajah gelanggang dalam Review dan Book dalam reka bentuk yang sama.</span></span></li>
+      <li><time datetime="2026-12-05">12/5</time><span><b>SmashTour v0.17.1</b> — <span class="t" lang="en">Records, Book, Style, results and the other cards in the same design as the home screen.</span><span class="t" lang="ja">Records・Book・Style・結果などのカードもホーム画面と同じデザインに</span><span class="t" lang="ms">Records, Book, Style, keputusan dan kad lain dalam reka bentuk yang sama seperti skrin utama.</span></span></li>
+      <li><time datetime="2026-12-05">12/5</time><span><b>SmashTour v0.17.0</b> — <span class="t" lang="en">The home screen (the World Tour map) in a dark arena style that matches the match screen.</span><span class="t" lang="ja">ホーム画面（World Tour の地図）を試合の画面に合わせた暗いアリーナ風のデザインに</span><span class="t" lang="ms">Skrin utama (peta World Tour) dalam gaya arena gelap yang sepadan dengan skrin perlawanan.</span></span></li>
+      <li><time datetime="2026-12-05">12/5</time><span><b>SmashTour v0.16.4</b> — <span class="t" lang="en">Serve buttons stacked on the right edge (LONG on top, SHORT below).</span><span class="t" lang="ja">サーブのボタンを右の端に縦に（上 LONG・下 SHORT）</span><span class="t" lang="ms">Butang servis disusun menegak di tepi kanan (LONG di atas, SHORT di bawah).</span></span></li>
+      <li><time datetime="2026-12-04">12/4</time><span><b>SmashTour v0.16.3</b> — <span class="t" lang="en">Shot buttons in a cross at the bottom right (SMASH up, DROP left, CLEAR right, NET down), a size bigger and without outlines. Serve buttons at the top right, off the court. A short tap of NET is a sharp PUSH.</span><span class="t" lang="ja">ショットのボタンを右下に十字に（上 SMASH・左 DROP・右 CLEAR・下 NET）・一回り大きく・外枠なし。サーブのボタンはコートにかからない右上に。NET の短押しは鋭く刺さる PUSH に</span><span class="t" lang="ms">Butang pukulan berbentuk silang di kanan bawah (SMASH atas, DROP kiri, CLEAR kanan, NET bawah), lebih besar dan tanpa garis luar. Butang servis di kanan atas, di luar gelanggang. Ketikan pendek NET ialah PUSH yang tajam.</span></span></li>
+      <li><time datetime="2026-12-04">12/4</time><span><b>SmashTour v0.15.0</b> — <span class="t" lang="en">A broadcast-style scoreboard at the top left (team names, gold scores, the shuttle on the serving side).</span><span class="t" lang="ja">スコア表を大会中継のような左上の表に（チーム名・金色の点数・サーブ側のシャトル）</span><span class="t" lang="ms">Papan skor gaya siaran di kiri atas (nama pasukan, skor emas, bulu tangkis di pihak yang membuat servis).</span></span></li>
+      <li><time datetime="2026-12-04">12/4</time><span><b>SmashTour v0.14.0</b> — <span class="t" lang="en">The venue now looks like a real tournament arena (crowd in the stands, LED boards, green mats, umpire’s chair).</span><span class="t" lang="ja">試合会場を本物の大会のアリーナ風に（スタンドの観客・LED の広告板・緑のマット・主審台）</span><span class="t" lang="ms">Tempat perlawanan kini seperti arena kejohanan sebenar (penonton di tempat duduk, papan LED, tikar hijau, kerusi pengadil).</span></span></li>
+      <li><time datetime="2026-12-04">12/4</time><span><b>SmashTour v0.13.0</b> — <span class="t" lang="en">A bigger 🎽 Style: shirts and shorts with 6 patterns in 2 colours, and shoes, racket, strings and grip in any of 32 colours.</span><span class="t" lang="ja">🎽 Style を広く：シャツとパンツは模様（6種類）と2色、シューズ・ラケット・ガット・グリップは色を32色から</span><span class="t" lang="ms">🎽 Style yang lebih besar: baju dan seluar dengan 6 corak dalam 2 warna, serta kasut, raket, tali dan genggaman dalam 32 warna.</span></span></li>
+      <li><time datetime="2026-12-04">12/4</time><span><b>SmashTour v0.12.0</b> — <span class="t" lang="en">“🎽 Style” on the home screen: choose the colours of your shirt, shorts, shoes, strings and grip so you can spot yourself.</span><span class="t" lang="ja">ホーム画面に「🎽 Style」：シャツ・パンツ・シューズ・ガット・グリップの色を選んで自分を見分けやすく</span><span class="t" lang="ms">“🎽 Style” di skrin utama: pilih warna baju, seluar, kasut, tali dan genggaman supaya mudah mengenal diri anda.</span></span></li>
+      <li><time datetime="2026-12-04">12/4</time><span><b>SmashTour v0.11.1</b> — <span class="t" lang="en">SmashTour’s own icon.</span><span class="t" lang="ja">SmashTour 専用のアイコン</span><span class="t" lang="ms">Ikon khas SmashTour.</span></span></li>
+      <li><time datetime="2026-12-04">12/4</time><span><b>SmashTour v0.11.0</b> — <span class="t" lang="en">New app: a doubles badminton game (four tournaments, a tactics review and the Tactics Book).</span><span class="t" lang="ja">新しいアプリ：ダブルスのバドミントンゲーム（4つの大会・戦術の振り返り・Tactics Book）</span><span class="t" lang="ms">Aplikasi baharu: permainan badminton beregu (empat kejohanan, ulasan taktik dan Tactics Book).</span></span></li>
+      <li><time datetime="2026-11-18">11/18</time><span><b>ErrorZero v1.5.0</b> — <span class="t" lang="en">Today’s match numbers, and each match’s analysis (score sheet, progression) from its number.</span><span class="t" lang="ja">今日の試合番号、番号から試合ごとの分析（スコアシート・推移）を表示</span><span class="t" lang="ms">Nombor perlawanan hari ini, dan analisis setiap perlawanan (helaian skor, perkembangan) dari nombornya.</span></span></li>
+      <li><time datetime="2026-11-18">11/18</time><span><b>ErrorZero v1.4.1</b> — <span class="t" lang="en">Input (green) and results (grey) in different colours, easier to read.</span><span class="t" lang="ja">入力（緑）と表示（グレー）を色で分けて見やすく</span><span class="t" lang="ms">Input (hijau) dan keputusan (kelabu) dalam warna berbeza, lebih mudah dibaca.</span></span></li>
+      <li><time datetime="2026-11-12">11/12</time><span><b>ErrorZero v1.4.0</b> — <span class="t" lang="en">A new deep green design (Night). New users start with this design.</span><span class="t" lang="ja">深い緑の新デザイン（Night）。新しく使う人はこのデザインで開きます</span><span class="t" lang="ms">Reka bentuk hijau gelap baharu (Night). Pengguna baharu bermula dengan reka bentuk ini.</span></span></li>
+      <li><time datetime="2026-11-12">11/12</time><span><b>ErrorZero v1.3.4</b> — <span class="t" lang="en">Error reason buttons in order of how often they happen (Net · Return > Serve · Out > Fault · Unknown).</span><span class="t" lang="ja">ミスの理由ボタンを頻度順に（Net・Return ＞ Serve・Out ＞ Fault・Unknown）</span><span class="t" lang="ms">Butang sebab kesilapan disusun mengikut kekerapan (Net · Return > Serve · Out > Fault · Unknown).</span></span></li>
+      <li><time datetime="2026-11-12">11/12</time><span><b>ErrorZero v1.3.3</b> — <span class="t" lang="en">Print button fixed, and input buttons easier to tell apart from the results.</span><span class="t" lang="ja">印刷ボタンの修正、入力ボタンと表示の見分けやすさを改善</span><span class="t" lang="ms">Butang cetak dibaiki, dan butang input lebih mudah dibezakan daripada keputusan.</span></span></li>
+      <li><time datetime="2026-11-12">11/12</time><span><b>ErrorZero v1.3.2</b> — <span class="t" lang="en">Live Analysis shows both players side by side even on a phone held upright, and the top buttons of the record screen are icons.</span><span class="t" lang="ja">スマホ縦でも Live Analysis を2人横並びに、記録画面の上部ボタンをアイコン化</span><span class="t" lang="ms">Live Analysis menunjukkan kedua-dua pemain bersebelahan walaupun telefon dipegang menegak, dan butang atas skrin rekod kini ikon.</span></span></li>
+      <li><time datetime="2026-11-11">11/11</time><span><b>ErrorZero v1.3.1</b> — <span class="t" lang="en">Change players and points during a match, coach feedback in English and Japanese, data export and import, and an automatic backup before updates.</span><span class="t" lang="ja">試合中の選手・点数変更、コーチフィードバック英日併記、データの書き出し／読み込み、更新前の自動バックアップ</span><span class="t" lang="ms">Tukar pemain dan mata semasa perlawanan, maklum balas jurulatih dalam bahasa Inggeris dan Jepun, eksport dan import data, serta sandaran automatik sebelum kemas kini.</span></span></li>
+      <li><time datetime="2026-10-24">10/24</time><span><b>TacticsLab v1.1.0</b> — <span class="t" lang="en">14 scenarios (9 singles, 5 doubles) and a new “Scouting” mode to read your opponent.</span><span class="t" lang="ja">シナリオを14本に（シングルス9・ダブルス5）、相手を見極める「スカウティング」モードを追加</span><span class="t" lang="ms">14 senario (9 perseorangan, 5 beregu) dan mod “Scouting” baharu untuk membaca lawan anda.</span></span></li>
+      <li><time datetime="2026-10-24">10/24</time><span><b>TacticsLab v1.0.1</b> — <span class="t" lang="en">Review ratings shown as stamps (BEST · GOOD · OOPS!).</span><span class="t" lang="ja">ふりかえりの評価をスタンプ表示に（BEST・GOOD・OOPS!）</span><span class="t" lang="ms">Penilaian ulasan dipaparkan sebagai setem (BEST · GOOD · OOPS!).</span></span></li>
+      <li><time datetime="2026-10-23">10/23</time><span><b>TacticsLab v1.0.0</b> — <span class="t" lang="en">New app: a tactics simulator for juniors (5 singles and 3 doubles scenarios).</span><span class="t" lang="ja">新しいアプリ：ジュニア向け戦術シミュレーション（シングルス5・ダブルス3シナリオ）</span><span class="t" lang="ms">Aplikasi baharu: simulator taktik untuk pemain junior (5 senario perseorangan dan 3 beregu).</span></span></li>
+      <li><time datetime="2026-10-21">10/21</time><span><b>ErrorZero v1.2.1</b> — <span class="t" lang="en">Match time is recorded (from the first point to Save & next) and shown in Today’s report.</span><span class="t" lang="ja">試合時間の記録（1点目〜保存して次へ）と今日の記録への表示</span><span class="t" lang="ms">Masa perlawanan direkod (dari mata pertama hingga Save & next) dan dipaparkan dalam laporan hari ini.</span></span></li>
+      <li><time datetime="2026-10-20">10/20</time><span><b>ErrorZero v1.2.0</b> — <span class="t" lang="en">One-tap recording, Save & next, Today’s report (A4) and coach feedback.</span><span class="t" lang="ja">1タップ記録・保存して次へ・今日の記録（A4）とコーチのフィードバック</span><span class="t" lang="ms">Rakaman satu ketikan, Save & next, laporan hari ini (A4) dan maklum balas jurulatih.</span></span></li>
+      <li><time datetime="2026-10-20">10/20</time><span><b>PairPlay v1.5.0</b> — <span class="t" lang="en">English and Japanese side by side, a saved roster, no repeated pairs, and an A4 view for phones.</span><span class="t" lang="ja">英日併記・登録名簿・連続ペアの解消・スマホ向けA4表示</span><span class="t" lang="ms">Bahasa Inggeris dan Jepun bersebelahan, senarai pemain yang disimpan, tiada pasangan berulang, dan paparan A4 untuk telefon.</span></span></li>
     </ul>
     <button type="button" id="newsMore" class="newsMore" hidden></button>
   </section>
 
   <div class="update">
-    <button type="button" id="updateBtn" class="btn">↻ Update to latest <small>最新版に更新</small></button>
-    <p id="updateNote" class="updateNote">Apps saved to the home screen can show an older version. Tap to reload all apps. <span>ホーム画面から開くと古い版が表示されることがあります。押すと全アプリを最新版に読み直します（記録は消えません）。</span></p>
+    <button type="button" id="updateBtn" class="btn">↻ <span class="t" lang="en">Update to latest</span><span class="t" lang="ja">最新版に更新</span><span class="t" lang="ms">Kemas kini ke versi terbaharu</span></button>
+    <p id="updateNote" class="updateNote"><span class="t" lang="en">Apps saved to the home screen can show an older version. Tap to reload all apps (your records stay).</span><span class="t" lang="ja">ホーム画面から開くと古い版が表示されることがあります。押すと全アプリを最新版に読み直します（記録は消えません）。</span><span class="t" lang="ms">Aplikasi yang disimpan di skrin utama mungkin menunjukkan versi lama. Ketik untuk memuat semula semua aplikasi (rekod anda kekal).</span><span id="lastUpdate"></span></p>
   </div>
 </main>
 <dialog id="ask" class="ask" aria-labelledby="askTitle">
-  <h2 id="askTitle" tabindex="-1" autofocus>Add these records?</h2>
+  <h2 id="askTitle" tabindex="-1" autofocus><span class="t" lang="en">Add these records?</span><span class="t" lang="ja">この記録を追加しますか？</span><span class="t" lang="ms">Tambah rekod ini?</span></h2>
   <p id="askFrom"></p>
   <ul id="askList"></ul>
-  <p>どちらを選んでも、今ある試合や成績は消えません。</p>
+  <p><span class="t" lang="en">Whichever you choose, the matches and results already here stay.</span><span class="t" lang="ja">どちらを選んでも、今ある試合や成績は消えません。</span><span class="t" lang="ms">Apa pun pilihan anda, perlawanan dan keputusan yang sedia ada kekal.</span></p>
   <div class="btns">
-    <button type="button" id="askMerge">Merge 足す <small>設定はこの端末のまま。複数の端末で使う時</small></button>
-    <button type="button" id="askYes" class="sub">Restore 戻す <small>設定もファイルの内容に。機種変更などの時</small></button>
-    <button type="button" id="askNo" class="plain">Cancel <small>やめる</small></button>
+    <button type="button" id="askMerge"><span class="t" lang="en">Merge <small>Keeps this device’s settings. For using several devices</small></span><span class="t" lang="ja">足す（Merge） <small>設定はこの端末のまま。複数の端末で使う時</small></span><span class="t" lang="ms">Gabung <small>Tetapan peranti ini kekal. Untuk beberapa peranti</small></span></button>
+    <button type="button" id="askYes" class="sub"><span class="t" lang="en">Restore <small>Settings also come from the file. For a new phone and the like</small></span><span class="t" lang="ja">戻す（Restore） <small>設定もファイルの内容に。機種変更などの時</small></span><span class="t" lang="ms">Pulihkan <small>Tetapan juga diambil dari fail. Untuk telefon baharu dan sebagainya</small></span></button>
+    <button type="button" id="askNo" class="plain"><span class="t" lang="en">Cancel</span><span class="t" lang="ja">やめる</span><span class="t" lang="ms">Batal</span></button>
   </div>
 </dialog>
+<div class="lang-switcher">
+  <div class="lang-panel" id="langPanel" role="menu">
+    <button class="lang-option" type="button" role="menuitemradio" data-lang="en">🇬🇧 English</button>
+    <button class="lang-option" type="button" role="menuitemradio" data-lang="ja">🇯🇵 日本語</button>
+    <button class="lang-option" type="button" role="menuitemradio" data-lang="ms">🇲🇾 Bahasa Melayu</button>
+  </div>
+  <button class="lang-button" id="langButton" type="button" aria-haspopup="menu" aria-expanded="false">🌐 English ▾</button>
+</div>
 <script>
+// Language: English / 日本語 / Bahasa Melayu, saved as dechatgpt.lang like the dechatgpt.com landing page (same site, so one
+// choice serves both). Every text in the page comes three times as <span class="t" lang="..">; CSS shows the one chosen.
+// Script messages use L.t(en, ja, ms). With nothing saved, the browser's language decides.
+var L = (function () {
+  var KEY = 'dechatgpt.lang', LANGS = ['en', 'ja', 'ms'], BTN = { en: '🌐 English ▾', ja: '🌐 日本語 ▾', ms: '🌐 Melayu ▾' }, root = document.documentElement;
+  function saved() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function guess() { var n = (navigator.language || '').slice(0, 2); return n === 'ja' || n === 'ms' ? n : 'en'; }
+  var lang = LANGS.indexOf(saved()) >= 0 ? saved() : guess(), subs = [];
+  function apply() {
+    root.lang = lang; root.setAttribute('data-lang', lang);
+    var b = document.getElementById('langButton'); if (b) b.textContent = BTN[lang];
+    document.querySelectorAll('.lang-option').forEach(function (o) { var on = o.dataset.lang === lang; o.classList.toggle('active', on); o.setAttribute('aria-checked', on); });
+    subs.forEach(function (f) { f(); });
+  }
+  apply();
+  var panel = document.getElementById('langPanel'), btn = document.getElementById('langButton');
+  function open(on) { panel.classList.toggle('open', on); btn.setAttribute('aria-expanded', on); }
+  btn.addEventListener('click', function () { open(!panel.classList.contains('open')); });
+  document.querySelectorAll('.lang-option').forEach(function (o) {
+    o.addEventListener('click', function () { lang = o.dataset.lang; try { localStorage.setItem(KEY, lang); } catch (e) {} open(false); apply(); });
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.lang-switcher')) open(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(false); });
+  // Chosen on the landing page in another tab
+  window.addEventListener('storage', function (e) { if (e.key === KEY && LANGS.indexOf(e.newValue) >= 0) { lang = e.newValue; apply(); } });
+  return {
+    get: function () { return lang; },
+    t: function (en, ja, ms) { return lang === 'ja' ? ja : lang === 'ms' ? ms : en; },
+    on: function (f) { subs.push(f); }   // called again when the language changes
+  };
+})();
+
 // Phone menu: a full-screen list of the apps.
 (function () {
   var menu = document.getElementById('menu'), root = document.documentElement;
@@ -353,11 +411,11 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
   var extra = news.querySelectorAll('li').length - 5;
   if (extra <= 0) return;
   var label = function () {
-    btn.innerHTML = news.classList.contains('folded')
-      ? 'More (' + extra + ') <small>もっと見る</small>'
-      : 'Show less <small>閉じる</small>';
+    btn.textContent = news.classList.contains('folded')
+      ? L.t('More (' + extra + ')', 'もっと見る（' + extra + '）', 'Lagi (' + extra + ')')
+      : L.t('Show less', '閉じる', 'Kurangkan');
   };
-  news.classList.add('folded'); btn.hidden = false; label();
+  news.classList.add('folded'); btn.hidden = false; label(); L.on(label);
   btn.addEventListener('click', function () { news.classList.toggle('folded'); label(); });
 })();
 
@@ -380,7 +438,8 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
   function list(v) { return Array.isArray(v) ? v : []; }
   function num(v) { return typeof v === 'number' && isFinite(v) ? v : 0; }
   function stars(p) { var b = obj(obj(p).best); return Object.keys(b).reduce(function (s, k) { return s + num(b[k]); }, 0); }
-  function matches(n) { return n + (n === 1 ? ' match' : ' matches'); }
+  function matches(n) { return L.t(n + (n === 1 ? ' match' : ' matches'), n + '試合', n + ' perlawanan'); }
+  function when(t) { return new Date(t).toLocaleString(L.t('en-GB', 'ja-JP', 'ms-MY')); }
   function say(text, done) { state.textContent = text; state.classList.toggle('done', !!done); }
 
   // What there is to lose, as one short text: it changes when a match or a result is added.
@@ -392,7 +451,7 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
   function show() {
     var last = obj(parse(raw(DONE))), m = mark(), at = Date.parse(last.at);
     $('remind').hidden = !m || (at && (m === last.mark || Date.now() - at < WEEK));
-    say(at ? 'Last backup 前回の保存: ' + new Date(at).toLocaleString() : 'No backup yet まだ保存していません');
+    say(at ? L.t('Last backup: ', '前回の保存: ', 'Sandaran terakhir: ') + when(at) : L.t('No backup yet', 'まだ保存していません', 'Belum ada sandaran'));
   }
 
   /* ---- SmashTour totals from several devices ----
@@ -432,24 +491,24 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
   $('backupBtn').addEventListener('click', function () {
     var data = {}, m = mark(), d = new Date();
     JSON_KEYS.concat(TEXT_KEYS).forEach(function (k) { var v = raw(k); if (v !== null) data[k] = v; });
-    if (!Object.keys(data).length) { say('Nothing to back up yet. まだ保存する記録がありません。'); return; }
+    if (!Object.keys(data).length) { say(L.t('Nothing to back up yet.', 'まだ保存する記録がありません。', 'Belum ada rekod untuk disandarkan.')); return; }
     var led = ledger();
     try { localStorage.setItem(SHARES, JSON.stringify(led)); } catch (e) {}
     var text = JSON.stringify({ format: FORMAT, version: 1, exportedAt: d.toISOString(), data: data, tourShares: led });
     var name = 'badminton-backup-' + d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + '.json';
     var n = list(parse(data[LOG])).length;
-    var ok = function (how) { backedUp(m); say(how + ' (ErrorZero: ' + matches(n) + ' / ' + n + '試合)', true); };
+    var ok = function (how) { backedUp(m); say(how + ' (ErrorZero: ' + matches(n) + ')', true); };
     var download = function () {
       var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name;
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
-      ok('File made. ファイルを書き出しました');
+      ok(L.t('File made.', 'ファイルを書き出しました', 'Fail telah dibuat.'));
     };
     // Phones and iPads: the share sheet, where "Save to Files" can put it in iCloud Drive.
     var file = null;
     try { if (matchMedia('(pointer:coarse)').matches) { file = new File([text], name, { type: 'application/json' }); if (!navigator.canShare || !navigator.canShare({ files: [file] })) file = null; } } catch (e) { file = null; }
     if (!file) { download(); return; }
-    navigator.share({ files: [file] }).then(function () { ok('Backed up. 保存しました'); }, function (e) {
-      if (e && e.name === 'AbortError') say('Not saved. 保存していません'); else download();
+    navigator.share({ files: [file] }).then(function () { ok(L.t('Backed up.', '保存しました', 'Telah disandarkan.')); }, function (e) {
+      if (e && e.name === 'AbortError') say(L.t('Not saved.', '保存していません', 'Tidak disimpan.')); else download();
     });
   });
 
@@ -461,15 +520,15 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
       d = {}; d[LOG] = JSON.stringify(list(f.matches)); d[NAMES] = JSON.stringify(list(f.roster));
       if (isObj(f.current)) d[NOW] = JSON.stringify(f.current);
     } else if (isObj(f) && f.format === FORMAT && isObj(f.data)) {
-      if (f.version !== 1) throw 'This file is from a newer version. Update first. 新しい版のファイルです。先に最新版に更新してください。';
+      if (f.version !== 1) throw L.t('This file is from a newer version. Update first.', '新しい版のファイルです。先に最新版に更新してください。', 'Fail ini dari versi yang lebih baharu. Kemas kini dahulu.');
       d = f.data;
-    } else throw 'This is not a backup file. バックアップのファイルではありません。';
+    } else throw L.t('This is not a backup file.', 'バックアップのファイルではありません。', 'Ini bukan fail sandaran.');
     var set = {}, notes = [], extra = [], has = function (k) { return typeof d[k] === 'string'; }, got = function (k) { return has(k) ? parse(d[k]) : null; };
 
     // ErrorZero: add the matches that are not here yet
     if (Array.isArray(got(LOG))) {
       var hereText = raw(LOG), here = parse(hereText);
-      if (hereText !== null && !Array.isArray(here)) throw 'The ErrorZero records here cannot be read, so nothing was changed. この端末の ErrorZero の記録を読めないため、中止しました。';
+      if (hereText !== null && !Array.isArray(here)) throw L.t('The ErrorZero records here cannot be read, so nothing was changed.', 'この端末の ErrorZero の記録を読めないため、中止しました。', 'Rekod ErrorZero di peranti ini tidak dapat dibaca, jadi tiada apa yang diubah.');
       here = list(here);
       var ids = {}, bad = 0, same = 0, add = [];
       here.forEach(function (m) { if (m) ids['#' + m.id] = 1; });
@@ -480,12 +539,16 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
       });
       var when = function (m) { return Date.parse(m.endedAt || m.savedAt) || 0; };
       if (add.length) set[LOG] = JSON.stringify(here.concat(add).sort(function (a, b) { return when(a) - when(b); }));
-      notes.push(['ErrorZero', add.length + '試合を追加' + (same ? '（' + same + '試合はすでにあります）' : '') + (bad ? '（' + bad + '試合は読めません）' : '')]);
+      notes.push(['ErrorZero', L.t(
+        matches(add.length) + ' added' + (same ? ' (' + same + ' already here)' : '') + (bad ? ' (' + bad + ' cannot be read)' : ''),
+        add.length + '試合を追加' + (same ? '（' + same + '試合はすでにあります）' : '') + (bad ? '（' + bad + '試合は読めません）' : ''),
+        matches(add.length) + ' ditambah' + (same ? ' (' + same + ' sudah ada)' : '') + (bad ? ' (' + bad + ' tidak dapat dibaca)' : ''))]);
       var cur = got(NOW), mine = obj(parse(raw(NOW)));
       if (isObj(cur) && isObj(cur.names) && isObj(cur.score) && list(cur.rallies).length && !list(mine.rallies).length &&
           !here.concat(add).some(function (m) { return m && m.startedAt && m.startedAt === cur.startedAt; })) {
         if (restore) set[NOW] = JSON.stringify(cur);   // merged into two devices it would be finished and saved twice
-        extra.push('ErrorZero の途中の試合（' + num(cur.score.A) + '-' + num(cur.score.B) + '）');
+        var sc = num(cur.score.A) + '-' + num(cur.score.B);
+        extra.push(L.t('the ErrorZero match in progress (' + sc + ')', 'ErrorZero の途中の試合（' + sc + '）', 'perlawanan ErrorZero yang sedang berjalan (' + sc + ')'));
       }
     }
     var names = list(got(NAMES)).filter(function (n) { return typeof n === 'string'; });
@@ -524,7 +587,7 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
       });
       w.version = 1;
       set[TOUR] = JSON.stringify(w);
-      if (num(w.played)) notes.push(['SmashTour', '成績 ' + num(u.played) + '試合 → ' + num(w.played) + '試合']);
+      if (num(w.played)) notes.push(['SmashTour', L.t('Career ', '成績 ', 'Rekod ') + matches(num(u.played)) + ' → ' + matches(num(w.played))]);
     }
 
     // Settings: from the file with restore; with merge only where this device has none yet
@@ -539,8 +602,8 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
     }
     ['errorzero_settings_v1', 'smashtour:settings', 'pairplay.tipsSeen.v1'].forEach(function (k) { if (isObj(got(k)) && takes(k)) set[k] = d[k]; });
     TEXT_KEYS.forEach(function (k) { if (has(k) && takes(k)) set[k] = d[k]; });
-    if ([RALLY, 'errorzero_settings_v1', 'smashtour:settings', TEXT_KEYS[1], TEXT_KEYS[2]].some(has)) extra.push('設定（RallyScore の表示、SmashTour のボタンなど）');
-    if (!notes.length && !extra.length) throw 'There are no records in this file. このファイルに記録はありません。';
+    if ([RALLY, 'errorzero_settings_v1', 'smashtour:settings', TEXT_KEYS[1], TEXT_KEYS[2]].some(has)) extra.push(L.t('settings (RallyScore display, SmashTour buttons and more)', '設定（RallyScore の表示、SmashTour のボタンなど）', 'tetapan (paparan RallyScore, butang SmashTour dan lain-lain)'));
+    if (!notes.length && !extra.length) throw L.t('There are no records in this file.', 'このファイルに記録はありません。', 'Tiada rekod dalam fail ini.');
     return { from: f.exportedAt, set: set, notes: notes, extra: extra };
   }
   // All or nothing: if the storage fills up half way, put everything back.
@@ -562,41 +625,43 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
     f.text().then(function (text) {
       plan = { text: text, view: read(text, true) };
       var d = new Date(plan.view.from), ul = $('askList');
-      $('askFrom').textContent = f.name + (isNaN(d) ? '' : ' · ' + d.toLocaleString());
+      $('askFrom').textContent = f.name + (isNaN(d) ? '' : ' · ' + when(d));
       ul.textContent = '';
-      if (plan.view.extra.length) plan.view.notes.push(['Restore の時だけ', plan.view.extra.join('、')]);
+      if (plan.view.extra.length) plan.view.notes.push([L.t('Only with Restore', 'Restore の時だけ', 'Hanya dengan Pulihkan'), plan.view.extra.join(L.t(', ', '、', ', '))]);
       plan.view.notes.forEach(function (n) { var li = document.createElement('li'), b = document.createElement('b'); b.textContent = n[0]; li.append(b, n[1]); ul.append(li); });
       ask.showModal();
-    }).catch(function (err) { say(typeof err === 'string' ? err : 'The file could not be read. ファイルを読めませんでした。', true); });
+    }).catch(function (err) { say(typeof err === 'string' ? err : L.t('The file could not be read.', 'ファイルを読めませんでした。', 'Fail tidak dapat dibaca.'), true); });
     e.target.value = '';
   });
   $('askNo').addEventListener('click', function () { ask.close(); });
   function apply(restore) {
     var text = plan.text; ask.close();
     try {
-      if (write(read(text, restore).set)) { show(); say(restore ? 'Restored. 記録を戻しました' : 'Merged. 記録を足しました', true); }   // read again: an app in another tab may have saved since
-      else say('Storage is full. Nothing was changed. 保存領域がいっぱいのため、何も変えていません。', true);
+      if (write(read(text, restore).set)) { show(); say(restore ? L.t('Restored.', '記録を戻しました', 'Telah dipulihkan.') : L.t('Merged.', '記録を足しました', 'Telah digabungkan.'), true); }   // read again: an app in another tab may have saved since
+      else say(L.t('Storage is full. Nothing was changed.', '保存領域がいっぱいのため、何も変えていません。', 'Storan penuh. Tiada apa yang diubah.'), true);
     } catch (err) { say(String(err), true); }
   }
   $('askMerge').addEventListener('click', function () { apply(false); });
   $('askYes').addEventListener('click', function () { apply(true); });
   $('remind').addEventListener('click', function () { $('backup').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center' }); });
   window.addEventListener('pageshow', show);
+  L.on(show);
 })();
 
 // Manual update: re-download every app page past the browser cache, then reload this page.
 // Saved records live in the browser's storage, not in these files, so they are not touched.
 (function () {
   var PAGES = ['./', 'PairPlay/', 'RallyScore/', 'ErrorZero/', 'Shatomin/', 'TacticsLab/', 'SmashTour/', 'manifest.webmanifest'];
-  var btn = document.getElementById('updateBtn'), note = document.getElementById('updateNote');
-  var KEY = 'portal.lastUpdate';
-  try {
-    var last = localStorage.getItem(KEY);
-    if (last) note.insertAdjacentHTML('beforeend', '<br><span>Last updated 最終更新: ' + new Date(last).toLocaleString() + '</span>');
-  } catch (e) {}
+  var btn = document.getElementById('updateBtn'), KEY = 'portal.lastUpdate', last = null;
+  try { last = localStorage.getItem(KEY); } catch (e) {}
+  function lastLine() {
+    var el = document.getElementById('lastUpdate');
+    el.textContent = last ? L.t('Last updated: ', '最終更新: ', 'Kemas kini terakhir: ') + new Date(last).toLocaleString(L.t('en-GB', 'ja-JP', 'ms-MY')) : '';
+  }
+  lastLine(); L.on(lastLine);
   btn.addEventListener('click', function () {
     btn.disabled = true;
-    btn.innerHTML = 'Updating… <small>更新中</small>';
+    btn.textContent = '↻ ' + L.t('Updating…', '更新中…', 'Sedang dikemas kini…');
     var jobs = PAGES.map(function (u) { return fetch(u, { cache: 'reload' }).catch(function () {}); });
     var clearCaches = (window.caches && caches.keys) ? caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }).catch(function () {}) : Promise.resolve();
     Promise.all(jobs.concat([clearCaches])).then(function () {
