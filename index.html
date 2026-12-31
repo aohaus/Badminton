@@ -165,6 +165,13 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
   .card p{margin:8px 0 28px; max-width:none; font-size:14px; line-height:1.75; color:#48484a; text-wrap:wrap}
   .card .open{display:none}
   .card img{max-width:none; border-radius:14px 14px 0 0; box-shadow:0 0 0 1px rgba(0,0,0,.07)}
+  /* ‹ › for a mouse: the row scrolls sideways but has no scrollbar (2026-12-31) */
+  .latestHead{display:flex; align-items:flex-end; justify-content:space-between; gap:24px}
+  .cardNav:not([hidden]){display:flex; flex:none; gap:10px}
+  .cardNav button{display:grid; place-items:center; width:36px; height:36px; padding:0; border:none; border-radius:50%;
+    color:var(--ink); background:rgba(0,0,0,.06); cursor:pointer; transition:background .2s ease, opacity .2s ease}
+  .cardNav svg{width:18px; height:18px; stroke-width:2.4}
+  .cardNav button:disabled{opacity:.3; cursor:default}
 
   .remind{justify-content:flex-start; width:auto; min-height:0; margin-top:28px; padding:4px 0}
   .backup{display:grid; grid-template-columns:1fr auto; align-items:center; column-gap:40px; margin-top:24px; padding:28px 32px; border-radius:24px; text-align:left; background:#fff; box-shadow:0 2px 14px rgba(0,0,0,.06)}
@@ -186,6 +193,7 @@ svg{fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stro
 }
 @media (hover:hover) and (min-width:700px) and (min-height:500px), (hover:hover) and (min-width:1000px){
   .card:hover{transform:scale(1.01); box-shadow:0 6px 24px rgba(0,0,0,.1)}
+  .cardNav button:not(:disabled):hover{background:rgba(0,0,0,.12)}
 }
 @media (prefers-reduced-motion:reduce){ .shelf svg, .card{transition:none !important} }
 /* Language: only the chosen copy of each text shows */
@@ -241,8 +249,14 @@ html[data-lang="en"] .t:not([lang="en"]), html[data-lang="ja"] .t:not([lang="ja"
 
   <!-- One card per recently updated app, newest first: why the update was made and what it is worth, not a feature list -->
   <section class="latest" aria-labelledby="latestTitle">
-    <h2 id="latestTitle"><span class="t" lang="en">The Latest. <span>What each update is for.</span></span><span class="t" lang="ja">最新情報。<span>アップデートに込めたこと。</span></span><span class="t" lang="ms">Terkini. <span>Tujuan setiap kemas kini.</span></span></h2>
-    <div class="cards">
+    <div class="latestHead">
+      <h2 id="latestTitle"><span class="t" lang="en">The Latest. <span>What each update is for.</span></span><span class="t" lang="ja">最新情報。<span>アップデートに込めたこと。</span></span><span class="t" lang="ms">Terkini. <span>Tujuan setiap kemas kini.</span></span></h2>
+      <div class="cardNav" hidden>
+        <button type="button" id="cardsPrev" aria-label="Previous" aria-controls="cards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" id="cardsNext" aria-label="Next" aria-controls="cards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="cards" id="cards">
       <a class="card" href="ErrorZero/">
         <time datetime="2026-12-24"><span class="t" lang="en">Dec 24</span><span class="t" lang="ja">12/24</span><span class="t" lang="ms">24 Dis</span></time>
         <h3>ErrorZero</h3>
@@ -300,6 +314,7 @@ html[data-lang="en"] .t:not([lang="en"]), html[data-lang="ja"] .t:not([lang="ja"
   <section class="news" aria-labelledby="newsTitle">
     <h2 id="newsTitle"><span class="t" lang="en">WHAT’S NEW</span><span class="t" lang="ja">最近の更新</span><span class="t" lang="ms">APA YANG BAHARU</span></h2>
     <ul>
+      <li><time datetime="2026-12-31">12/31</time><span><b>Badminton App</b> — <span class="t" lang="en">Choose English, 日本語 or Bahasa Melayu at the bottom right. On PC and iPad, ‹ › next to The Latest scroll the cards.</span><span class="t" lang="ja">右下で English・日本語・Bahasa Melayu を切り替えられるように。PC と iPad では The Latest の横の ‹ › でカードを左右に動かせます</span><span class="t" lang="ms">Pilih English, 日本語 atau Bahasa Melayu di kanan bawah. Pada PC dan iPad, ‹ › di sebelah Terkini menatal kad.</span></span></li>
       <li><time datetime="2026-12-24">12/24</time><span><b>ErrorZero v1.6.0</b> — <span class="t" lang="en">A new monochrome design that matches the home page. The green and blue designs can still be chosen any time under Design in the “⋯” menu.</span><span class="t" lang="ja">ホームと同じモノトーンの新デザインを追加。これまでの緑・青のデザインも「⋯」メニューの Design でいつでも選べます</span><span class="t" lang="ms">Reka bentuk monokrom baharu yang sepadan dengan halaman utama. Reka bentuk hijau dan biru masih boleh dipilih bila-bila masa di Design dalam menu “⋯”.</span></span></li>
       <li><time datetime="2026-12-24">12/24</time><span><b>Badminton App</b> — <span class="t" lang="en">Backup on the home page: save the records of every app in one file and restore them. You can also add the records of another device (Merge).</span><span class="t" lang="ja">全アプリの記録を1つのファイルに保存し、戻せるバックアップをホームに追加。別の端末の記録を足すこともできます（Merge）</span><span class="t" lang="ms">Sandaran di halaman utama: simpan rekod semua aplikasi dalam satu fail dan pulihkannya. Anda juga boleh menambah rekod dari peranti lain (Merge).</span></span></li>
       <li><time datetime="2026-12-23">12/23</time><span><b>RallyScore v2.2.0</b> — <span class="t" lang="en">Menus, settings and Stats in a new minimal black design (the scoring screen is unchanged).</span><span class="t" lang="ja">メニュー・設定・Statsを黒のミニマルな新デザインに（得点の画面はそのまま）</span><span class="t" lang="ms">Menu, tetapan dan Stats dalam reka bentuk hitam minimal yang baharu (skrin skor tidak berubah).</span></span></li>
@@ -417,6 +432,37 @@ var L = (function () {
   };
   news.classList.add('folded'); btn.hidden = false; label(); L.on(label);
   btn.addEventListener('click', function () { news.classList.toggle('folded'); label(); });
+})();
+
+// The Latest on PC and iPad: ‹ › scroll the cards a page at a time. Hidden when every card fits, or in the phone layout.
+(function () {
+  var row = document.getElementById('cards'), nav = document.querySelector('.cardNav'),
+      prev = document.getElementById('cardsPrev'), next = document.getElementById('cardsNext');
+  function step() {   // whole cards that fit, at least one
+    var c = row.querySelector('.card'); if (!c) return row.clientWidth;
+    var w = c.getBoundingClientRect().width + parseFloat(getComputedStyle(row).columnGap || 0);
+    return Math.max(1, Math.floor(row.clientWidth / w - 0.3)) * w;
+  }
+  function update() {
+    var max = row.scrollWidth - row.clientWidth;
+    nav.hidden = getComputedStyle(row).overflowX === 'visible' || max <= 2;
+    prev.disabled = row.scrollLeft <= 2;
+    next.disabled = row.scrollLeft >= max - 2;
+  }
+  function go(dir) { row.scrollBy({ left: dir * step(), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
+  prev.addEventListener('click', function () { go(-1); });
+  next.addEventListener('click', function () { go(1); });
+  row.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update);
+  L.on(function () {
+    prev.setAttribute('aria-label', L.t('Previous', '前へ', 'Sebelumnya'));
+    next.setAttribute('aria-label', L.t('Next', '次へ', 'Seterusnya'));
+    update();
+  });
+  prev.setAttribute('aria-label', L.t('Previous', '前へ', 'Sebelumnya'));
+  next.setAttribute('aria-label', L.t('Next', '次へ', 'Seterusnya'));
+  update();
 })();
 
 // Backup: one file with what every app saves in this browser. Opening it adds to what is here and never removes a match:
